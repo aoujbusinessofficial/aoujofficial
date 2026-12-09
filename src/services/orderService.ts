@@ -1,4 +1,4 @@
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { CartItem } from "@/context/CartContext";
 
 export interface CreateOrderParams {
@@ -38,106 +38,54 @@ export const placeOrder = async (
 ): Promise<PlacedOrderResult> => {
   const orderNumber = generateOrderNumber();
 
-  // If Supabase is configured, persist to live PostgreSQL database
+  // If Supabase is configured, persist via secure Server API
   if (isSupabaseConfigured) {
-    const supabase = createClient();
-    if (supabase) {
-      try {
-        // 1. Insert into orders table with 100% complete customer & address details
-        const { data: orderData, error: orderError } = await (supabase as any)
-          .from("orders")
-          .insert({
-            order_number: orderNumber,
-            user_id: params.userId || null,
-            is_guest: params.isGuest,
-            customer_name: params.customerName.trim(),
-            customer_email: params.customerEmail?.trim() || null,
-            customer_phone: params.customerPhone.trim(),
-            shipping_address: params.customerAddress.trim(),
-            city: params.customerCity.trim(),
-            province: params.customerProvince || "Punjab",
-            postal_code: params.customerPostalCode || null,
-            order_notes: params.orderNotes || null,
-            payment_method: params.paymentMethod,
-            payment_status: "PENDING",
-            order_status: "PENDING",
-            subtotal: params.subtotal,
-            shipping_fee: params.shippingFee,
-            discount_amount: params.discountAmount,
-            grand_total: params.grandTotal,
-          })
-          .select("id")
-          .single();
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "place-order",
+          orderNumber,
+          params,
+        }),
+      });
+      const result = await res.json();
 
-        if (orderError) {
-          console.error("Supabase order creation error:", orderError);
-          return { success: false, orderNumber, error: orderError.message };
-        }
-
-        // 2. Insert into order_items table with full size specifications & bespoke measurements
-        const orderId = orderData?.id;
-        if (orderId) {
-          const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-          const orderItemsData = params.items.map((item) => {
-            const hasValidUuid = item.productId && uuidRegex.test(item.productId);
-
-            return {
-              order_id: orderId,
-              product_id: hasValidUuid ? item.productId : null,
-              product_name: item.name,
-              product_image: item.image || null,
-              unit_price: item.price,
-              quantity: item.quantity,
-              selected_woman_size:
-                item.womanSize || (item.category === "women" ? item.sizeDescription : null),
-              selected_girl_size:
-                item.girlSize || (item.category === "girls" ? item.sizeDescription : null),
-              is_custom_size: Boolean(item.isCustomSize),
-              custom_measurements: item.customMeasurements ? item.customMeasurements : null,
-              line_total: item.price * item.quantity,
-            };
-          });
-
-          const { error: itemsError } = await (supabase as any)
-            .from("order_items")
-            .insert(orderItemsData);
-
-          if (itemsError) {
-            console.error("Supabase order_items error:", itemsError);
-          }
-        }
-
-        // 3. Dispatch Real Order Confirmation Receipt Email
-        if (params.customerEmail) {
-          try {
-            await fetch("/api/send-email", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                to: params.customerEmail.trim(),
-                type: "ORDER_CONFIRMATION",
-                data: {
-                  orderNumber,
-                  customerName: params.customerName,
-                  shippingAddress: params.customerAddress,
-                  city: params.customerCity,
-                  paymentMethod: params.paymentMethod,
-                  grandTotal: params.grandTotal,
-                  items: params.items,
-                },
-              }),
-            });
-          } catch (mailErr) {
-            console.warn("Order confirmation email notice:", mailErr);
-          }
-        }
-
-        return { success: true, orderNumber, orderId };
-      } catch (err: any) {
-        console.error("Failed to place order in Supabase:", err);
-        return { success: false, orderNumber, error: err.message };
+      if (!result.success) {
+        console.error("Order creation error:", result.error);
+        return { success: false, orderNumber, error: result.error };
       }
+
+      // Dispatch Real Order Confirmation Receipt Email
+      if (params.customerEmail) {
+        try {
+          await fetch("/api/send-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              to: params.customerEmail.trim(),
+              type: "ORDER_CONFIRMATION",
+              data: {
+                orderNumber,
+                customerName: params.customerName,
+                shippingAddress: params.customerAddress,
+                city: params.customerCity,
+                paymentMethod: params.paymentMethod,
+                grandTotal: params.grandTotal,
+                items: params.items,
+              },
+            }),
+          });
+        } catch (mailErr) {
+          console.warn("Order confirmation email notice:", mailErr);
+        }
+      }
+
+      return { success: true, orderNumber, orderId: result.orderId };
+    } catch (err: any) {
+      console.error("Failed to place order via server:", err);
+      return { success: false, orderNumber, error: err.message };
     }
   }
 

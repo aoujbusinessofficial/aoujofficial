@@ -8,7 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { OrderInvoiceModal } from "@/components/invoice/OrderInvoiceModal";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { AdminOrder } from "@/services/adminService";
 import {
   Search,
@@ -61,70 +61,31 @@ function TrackOrderContent() {
     setSearchError("");
     setOrder(null);
 
-    // 1. Check Supabase Live Orders
+    // 1. Check Live Orders via Secure Server API
     if (isSupabaseConfigured) {
-      const supabase = createClient();
-      if (supabase) {
-        try {
-          const { data, error } = await (supabase as any)
-            .from("orders")
-            .select("*, order_items(*)")
-            .ilike("order_number", queryOrder)
-            .single();
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "track-order",
+            orderNumber: queryOrder,
+            phone: phoneInput.trim(),
+          }),
+        });
+        const data = await res.json();
 
-          if (!error && data) {
-            // If phone provided, verify match
-            if (
-              phoneInput.trim() &&
-              !data.customer_phone
-                .replace(/\D/g, "")
-                .includes(phoneInput.trim().replace(/\D/g, ""))
-            ) {
-              setSearchError(
-                "Order found, but phone number does not match order record. Please verify."
-              );
-              setIsSearching(false);
-              return;
-            }
-
-            const mapped: AdminOrder = {
-              id: data.id,
-              orderNumber: data.order_number,
-              customerName: data.customer_name,
-              customerEmail: data.customer_email,
-              customerPhone: data.customer_phone,
-              shippingAddress: data.shipping_address,
-              city: data.city,
-              paymentMethod: data.payment_method,
-              paymentStatus: data.payment_status,
-              orderStatus: data.order_status,
-              subtotal: Number(data.subtotal),
-              shippingFee: Number(data.shipping_fee),
-              discountAmount: Number(data.discount_amount),
-              grandTotal: Number(data.grand_total),
-              isGuest: data.is_guest,
-              createdAt: data.created_at,
-              items: (data.order_items || []).map((it: any) => ({
-                id: it.id,
-                productName: it.product_name,
-                productImage: it.product_image,
-                unitPrice: Number(it.unit_price),
-                quantity: it.quantity,
-                selectedWomanSize: it.selected_woman_size,
-                selectedGirlSize: it.selected_girl_size,
-                isCustomSize: it.is_custom_size,
-                customMeasurements: it.custom_measurements,
-                lineTotal: Number(it.line_total),
-              })),
-            };
-
-            setOrder(mapped);
-            setIsSearching(false);
-            return;
-          }
-        } catch (err) {
-          console.error("Supabase order lookup error:", err);
+        if (data.success && data.order) {
+          setOrder(data.order as AdminOrder);
+          setIsSearching(false);
+          return;
+        } else if (data.error && data.error.includes("phone number")) {
+          setSearchError(data.error);
+          setIsSearching(false);
+          return;
         }
+      } catch (err) {
+        console.error("Order lookup error:", err);
       }
     }
 

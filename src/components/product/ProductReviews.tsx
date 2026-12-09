@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Star, ShieldCheck, ThumbsUp, MessageSquarePlus, CheckCircle2, Sparkles, X } from "lucide-react";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 
 export interface ReviewItem {
   id: string;
@@ -81,36 +81,31 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
     let isMounted = true;
 
     async function fetchReviews() {
-      // 1. Try Supabase Database first
+      // 1. Try Server API Database first
       if (isSupabaseConfigured) {
         try {
-          const supabase = createClient();
-          if (supabase) {
-            const { data, error } = await (supabase as any)
-              .from("product_reviews")
-              .select("*")
-              .eq("product_id", productId)
-              .order("created_at", { ascending: false });
+          const res = await fetch(`/api/reviews?productId=${encodeURIComponent(productId)}`);
+          const result = await res.json();
+          const data = result.reviews;
 
-            if (!error && data && data.length > 0) {
-              const mapped: ReviewItem[] = data.map((d: any) => ({
-                id: d.id,
-                author: d.author_name || "Valued Patron",
-                city: d.city || "Pakistan",
-                rating: d.rating || 5,
-                date: new Date(d.created_at).toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                }),
-                title: d.title || "Refined Craftsmanship",
-                comment: d.comment || "",
-                verified: d.is_verified ?? true,
-                helpfulCount: d.helpful_count || 0,
-              }));
-              if (isMounted) setReviews(mapped);
-              return;
-            }
+          if (result.success && data && data.length > 0) {
+            const mapped: ReviewItem[] = data.map((d: any) => ({
+              id: d.id,
+              author: d.author_name || "Valued Patron",
+              city: d.city || "Pakistan",
+              rating: d.rating || 5,
+              date: new Date(d.created_at).toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              }),
+              title: d.title || "Refined Craftsmanship",
+              comment: d.comment || "",
+              verified: d.is_verified ?? true,
+              helpfulCount: d.helpful_count || 0,
+            }));
+            if (isMounted) setReviews(mapped);
+            return;
           }
         } catch {
           // Graceful fallback to local cache
@@ -181,32 +176,27 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
 
     let assignedId = "rev-" + Date.now();
 
-    // 1. Save to Supabase Database if table is provisioned
+    // 1. Save via Server API
     if (isSupabaseConfigured) {
       try {
-        const supabase = createClient();
-        if (supabase) {
-          const { data: inserted, error } = await (supabase as any)
-            .from("product_reviews")
-            .insert({
-              product_id: productId,
-              author_name: authorName.trim(),
-              city: authorCity.trim() || "Pakistan",
-              rating: formRating,
-              title: reviewTitle.trim(),
-              comment: reviewComment.trim(),
-              is_verified: true,
-              helpful_count: 0,
-            })
-            .select("id")
-            .single();
-
-          if (!error && inserted?.id) {
-            assignedId = inserted.id;
-          }
+        const res = await fetch("/api/reviews", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            productId,
+            authorName: authorName.trim(),
+            city: authorCity.trim() || "Pakistan",
+            rating: formRating,
+            title: reviewTitle.trim(),
+            comment: reviewComment.trim(),
+          }),
+        });
+        const inserted = await res.json();
+        if (inserted?.success && inserted?.id) {
+          assignedId = inserted.id;
         }
       } catch (dbErr) {
-        console.warn("Supabase insert skipped or table pending:", dbErr);
+        console.warn("Review submit error:", dbErr);
       }
     }
 
@@ -258,16 +248,14 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
       prev.map((r) => (r.id === id ? { ...r, helpfulCount: newCount } : r))
     );
 
-    // Sync to Supabase if not a client-side mock id
+    // Sync via Server API if not a client-side mock id
     if (isSupabaseConfigured && !id.startsWith("rev-")) {
       try {
-        const supabase = createClient();
-        if (supabase) {
-          await (supabase as any)
-            .from("product_reviews")
-            .update({ helpful_count: newCount })
-            .eq("id", id);
-        }
+        await fetch("/api/reviews", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id, helpfulCount: newCount }),
+        });
       } catch {}
     }
   };

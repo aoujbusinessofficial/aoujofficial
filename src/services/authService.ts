@@ -1,4 +1,4 @@
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { hashPassword, verifyPassword, generateOTP } from "@/lib/auth/crypto";
 
 export interface ProfileData {
@@ -43,7 +43,7 @@ export interface AuthResult {
 }
 
 // -----------------------------------------------------------------------------
-// 1. AUTHENTICATE USER (With 3 Failed Attempts -> 1 Hour Lockout)
+// 1. AUTHENTICATE USER (Via Secure Server API)
 // -----------------------------------------------------------------------------
 export const authenticateUser = async (
   email: string,
@@ -51,134 +51,22 @@ export const authenticateUser = async (
 ): Promise<AuthResult> => {
   const cleanEmail = email.trim().toLowerCase();
 
-  // 1. If Supabase is configured
   if (isSupabaseConfigured) {
-    const supabase = createClient();
-    if (supabase) {
-      try {
-        const { data: user, error } = await (supabase as any)
-          .from("profiles")
-          .select("*, user_measurements(*)")
-          .eq("email", cleanEmail)
-          .single();
-
-        if (error || !user) {
-          return {
-            success: false,
-            error: "No account found with this email. Please check your spelling or create an account.",
-          };
-        }
-
-        const now = Date.now();
-
-        // 2. Check if account is currently locked
-        if (user.locked_until) {
-          const lockTime = new Date(user.locked_until).getTime();
-          if (now < lockTime) {
-            const minutesLeft = Math.ceil((lockTime - now) / (60 * 1000));
-            return {
-              success: false,
-              isLocked: true,
-              lockoutRemainingMinutes: minutesLeft,
-              error: `Account is locked due to 3 failed attempts. Please try again in ${minutesLeft} minute(s) or reset your password using Forgot Password.`,
-            };
-          } else {
-            // Lockout period has elapsed, reset
-            await (supabase as any)
-              .from("profiles")
-              .update({ locked_until: null, failed_attempts: 0 })
-              .eq("id", user.id);
-            user.failed_attempts = 0;
-            user.locked_until = null;
-          }
-        }
-
-        // 3. Verify password
-        const currentFailed = Number(user.failed_attempts || 0);
-        let passwordMatches = false;
-
-        if (user.password_hash) {
-          passwordMatches = await verifyPassword(passwordInput, user.password_hash);
-        } else {
-          // If user was created before password_hash was set, accept password and set it
-          const newHash = await hashPassword(passwordInput);
-          await (supabase as any)
-            .from("profiles")
-            .update({ password_hash: newHash })
-            .eq("id", user.id);
-          passwordMatches = true;
-        }
-
-        // 4. Handle Incorrect Password
-        if (!passwordMatches) {
-          const newFailed = currentFailed + 1;
-
-          if (newFailed >= 3) {
-            // Lock out account for 1 hour (60 minutes)
-            const lockedUntilDate = new Date(now + 60 * 60 * 1000).toISOString();
-            await (supabase as any)
-              .from("profiles")
-              .update({
-                failed_attempts: newFailed,
-                locked_until: lockedUntilDate,
-              })
-              .eq("id", user.id);
-
-            return {
-              success: false,
-              isLocked: true,
-              lockoutRemainingMinutes: 60,
-              error:
-                "Incorrect password. Maximum 3 failed attempts reached! Your account has been locked for 1 hour. You can use 'Forgot Password' to reset it immediately.",
-            };
-          } else {
-            // Record failed attempt
-            await (supabase as any)
-              .from("profiles")
-              .update({ failed_attempts: newFailed })
-              .eq("id", user.id);
-
-            const remaining = 3 - newFailed;
-            return {
-              success: false,
-              attemptsRemaining: remaining,
-              error: `Incorrect password. Attempt ${newFailed} of 3. You have ${remaining} attempt(s) remaining before a 1-hour account lockout.`,
-            };
-          }
-        }
-
-        // 5. Password is Correct! Reset failed counters
-        if (currentFailed > 0 || user.locked_until) {
-          await (supabase as any)
-            .from("profiles")
-            .update({ failed_attempts: 0, locked_until: null })
-            .eq("id", user.id);
-        }
-
-        const m = user.user_measurements?.[0];
-
-        return {
-          success: true,
-          user: {
-            id: user.id,
-            email: user.email,
-            name: user.full_name,
-            phone: user.phone,
-            role: user.role || "CUSTOMER",
-            avatarUrl: user.avatar_url || undefined,
-            measurements: m
-              ? {
-                  bust: m.bust,
-                  waist: m.waist,
-                  hip: m.hip,
-                  shirtLength: m.shirt_length,
-                }
-              : undefined,
-          },
-        };
-      } catch (err: any) {
-        console.error("Supabase authentication error:", err);
-      }
+    try {
+      const res = await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "login",
+          email: cleanEmail,
+          password: passwordInput,
+        }),
+      });
+      const data = await res.json();
+      return data as AuthResult;
+    } catch (err: any) {
+      console.error("Server authentication error:", err);
+      return { success: false, error: "Unable to reach authentication server." };
     }
   }
 
@@ -188,10 +76,7 @@ export const authenticateUser = async (
     const localUser = localUsers[cleanEmail];
 
     if (!localUser) {
-      return {
-        success: false,
-        error: "No account found with this email.",
-      };
+      return { success: false, error: "No account found with this email." };
     }
 
     const now = Date.now();
@@ -248,7 +133,7 @@ export const authenticateUser = async (
 };
 
 // -----------------------------------------------------------------------------
-// 2. REGISTER USER (With Password Hash)
+// 2. REGISTER USER (Via Secure Server API)
 // -----------------------------------------------------------------------------
 export const registerUser = async (
   name: string,
@@ -257,60 +142,30 @@ export const registerUser = async (
   phone?: string
 ): Promise<AuthResult> => {
   const cleanEmail = email.trim().toLowerCase();
-  const hashedPassword = await hashPassword(passwordPlain);
 
   if (isSupabaseConfigured) {
-    const supabase = createClient();
-    if (supabase) {
-      try {
-        const { data: existing } = await (supabase as any)
-          .from("profiles")
-          .select("id")
-          .eq("email", cleanEmail)
-          .single();
-
-        if (existing) {
-          return {
-            success: false,
-            error: "An account with this email address already exists. Please sign in instead.",
-          };
-        }
-
-        const { data: newUser, error } = await (supabase as any)
-          .from("profiles")
-          .insert({
-            email: cleanEmail,
-            full_name: name.trim(),
-            phone: phone?.trim() || null,
-            password_hash: hashedPassword,
-            role: "CUSTOMER",
-            failed_attempts: 0,
-          })
-          .select()
-          .single();
-
-        if (error) {
-          console.error("Registration database error:", error);
-          return { success: false, error: error.message };
-        }
-
-        return {
-          success: true,
-          user: {
-            id: newUser.id,
-            email: newUser.email,
-            name: newUser.full_name,
-            phone: newUser.phone,
-            role: newUser.role || "CUSTOMER",
-          },
-        };
-      } catch (e: any) {
-        console.error("Supabase registration error:", e);
-      }
+    try {
+      const res = await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "signup",
+          name,
+          email: cleanEmail,
+          password: passwordPlain,
+          phone,
+        }),
+      });
+      const data = await res.json();
+      return data as AuthResult;
+    } catch (e: any) {
+      console.error("Server registration error:", e);
+      return { success: false, error: "Registration service unavailable." };
     }
   }
 
   // Local Storage fallback
+  const hashedPassword = await hashPassword(passwordPlain);
   try {
     const localUsers = JSON.parse(localStorage.getItem("aouj_local_profiles") || "{}");
     localUsers[cleanEmail] = {
@@ -347,45 +202,17 @@ export const requestPasswordResetOTP = async (
   email: string
 ): Promise<{ success: boolean; otp?: string; error?: string }> => {
   const cleanEmail = email.trim().toLowerCase();
-  const otpCode = generateOTP();
-  const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString(); // 15 mins
 
   if (isSupabaseConfigured) {
-    const supabase = createClient();
-    if (supabase) {
-      try {
-        const { data: user } = await (supabase as any)
-          .from("profiles")
-          .select("id")
-          .eq("email", cleanEmail)
-          .single();
+    try {
+      const res = await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "request-otp", email: cleanEmail }),
+      });
+      const data = await res.json();
 
-        if (!user) {
-          return {
-            success: false,
-            error: "No account found with this email address.",
-          };
-        }
-
-        // Store OTP in profiles table
-        await (supabase as any)
-          .from("profiles")
-          .update({
-            reset_otp: otpCode,
-            reset_otp_expires_at: expiresAt,
-          })
-          .eq("id", user.id);
-
-        // Also record in password_resets history if available
-        try {
-          await (supabase as any).from("password_resets").insert({
-            email: cleanEmail,
-            otp_code: otpCode,
-            expires_at: expiresAt,
-          });
-        } catch {}
-
-        // Dispatch real email via API
+      if (data.success && data.otp) {
         try {
           await fetch("/api/send-email", {
             method: "POST",
@@ -393,21 +220,23 @@ export const requestPasswordResetOTP = async (
             body: JSON.stringify({
               to: cleanEmail,
               type: "OTP",
-              data: { otp: otpCode },
+              data: { otp: data.otp },
             }),
           });
         } catch (mailErr) {
           console.warn("Email service trigger notice:", mailErr);
         }
-
-        return { success: true, otp: otpCode };
-      } catch (e: any) {
-        console.error("Supabase OTP request error:", e);
       }
+
+      return data;
+    } catch (e: any) {
+      console.error("OTP request error:", e);
+      return { success: false, error: "Unable to generate OTP." };
     }
   }
 
   // Local Storage fallback
+  const otpCode = generateOTP();
   try {
     const localOTPs = JSON.parse(localStorage.getItem("aouj_local_otps") || "{}");
     localOTPs[cleanEmail] = {
@@ -446,57 +275,30 @@ export const verifyOTPAndResetPassword = async (
     return { success: false, error: "New password must be at least 6 characters long." };
   }
 
-  const newHash = await hashPassword(newPasswordPlain);
-
   if (isSupabaseConfigured) {
-    const supabase = createClient();
-    if (supabase) {
-      try {
-        const { data: user, error } = await (supabase as any)
-          .from("profiles")
-          .select("id, reset_otp, reset_otp_expires_at")
-          .eq("email", cleanEmail)
-          .single();
-
-        if (error || !user) {
-          return { success: false, error: "Account not found." };
-        }
-
-        if (!user.reset_otp || user.reset_otp.trim() !== cleanOtp) {
-          return { success: false, error: "Invalid OTP code entered. Please check and try again." };
-        }
-
-        if (
-          user.reset_otp_expires_at &&
-          new Date(user.reset_otp_expires_at).getTime() < Date.now()
-        ) {
-          return { success: false, error: "This OTP has expired. Please request a new one." };
-        }
-
-        // Reset password, clear OTP, reset lockout
-        await (supabase as any)
-          .from("profiles")
-          .update({
-            password_hash: newHash,
-            reset_otp: null,
-            reset_otp_expires_at: null,
-            failed_attempts: 0,
-            locked_until: null,
-          })
-          .eq("id", user.id);
-
-        return { success: true };
-      } catch (e: any) {
-        return { success: false, error: e.message };
-      }
+    try {
+      const res = await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "reset-password",
+          email: cleanEmail,
+          otp: cleanOtp,
+          newPassword: newPasswordPlain,
+        }),
+      });
+      return await res.json();
+    } catch {
+      return { success: false, error: "Password reset service unavailable." };
     }
   }
 
-  // Local storage fallback
+  // Local Storage fallback
+  const newHash = await hashPassword(newPasswordPlain);
   try {
     const localOTPs = JSON.parse(localStorage.getItem("aouj_local_otps") || "{}");
-    const stored = localOTPs[cleanEmail];
-    if (!stored || stored.otp !== cleanOtp || Date.now() > stored.expiresAt) {
+    const entry = localOTPs[cleanEmail];
+    if (!entry || entry.otp !== cleanOtp || Date.now() > entry.expiresAt) {
       return { success: false, error: "Invalid or expired OTP code." };
     }
 
@@ -507,17 +309,14 @@ export const verifyOTPAndResetPassword = async (
       localUsers[cleanEmail].lockedUntil = null;
       localStorage.setItem("aouj_local_profiles", JSON.stringify(localUsers));
     }
-
-    delete localOTPs[cleanEmail];
-    localStorage.setItem("aouj_local_otps", JSON.stringify(localOTPs));
     return { success: true };
   } catch {
-    return { success: false, error: "Password reset failed." };
+    return { success: false, error: "Failed to reset password." };
   }
 };
 
 // -----------------------------------------------------------------------------
-// 4. PROFILE PICTURE / AVATAR UPLOAD & STORAGE
+// 4. PROFILE PICTURE / AVATAR & PROFILE UPDATES
 // -----------------------------------------------------------------------------
 export const updateProfileAvatar = async (
   email: string,
@@ -526,44 +325,29 @@ export const updateProfileAvatar = async (
   return updateUserProfile(email, { avatarUrl: avatarDataUrl });
 };
 
-// -----------------------------------------------------------------------------
-// 4b. UPDATE USER PROFILE (Name, Phone, Avatar)
-// -----------------------------------------------------------------------------
 export const updateUserProfile = async (
   email: string,
   updates: { fullName?: string; phone?: string; avatarUrl?: string }
 ): Promise<{ success: boolean; error?: string; profile?: any }> => {
   const cleanEmail = email.trim().toLowerCase();
 
-  const dbPayload: any = {};
-  if (updates.fullName !== undefined) dbPayload.full_name = updates.fullName.trim();
-  if (updates.phone !== undefined) dbPayload.phone = updates.phone.trim();
-  if (updates.avatarUrl !== undefined) dbPayload.avatar_url = updates.avatarUrl;
-
   if (isSupabaseConfigured) {
-    const supabase = createClient();
-    if (supabase) {
-      try {
-        const { data, error } = await (supabase as any)
-          .from("profiles")
-          .update(dbPayload)
-          .eq("email", cleanEmail)
-          .select()
-          .single();
-
-        if (error) {
-          console.error("Profile update error:", error);
-          return { success: false, error: error.message };
-        }
-
-        return { success: true, profile: data };
-      } catch (e: any) {
-        return { success: false, error: e.message };
-      }
+    try {
+      const res = await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "update-profile",
+          email: cleanEmail,
+          updates,
+        }),
+      });
+      return await res.json();
+    } catch (e: any) {
+      return { success: false, error: e.message };
     }
   }
 
-  // Local storage fallback
   try {
     const localUsers = JSON.parse(localStorage.getItem("aouj_local_profiles") || "{}");
     if (localUsers[cleanEmail]) {
@@ -579,7 +363,7 @@ export const updateUserProfile = async (
 };
 
 // -----------------------------------------------------------------------------
-// 4c. CHANGE PASSWORD (With Current Password Verification & Admin Override)
+// 4c. CHANGE PASSWORD
 // -----------------------------------------------------------------------------
 export const changeUserPassword = async (
   email: string,
@@ -594,63 +378,24 @@ export const changeUserPassword = async (
   }
 
   if (isSupabaseConfigured) {
-    const supabase = createClient();
-    if (supabase) {
-      try {
-        const { data: user, error } = await (supabase as any)
-          .from("profiles")
-          .select("id, password_hash, role")
-          .eq("email", cleanEmail)
-          .single();
-
-        if (error || !user) {
-          return { success: false, error: "User account not found." };
-        }
-
-        // If NOT admin override AND current password was provided, verify it
-        if (!isAdminOverride && user.password_hash && currentPasswordPlain) {
-          const isMatch = await verifyPassword(currentPasswordPlain, user.password_hash);
-          if (!isMatch) {
-            return { success: false, error: "Current password is incorrect. Please try again." };
-          }
-        }
-
-        const newHash = await hashPassword(newPasswordPlain);
-        const updatePayload: any = {
-          password_hash: newHash,
-          failed_attempts: 0,
-          locked_until: null,
-          updated_at: new Date().toISOString(),
-        };
-
-        const { error: updateError } = await (supabase as any)
-          .from("profiles")
-          .update(updatePayload)
-          .eq("id", user.id);
-
-        if (updateError) {
-          console.error("Supabase password update error:", updateError);
-          return { success: false, error: updateError.message };
-        }
-
-        // Also attempt to update plaintext 'password' column if it exists in the schema
-        try {
-          await (supabase as any)
-            .from("profiles")
-            .update({ password: newPasswordPlain })
-            .eq("id", user.id);
-        } catch {
-          // If password column does not exist, ignore
-        }
-
-        return { success: true };
-      } catch (e: any) {
-        return { success: false, error: e.message };
-      }
+    try {
+      const res = await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "change-password",
+          email: cleanEmail,
+          currentPassword: currentPasswordPlain,
+          newPassword: newPasswordPlain,
+          isAdminOverride,
+        }),
+      });
+      return await res.json();
+    } catch (e: any) {
+      return { success: false, error: e.message };
     }
   }
 
-  // Local storage fallback
   try {
     const localUsers = JSON.parse(localStorage.getItem("aouj_local_profiles") || "{}");
     const u = localUsers[cleanEmail];
@@ -679,23 +424,15 @@ export const changeUserPassword = async (
 // -----------------------------------------------------------------------------
 export const syncMeasurementsToSupabase = async (measurements: MeasurementData) => {
   if (!isSupabaseConfigured) return null;
-  const supabase = createClient();
-  if (!supabase) return null;
-
   try {
-    const { data, error } = await (supabase as any).from("user_measurements").insert({
-      user_id: measurements.userId,
-      bust: measurements.bust || null,
-      waist: measurements.waist || null,
-      hip: measurements.hip || null,
-      shirt_length: measurements.shirtLength || null,
-      notes: measurements.notes || null,
+    const res = await fetch("/api/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "sync-measurements", measurements }),
     });
-
-    if (error) console.warn("Measurements sync error:", error.message);
-    return data;
-  } catch (e) {
-    console.warn("Supabase measurements error:", e);
+    const data = await res.json();
+    return data.data || null;
+  } catch {
     return null;
   }
 };
@@ -704,30 +441,15 @@ export const syncProfileToSupabase = async (
   profile: ProfileData
 ): Promise<{ id: string; email: string } | null> => {
   if (!isSupabaseConfigured) return null;
-  const supabase = createClient();
-  if (!supabase) return null;
-
   try {
-    const { data, error } = await (supabase as any)
-      .from("profiles")
-      .upsert(
-        {
-          email: profile.email.toLowerCase(),
-          full_name: profile.fullName,
-          phone: profile.phone || null,
-        },
-        { onConflict: "email" }
-      )
-      .select("id, email")
-      .single();
-
-    if (error) {
-      console.warn("Could not sync profile to Supabase:", error.message);
-      return null;
-    }
-    return data as { id: string; email: string };
-  } catch (e) {
-    console.warn("Supabase profile sync error:", e);
+    const res = await fetch("/api/auth", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "sync-profile", profile }),
+    });
+    const data = await res.json();
+    return data.data || null;
+  } catch {
     return null;
   }
 };

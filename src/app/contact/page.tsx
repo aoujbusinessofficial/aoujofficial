@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import {
   Mail,
   Phone,
@@ -39,23 +39,23 @@ export default function ContactPage() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // 1. Save query directly to Supabase Database
+    // 1. Save query securely via Server API
     if (isSupabaseConfigured) {
-      const supabase = createClient();
-      if (supabase) {
-        try {
-          await (supabase as any).from("contact_inquiries").insert({
+      try {
+        await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
             name: name.trim(),
             email: email.trim(),
             phone: phone.trim(),
-            order_number: orderNumber.trim() || null,
+            orderNumber: orderNumber.trim() || null,
             subject,
             message: message.trim(),
-            status: "NEW",
-          });
-        } catch (dbErr) {
-          console.warn("Could not save inquiry to Supabase:", dbErr);
-        }
+          }),
+        });
+      } catch (dbErr) {
+        console.warn("Could not save inquiry:", dbErr);
       }
     }
 

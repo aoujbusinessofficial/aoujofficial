@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
+import {
+  fetchAllPromos,
+  createPromoCode,
+  togglePromoStatus,
+  deletePromoCode,
+} from "@/services/adminService";
 import {
   Tag,
   Plus,
@@ -69,21 +75,14 @@ export default function AdminPromosPage() {
       return;
     }
 
-    const supabase = createClient();
-    if (supabase) {
-      const { data } = await (supabase as any)
-        .from("promo_codes")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (data && data.length > 0) {
-        setPromos(data);
-        try {
-          localStorage.setItem("aouj_local_promos", JSON.stringify(data));
-        } catch {}
-      } else {
-        setPromos([]);
-      }
+    const data = await fetchAllPromos();
+    if (data && data.length > 0) {
+      setPromos(data);
+      try {
+        localStorage.setItem("aouj_local_promos", JSON.stringify(data));
+      } catch {}
+    } else {
+      setPromos([]);
     }
     setIsLoading(false);
   };
@@ -99,22 +98,18 @@ export default function AdminPromosPage() {
     setIsSaving(true);
     const cleanedCode = newCode.trim().toUpperCase();
 
-    // 1. Save to Supabase if configured
+    // 1. Save via secure Admin API if configured
     if (isSupabaseConfigured) {
-      const supabase = createClient();
-      if (supabase) {
-        const { error } = await (supabase as any).from("promo_codes").insert({
-          code: cleanedCode,
-          discount_percent: discountPercent,
-          min_order_amount: minOrder,
-          is_active: true,
-        });
+      const res = await createPromoCode({
+        code: cleanedCode,
+        discount_percent: discountPercent,
+        min_order_amount: minOrder,
+      });
 
-        if (error) {
-          setFeedback(`Error: ${error.message}`);
-          setIsSaving(false);
-          return;
-        }
+      if (!res.success) {
+        setFeedback(`Error: ${res.error}`);
+        setIsSaving(false);
+        return;
       }
     }
 
@@ -157,13 +152,7 @@ export default function AdminPromosPage() {
     } catch {}
 
     if (isSupabaseConfigured) {
-      const supabase = createClient();
-      if (supabase) {
-        await (supabase as any)
-          .from("promo_codes")
-          .update({ is_active: updatedStatus })
-          .eq("id", promo.id);
-      }
+      await togglePromoStatus(promo.id, updatedStatus);
     }
   };
 
@@ -178,10 +167,7 @@ export default function AdminPromosPage() {
     } catch {}
 
     if (isSupabaseConfigured) {
-      const supabase = createClient();
-      if (supabase) {
-        await (supabase as any).from("promo_codes").delete().eq("id", promoId);
-      }
+      await deletePromoCode(promoId);
     }
   };
 
