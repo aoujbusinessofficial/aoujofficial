@@ -26,6 +26,14 @@
 
 **AOUJ** is a modern, full-stack luxury fashion e-commerce storefront and atelier admin portal built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **Supabase**. Designed with an editorial aesthetic, smooth animations, and secure role-based architecture.
 
+<div align="center">
+
+| Atelier & Couture | Luxury Editorial | Timeless Craft |
+| :---: | :---: | :---: |
+| <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=500&q=80" width="260" height="320" alt="Luxury Fashion Atelier" /> | <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=500&q=80" width="260" height="320" alt="Luxury Wardrobe" /> | <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=500&q=80" width="260" height="320" alt="Boutique Collection" /> |
+
+</div>
+
 ---
 
 ## 🚀 Features
@@ -135,11 +143,11 @@ supabase/           # SQL schemas, RLS policies, and seed scripts
 
 ---
 
-## 👨‍💻 Author
+## ✦ Credit
 
 <div align="center">
 
-**Built by M Bilal Fazal**
+**Credit goes to M Bilal**
 
 [![Gmail](https://img.shields.io/badge/Gmail-bilalfaz666%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:bilalfaz666@gmail.com)
 
