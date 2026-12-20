@@ -30,7 +30,7 @@
 
 | Atelier & Couture | Luxury Editorial | Timeless Craft |
 | :---: | :---: | :---: |
-| <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=500&q=80" width="260" height="320" alt="Luxury Fashion Atelier" /> | <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=500&q=80" width="260" height="320" alt="Luxury Wardrobe" /> | <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=500&q=80" width="260" height="320" alt="Boutique Collection" /> |
+| <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=400&h=500&q=80" width="260" height="325" alt="Luxury Fashion Atelier" /> | <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&h=500&q=80" width="260" height="325" alt="Luxury Editorial" /> | <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=400&h=500&q=80" width="260" height="325" alt="Timeless Craft" /> |
 
 </div>
 
