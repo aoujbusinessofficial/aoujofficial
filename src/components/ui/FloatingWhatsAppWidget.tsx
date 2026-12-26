@@ -1,16 +1,66 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { MessageCircle, X, Send } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { X, Send } from "lucide-react";
 
 export function FloatingWhatsAppWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [isClient, setIsClient] = useState(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const dragRef = useRef<{
+    isDragging: boolean;
+    hasMoved: boolean;
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+  }>({
+    isDragging: false,
+    hasMoved: false,
+    startX: 0,
+    startY: 0,
+    origX: 0,
+    origY: 0,
+  });
 
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    dragRef.current = {
+      isDragging: true,
+      hasMoved: false,
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: offset.x,
+      origY: offset.y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!dragRef.current.isDragging) return;
+    const dx = e.clientX - dragRef.current.startX;
+    const dy = e.clientY - dragRef.current.startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+      dragRef.current.hasMoved = true;
+    }
+    setOffset({
+      x: dragRef.current.origX + dx,
+      y: dragRef.current.origY + dy,
+    });
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!dragRef.current.isDragging) return;
+    dragRef.current.isDragging = false;
+    e.currentTarget.releasePointerCapture(e.pointerId);
+    if (!dragRef.current.hasMoved) {
+      setIsOpen((prev) => !prev);
+    }
+  };
 
   if (!isClient) return null;
 
@@ -35,7 +85,10 @@ export function FloatingWhatsAppWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div
+      className="fixed bottom-6 right-6 z-50 flex flex-col items-end"
+      style={{ transform: `translate3d(${offset.x}px, ${offset.y}px, 0)` }}
+    >
       {/* POPUP CHAT WINDOW */}
       {isOpen && (
         <div className="mb-3 w-[310px] sm:w-[340px] bg-[#F4F0E8] border border-[#D7D0C3] shadow-2xl rounded-sm overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-200">
@@ -146,15 +199,24 @@ export function FloatingWhatsAppWidget() {
 
       {/* Floating Toggle Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        type="button"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
         aria-label="Chat on WhatsApp"
-        className="group relative flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-3 rounded-full shadow-xl transition-all duration-300 hover:scale-105 cursor-pointer"
+        className="group relative flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-3 rounded-full shadow-xl transition-shadow duration-300 hover:scale-105 cursor-grab active:cursor-grabbing touch-none select-none"
       >
         <span className="relative flex h-3 w-3">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
           <span className="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
         </span>
-        <MessageCircle size={20} className="text-white fill-white" />
+        <svg
+          viewBox="0 0 32 32"
+          className="w-5 h-5 fill-white shrink-0"
+          aria-hidden="true"
+        >
+          <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.347.613 4.64 1.773 6.667L2.667 29.333l6.827-1.787A13.28 13.28 0 0 0 16.004 29.333c7.36 0 13.333-5.973 13.333-13.333S23.364 2.667 16.004 2.667zm7.773 18.88c-.32.907-1.88 1.733-2.613 1.84-.693.107-1.573.147-2.547-.16-.587-.187-1.347-.44-2.32-.867-4.08-1.76-6.747-5.867-6.947-6.133-.2-.267-1.653-2.2-1.653-4.2s1.04-2.987 1.413-3.387c.373-.4.813-.507 1.08-.507h.773c.253 0 .587-.093.92.707.347.827 1.173 2.867 1.28 3.08.107.213.173.453.027.72-.133.267-.2.44-.4.68-.2.24-.427.533-.6.72-.2.2-.413.427-.173.84.24.4 1.067 1.76 2.293 2.853 1.573 1.4 2.893 1.84 3.307 2.04.413.2.653.173.893-.107.24-.28 1.027-1.2 1.307-1.613.28-.413.547-.347.92-.2.373.147 2.387 1.12 2.8 1.333.413.213.68.307.787.48.107.173.107 1-.213 1.907z" />
+        </svg>
         <span className="text-xs font-sans font-semibold tracking-wider uppercase hidden sm:inline-block">
           Chat With Us
         </span>
