@@ -96,9 +96,11 @@ export function FloatingWhatsAppWidget() {
           <div className="bg-[#17212D] text-[#F4F0E8] p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="w-9 h-9 rounded-full bg-[#B89B68] flex items-center justify-center text-white font-serif font-bold text-sm">
-                  A
-                </div>
+                <img
+                  src="/icon.png"
+                  alt="AOUJ"
+                  className="w-9 h-9 rounded-full object-cover border border-[#B89B68]/40"
+                />
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-[#17212D]" />
               </div>
               <div>
