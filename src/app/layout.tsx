@@ -19,8 +19,8 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.aoujofficial.com"),
   title: {
-    default: "AOUJ | Luxury Pakistani Fashion, Embroidered Pret & Couture",
-    template: "%s | AOUJ Atelier Official",
+    default: "AOUJ Official",
+    template: "%s | AOUJ Official",
   },
   description:
     "Explore AOUJ - Premier Pakistani luxury clothing house. Designer embroidered pret, handcrafted festive suits, pure lawn co-ords, and mother-daughter matching couture with nationwide express delivery.",
