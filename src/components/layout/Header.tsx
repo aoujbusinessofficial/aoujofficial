@@ -84,8 +84,10 @@ export const Header: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#D8C9B6]/60 transition-all duration-300 ${
-        isScrolled ? "shadow-sm py-2" : "py-3 sm:py-4"
+      className={`sticky top-0 z-40 backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 ${
+        isScrolled
+          ? "bg-[#FAF7F2]/75 border-b border-[#D8C9B6]/30 shadow-[0_8px_32px_rgba(33,26,18,0.06)] py-2"
+          : "bg-[#FAF7F2]/55 border-b border-transparent py-3 sm:py-4"
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
@@ -142,7 +144,7 @@ export const Header: React.FC = () => {
                   }}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search pret, lawn, suits..."
-                  className="w-full bg-[#FAF7F2] border-b border-[#D8C9B6] text-[11px] font-sans py-1.5 pl-7 pr-7 text-[#211A12] placeholder:text-[#3A2E21]/50 focus:outline-none focus:border-[#907553] transition-colors"
+                  className="w-full bg-transparent border-b border-[#D8C9B6]/70 text-[11px] font-sans py-1.5 pl-7 pr-7 text-[#211A12] placeholder:text-[#3A2E21]/50 focus:outline-none focus:border-[#907553] transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -160,7 +162,7 @@ export const Header: React.FC = () => {
 
               {/* Live Auto-Suggestions Dropdown */}
               {showSuggestions && (
-                <div className="absolute top-full right-0 mt-2 w-80 sm:w-96 bg-[#FAF7F2] border border-[#D8C9B6] shadow-2xl z-50 p-3 rounded-none animate-fadeIn">
+                <div className="absolute top-full right-0 mt-2 w-80 sm:w-96 bg-[#FAF7F2]/90 backdrop-blur-xl border border-[#D8C9B6]/50 shadow-2xl z-50 p-3 rounded-none animate-fadeIn">
                   <div className="flex items-center justify-between pb-2 border-b border-[#D8C9B6]/60 mb-2">
                     <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#907553] font-semibold flex items-center gap-1.5">
                       <Sparkles size={12} />
