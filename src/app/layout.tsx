@@ -60,7 +60,7 @@ export const metadata: Metadata = {
       "Timeless Pakistani luxury pret, artisanal embroidered lawn, and bespoke festive couture handcrafted for elegance.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
+        url: "/aouj-concierge-logo.jpg",
         width: 1200,
         height: 630,
         alt: "AOUJ Luxury Pakistani Couture Collection",
@@ -72,9 +72,7 @@ export const metadata: Metadata = {
     title: "AOUJ | Luxury Pakistani Fashion & Pret",
     description:
       "Handcrafted Pakistani pret, embroidered lawn, and bespoke festive wear delivered across Pakistan.",
-    images: [
-      "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=1200&auto=format&fit=crop",
-    ],
+    images: ["/aouj-concierge-logo.jpg"],
     creator: "@aoujofficial",
   },
   robots: {
