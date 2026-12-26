@@ -292,6 +292,70 @@ function ProductsContent() {
             ))}
           </div>
         )}
+
+        {/* FAQs Section */}
+        <section id="faqs" className="mt-16 sm:mt-20 pt-12 border-t border-[#D7D0C3]">
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-10 space-y-2">
+              <p className="text-[11px] uppercase tracking-[0.25em] text-[#B89B68] font-sans font-semibold">
+                Atelier Assistance
+              </p>
+              <h2
+                className="text-2xl sm:text-3xl text-[#17212D] font-normal"
+                style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
+              >
+                Frequently Asked Questions
+              </h2>
+              <p className="text-xs sm:text-sm font-sans text-[#344354]/80">
+                Everything you need to know about ordering, sizing, delivery, and returns at AOUJ.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {[
+                {
+                  q: "How do I place an order on AOUJ?",
+                  a: "Browse our collections, select your preferred size and color, and click 'Add to Bag'. Once ready, proceed to your Cart to complete checkout with your delivery details.",
+                },
+                {
+                  q: "What is your Return & Exchange policy?",
+                  a: "You may initiate a Return Request within 10 days of parcel arrival for unworn, unwashed, undamaged, and unaltered items with all original tags attached. Note that sale articles and custom orders are non-refundable and non-exchangeable.",
+                },
+                {
+                  q: "How can I track my order?",
+                  a: "Visit our Track Order page and enter your Order ID or tracking reference to view real-time status updates from our atelier to your doorstep.",
+                },
+                {
+                  q: "Are custom-stitched or bespoke orders refundable?",
+                  a: "Custom orders are tailored to your individual specifications and are non-refundable/exchangeable. However, if an incorrect item is delivered due to a production error on our end, you are eligible for a full refund, product exchange, or complimentary remake.",
+                },
+                {
+                  q: "How long does refund processing take?",
+                  a: "Refunds undergo two phases: up to 15 business days in our internal system, followed by your bank's standard processing time.",
+                },
+                {
+                  q: "How can I contact AOUJ Customer Care?",
+                  a: "Reach our Customer Service team via WhatsApp at +92 342-6300002 (Adnan) or email us at aoujbusinessofficial@gmail.com.",
+                },
+              ].map((faq, idx) => (
+                <details
+                  key={idx}
+                  className="group bg-[#FFFFFF] border border-[#D7D0C3] px-5 py-4 transition-colors open:border-[#B89B68]"
+                >
+                  <summary className="flex items-center justify-between cursor-pointer list-none text-xs sm:text-sm font-sans font-medium text-[#17212D] group-open:text-[#B89B68] transition-colors">
+                    <span>{faq.q}</span>
+                    <span className="ml-4 text-[#B89B68] text-base font-light transition-transform duration-200 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 pt-3 border-t border-[#D7D0C3]/60 text-xs font-sans text-[#344354] leading-relaxed">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />
