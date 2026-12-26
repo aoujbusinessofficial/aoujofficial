@@ -388,7 +388,7 @@ export default function ContactPage() {
 
         {/* Refunds, Returns & Exchanges Policy Section */}
         <section id="return-policy" className="mt-16 pt-12 border-t border-[#D7D0C3]">
-          <div className="max-w-4xl mx-auto bg-[#FFFFFF] border border-[#D7D0C3] p-6 sm:p-10 shadow-sm">
+          <div className="max-w-4xl mx-auto bg-[#F4F0E8] border border-[#D7D0C3] p-6 sm:p-10 shadow-sm">
             <div className="text-center mb-8 space-y-2">
               <p className="text-[11px] uppercase tracking-[0.25em] text-[#B89B68] font-sans font-semibold">
                 AOUJ Atelier Policy
