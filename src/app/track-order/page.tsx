@@ -168,7 +168,7 @@ function TrackOrderContent() {
   const currentStepIndex = order ? getStepProgressIndex(order.orderStatus) : 0;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#211A12]">
+    <div className="min-h-screen flex flex-col bg-[#F4F0E8] text-[#17212D]">
       <AnnouncementBar />
       <Header />
 
@@ -176,36 +176,36 @@ function TrackOrderContent() {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#3A2E21]/70"
+          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70"
         >
-          <Link href="/" className="hover:text-[#907553] transition-colors">
+          <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
           </Link>
           <ChevronRight size={12} />
-          <span className="text-[#151007] font-medium">Order Tracking</span>
+          <span className="text-[#17212D] font-medium">Order Tracking</span>
         </nav>
 
         {/* Hero Section */}
         <div className="text-center max-w-xl mx-auto space-y-2">
-          <p className="text-[11px] uppercase tracking-[0.25em] text-[#907553] font-semibold">
+          <p className="text-[11px] uppercase tracking-[0.25em] text-[#B89B68] font-semibold">
             LOGISTICS &amp; HEIRLOOM CONCIERGE
           </p>
           <h1
-            className="text-3xl sm:text-4xl md:text-5xl font-normal text-[#151007] tracking-wide uppercase"
+            className="text-3xl sm:text-4xl md:text-5xl font-normal text-[#17212D] tracking-wide uppercase"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             Track Your Order
           </h1>
-          <p className="text-xs sm:text-sm font-sans text-[#3A2E21]/80 leading-relaxed">
+          <p className="text-xs sm:text-sm font-sans text-[#344354]/80 leading-relaxed">
             Enter your order reference code and phone number to view live crafting and courier status.
           </p>
         </div>
 
         {/* Tracking Search Form */}
-        <div className="max-w-xl mx-auto bg-[#F7F1E8] border border-[#D8C9B6] p-6 sm:p-8 shadow-sm">
+        <div className="max-w-xl mx-auto bg-[#F4F0E8] border border-[#D7D0C3] p-6 sm:p-8 shadow-sm">
           <form onSubmit={handleSearch} className="space-y-4">
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-semibold mb-1">
+              <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-semibold mb-1">
                 Order Reference Code *
               </label>
               <input
@@ -214,12 +214,12 @@ function TrackOrderContent() {
                 value={orderNumberInput}
                 onChange={(e) => setOrderNumberInput(e.target.value)}
                 placeholder="e.g. AOUJ-20261017-1234"
-                className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-3 text-xs sm:text-sm font-mono uppercase focus:outline-none focus:border-[#907553]"
+                className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-3 text-xs sm:text-sm font-mono uppercase focus:outline-none focus:border-[#B89B68]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-semibold mb-1">
+              <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-semibold mb-1">
                 Phone Number (Optional verification)
               </label>
               <input
@@ -227,7 +227,7 @@ function TrackOrderContent() {
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value)}
                 placeholder="e.g. 0300-1234567"
-                className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-3 text-xs sm:text-sm font-sans focus:outline-none focus:border-[#907553]"
+                className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-3 text-xs sm:text-sm font-sans focus:outline-none focus:border-[#B89B68]"
               />
             </div>
 
@@ -241,7 +241,7 @@ function TrackOrderContent() {
             <button
               type="submit"
               disabled={isSearching}
-              className="w-full py-3 bg-[#151007] text-[#FAF7F2] text-xs uppercase tracking-widest font-sans font-medium hover:bg-[#907553] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-50"
+              className="w-full py-3 bg-[#17212D] text-[#F4F0E8] text-xs uppercase tracking-widest font-sans font-medium hover:bg-[#B89B68] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm disabled:opacity-50"
             >
               <Search size={14} />
               <span>{isSearching ? "LOCATING DOSSIER..." : "TRACK CONSIGNMENT"}</span>
@@ -251,20 +251,20 @@ function TrackOrderContent() {
 
         {/* Live Order Result Details */}
         {order && (
-          <div className="bg-[#FAF7F2] border border-[#D8C9B6] p-6 sm:p-10 space-y-8 animate-fadeIn shadow-md">
+          <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-6 sm:p-10 space-y-8 animate-fadeIn shadow-md">
             {/* Top Bar with Number & Print Receipt */}
-            <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-[#D8C9B6] pb-5">
+            <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-[#D7D0C3] pb-5">
               <div>
-                <p className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#907553] font-semibold">
+                <p className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#B89B68] font-semibold">
                   LIVE CONSIGNMENT PROGRESS
                 </p>
                 <h3
-                  className="text-2xl sm:text-3xl text-[#151007] font-normal"
+                  className="text-2xl sm:text-3xl text-[#17212D] font-normal"
                   style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                 >
                   Order #{order.orderNumber}
                 </h3>
-                <p className="text-xs font-sans text-[#3A2E21]/70 mt-1">
+                <p className="text-xs font-sans text-[#344354]/70 mt-1">
                   Placed on {new Date(order.createdAt).toLocaleDateString("en-PK", {
                     year: "numeric",
                     month: "long",
@@ -277,7 +277,7 @@ function TrackOrderContent() {
                 <button
                   type="button"
                   onClick={() => setShowInvoiceModal(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#F7F1E8] border border-[#D8C9B6] text-xs font-sans uppercase tracking-wider text-[#151007] hover:bg-[#907553] hover:text-[#FAF7F2] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#F4F0E8] border border-[#D7D0C3] text-xs font-sans uppercase tracking-wider text-[#17212D] hover:bg-[#B89B68] hover:text-[#F4F0E8] transition-colors cursor-pointer"
                 >
                   <FileText size={14} />
                   <span>View / Print Invoice</span>
@@ -301,9 +301,9 @@ function TrackOrderContent() {
             <div className="py-4">
               <div className="relative">
                 {/* Connecting Track Line */}
-                <div className="hidden sm:block absolute top-5 left-8 right-8 h-0.5 bg-[#D8C9B6] -z-0" />
+                <div className="hidden sm:block absolute top-5 left-8 right-8 h-0.5 bg-[#D7D0C3] -z-0" />
                 <div
-                  className="hidden sm:block absolute top-5 left-8 h-0.5 bg-[#907553] transition-all duration-700 -z-0"
+                  className="hidden sm:block absolute top-5 left-8 h-0.5 bg-[#B89B68] transition-all duration-700 -z-0"
                   style={{
                     width: `${(currentStepIndex / (STEPS.length - 1)) * 85}%`,
                   }}
@@ -322,10 +322,10 @@ function TrackOrderContent() {
                         <div
                           className={`w-10 h-10 rounded-full flex items-center justify-center font-sans text-xs font-bold transition-all border ${
                             isCurrent
-                              ? "bg-[#907553] text-[#FAF7F2] border-[#151007] ring-4 ring-[#907553]/20 scale-110"
+                              ? "bg-[#B89B68] text-[#F4F0E8] border-[#17212D] ring-4 ring-[#B89B68]/20 scale-110"
                               : isPassed
-                              ? "bg-[#151007] text-[#FAF7F2] border-[#151007]"
-                              : "bg-[#FAF7F2] text-[#3A2E21]/40 border-[#D8C9B6]"
+                              ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D]"
+                              : "bg-[#F4F0E8] text-[#344354]/40 border-[#D7D0C3]"
                           }`}
                         >
                           {isPassed ? <CheckCircle2 size={18} /> : idx + 1}
@@ -334,15 +334,15 @@ function TrackOrderContent() {
                           <p
                             className={`text-xs font-sans uppercase tracking-wider font-semibold ${
                               isCurrent
-                                ? "text-[#907553]"
+                                ? "text-[#B89B68]"
                                 : isPassed
-                                ? "text-[#151007]"
-                                : "text-[#3A2E21]/50"
+                                ? "text-[#17212D]"
+                                : "text-[#344354]/50"
                             }`}
                           >
                             {step.label}
                           </p>
-                          <p className="text-[11px] font-sans text-[#3A2E21]/70">
+                          <p className="text-[11px] font-sans text-[#344354]/70">
                             {step.desc}
                           </p>
                         </div>
@@ -355,27 +355,27 @@ function TrackOrderContent() {
 
             {/* Shipping & Consignment Summary Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs font-sans">
-              <div className="p-4 bg-[#F7F1E8] border border-[#D8C9B6] space-y-1.5">
-                <p className="text-[10px] uppercase font-sans tracking-widest text-[#907553] font-semibold">
+              <div className="p-4 bg-[#F4F0E8] border border-[#D7D0C3] space-y-1.5">
+                <p className="text-[10px] uppercase font-sans tracking-widest text-[#B89B68] font-semibold">
                   DELIVERY DESTINATION
                 </p>
-                <p className="font-semibold text-sm text-[#151007]">{order.customerName}</p>
-                <p className="text-[#3A2E21]">{order.shippingAddress}</p>
-                <p className="text-[#3A2E21]">City: {order.city}</p>
-                <p className="text-[#3A2E21]">Phone: {order.customerPhone}</p>
+                <p className="font-semibold text-sm text-[#17212D]">{order.customerName}</p>
+                <p className="text-[#344354]">{order.shippingAddress}</p>
+                <p className="text-[#344354]">City: {order.city}</p>
+                <p className="text-[#344354]">Phone: {order.customerPhone}</p>
               </div>
 
-              <div className="p-4 bg-[#F7F1E8] border border-[#D8C9B6] space-y-1.5">
-                <p className="text-[10px] uppercase font-sans tracking-widest text-[#907553] font-semibold">
+              <div className="p-4 bg-[#F4F0E8] border border-[#D7D0C3] space-y-1.5">
+                <p className="text-[10px] uppercase font-sans tracking-widest text-[#B89B68] font-semibold">
                   PAYMENT &amp; LOGISTICS
                 </p>
-                <p className="text-[#151007]">
+                <p className="text-[#17212D]">
                   Payment Method: <strong>{order.paymentMethod}</strong>
                 </p>
-                <p className="text-[#151007]">
+                <p className="text-[#17212D]">
                   Courier: <strong>TCS / Leopards Insured Express</strong>
                 </p>
-                <p className="text-[#151007]">
+                <p className="text-[#17212D]">
                   Grand Total: <strong>{formatPrice(order.grandTotal)}</strong>
                 </p>
                 <p className="text-emerald-800 font-medium">
@@ -386,15 +386,15 @@ function TrackOrderContent() {
 
             {/* Ordered Items List */}
             <div className="space-y-3 pt-2">
-              <h4 className="text-xs font-sans font-semibold uppercase tracking-wider text-[#151007]">
+              <h4 className="text-xs font-sans font-semibold uppercase tracking-wider text-[#17212D]">
                 Enclosed Pieces ({order.items.length})
               </h4>
 
-              <div className="border border-[#D8C9B6] divide-y divide-[#D8C9B6]/60">
+              <div className="border border-[#D7D0C3] divide-y divide-[#D7D0C3]/60">
                 {order.items.map((item, idx) => (
-                  <div key={idx} className="p-4 flex gap-4 items-start bg-[#FAF7F2]">
+                  <div key={idx} className="p-4 flex gap-4 items-start bg-[#F4F0E8]">
                     {item.productImage && (
-                      <div className="relative w-16 h-20 bg-[#F2EAE0] border border-[#D8C9B6] shrink-0 overflow-hidden">
+                      <div className="relative w-16 h-20 bg-[#F4F0E8] border border-[#D7D0C3] shrink-0 overflow-hidden">
                         <Image
                           src={item.productImage}
                           alt={item.productName}
@@ -407,29 +407,29 @@ function TrackOrderContent() {
 
                     <div className="flex-1 space-y-1 text-xs font-sans">
                       <div className="flex justify-between items-start">
-                        <h5 className="font-semibold text-[#151007]">{item.productName}</h5>
-                        <p className="font-medium text-[#151007]">
+                        <h5 className="font-semibold text-[#17212D]">{item.productName}</h5>
+                        <p className="font-medium text-[#17212D]">
                           {formatPrice(item.lineTotal)}
                         </p>
                       </div>
 
-                      <p className="text-[#3A2E21]/80">
+                      <p className="text-[#344354]/80">
                         Qty: {item.quantity} × {formatPrice(item.unitPrice)}
                       </p>
 
                       <div className="pt-1 space-y-1">
                         {item.selectedWomanSize && (
-                          <div className="inline-block mr-2 px-2 py-0.5 bg-[#F2EAE0] border border-[#D8C9B6] text-[11px] text-[#151007]">
+                          <div className="inline-block mr-2 px-2 py-0.5 bg-[#F4F0E8] border border-[#D7D0C3] text-[11px] text-[#17212D]">
                             Woman Size: <strong>{item.selectedWomanSize}</strong>
                           </div>
                         )}
                         {item.selectedGirlSize && (
-                          <div className="inline-block mr-2 px-2 py-0.5 bg-[#F2EAE0] border border-[#D8C9B6] text-[11px] text-[#151007]">
+                          <div className="inline-block mr-2 px-2 py-0.5 bg-[#F4F0E8] border border-[#D7D0C3] text-[11px] text-[#17212D]">
                             Girl Size: <strong>{item.selectedGirlSize}</strong>
                           </div>
                         )}
                         {item.isCustomSize && (
-                          <div className="mt-1 p-2 bg-[#F7F1E8] border border-[#907553] text-[11px] text-[#907553]">
+                          <div className="mt-1 p-2 bg-[#F4F0E8] border border-[#B89B68] text-[11px] text-[#B89B68]">
                             Bespoke Tailoring Request Confirmed
                           </div>
                         )}
@@ -460,8 +460,8 @@ export default function TrackOrderPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center">
-          <p className="font-serif text-xl text-[#907553]">Loading Order Tracking...</p>
+        <div className="min-h-screen bg-[#F4F0E8] flex items-center justify-center">
+          <p className="font-serif text-xl text-[#B89B68]">Loading Order Tracking...</p>
         </div>
       }
     >

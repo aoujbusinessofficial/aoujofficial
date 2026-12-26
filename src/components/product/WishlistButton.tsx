@@ -52,8 +52,8 @@ export const WishlistButton: React.FC<WishlistButtonProps> = ({
       title={isWishlisted ? "In your Wishlist" : "Add to Wishlist"}
       className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 backdrop-blur-md cursor-pointer ${
         isWishlisted
-          ? "bg-[#FAF7F2] text-[#907553] shadow-md border border-[#907553]/40"
-          : "bg-[#FAF7F2]/85 text-[#211A12] hover:bg-[#FAF7F2] hover:text-[#907553] shadow-sm"
+          ? "bg-[#F4F0E8] text-[#B89B68] shadow-md border border-[#B89B68]/40"
+          : "bg-[#F4F0E8]/85 text-[#17212D] hover:bg-[#F4F0E8] hover:text-[#B89B68] shadow-sm"
       } ${className}`}
     >
       <Heart
@@ -61,7 +61,7 @@ export const WishlistButton: React.FC<WishlistButtonProps> = ({
         strokeWidth={1.75}
         className={`transition-all duration-300 ${
           isWishlisted
-            ? "fill-[#907553] text-[#907553] scale-110"
+            ? "fill-[#B89B68] text-[#B89B68] scale-110"
             : "hover:scale-110"
         }`}
       />

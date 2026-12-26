@@ -61,7 +61,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className = "
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container with 4:5 aspect ratio */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F2EAE0] mb-3 block">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F4F0E8] mb-3 block">
         {/* Clickable Image Link */}
         <Link
           href={`/products/${product.id}`}
@@ -98,7 +98,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className = "
               isHovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"
             }`}
           >
-            <div className="w-full py-2.5 bg-[#FAF7F2]/95 hover:bg-[#151007] text-[#151007] hover:text-[#FAF7F2] text-[10px] tracking-[0.2em] uppercase font-sans font-medium backdrop-blur-sm transition-all duration-200 border border-[#D8C9B6] hover:border-[#151007] text-center flex items-center justify-center gap-1.5 shadow-sm">
+            <div className="w-full py-2.5 bg-[#F4F0E8]/95 hover:bg-[#17212D] text-[#17212D] hover:text-[#F4F0E8] text-[10px] tracking-[0.2em] uppercase font-sans font-medium backdrop-blur-sm transition-all duration-200 border border-[#D7D0C3] hover:border-[#17212D] text-center flex items-center justify-center gap-1.5 shadow-sm">
               <span className="inherit">SELECT SIZE &amp; SHOP</span>
               <ArrowRight size={12} className="inherit" />
             </div>
@@ -121,34 +121,34 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className = "
       {/* Product Details */}
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] uppercase font-sans tracking-[0.16em] text-[#907553] font-medium">
+          <span className="text-[10px] uppercase font-sans tracking-[0.16em] text-[#B89B68] font-medium">
             {product.category}
           </span>
-          <span className="text-[10px] font-sans text-[#3A2E21]/60">
+          <span className="text-[10px] font-sans text-[#344354]/60">
             {product.sizes[0]} {product.sizes.length > 1 ? `+${product.sizes.length - 1} sizes` : ""}
           </span>
         </div>
 
-        <Link href={`/products/${product.id}`} className="group-hover:text-[#907553] transition-colors">
-          <h3 className="text-xs sm:text-[13px] font-sans font-normal text-[#211A12] leading-snug line-clamp-1">
+        <Link href={`/products/${product.id}`} className="group-hover:text-[#B89B68] transition-colors">
+          <h3 className="text-xs sm:text-[13px] font-sans font-normal text-[#17212D] leading-snug line-clamp-1">
             {product.name}
           </h3>
         </Link>
 
         {/* Pricing */}
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-xs sm:text-[13px] font-sans font-medium text-[#151007]">
+          <span className="text-xs sm:text-[13px] font-sans font-medium text-[#17212D]">
             {formattedPrice}
           </span>
           {formattedOriginalPrice && (
-            <span className="text-[11px] sm:text-xs font-sans text-[#3A2E21]/60 line-through">
+            <span className="text-[11px] sm:text-xs font-sans text-[#344354]/60 line-through">
               {formattedOriginalPrice}
             </span>
           )}
         </div>
 
         {/* Size Guide summary */}
-        <p className="text-[10px] font-sans text-[#3A2E21]/70 tracking-wide truncate">
+        <p className="text-[10px] font-sans text-[#344354]/70 tracking-wide truncate">
           {sizeSummary}
         </p>
 

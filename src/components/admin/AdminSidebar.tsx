@@ -35,26 +35,26 @@ export const AdminSidebar: React.FC = () => {
   return (
     <>
       {/* Mobile Top Header */}
-      <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-[#151007] text-[#FAF7F2] border-b border-[#3A2E21]">
+      <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-[#17212D] text-[#F4F0E8] border-b border-[#344354]">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="p-1.5 text-[#AF997E] hover:text-[#FAF7F2]"
+            className="p-1.5 text-[#D1BC91] hover:text-[#F4F0E8]"
             aria-label="Open sidebar"
           >
             <Menu size={20} />
           </button>
           <span
-            className="font-serif text-lg tracking-widest text-[#FAF7F2]"
+            className="font-serif text-lg tracking-widest text-[#F4F0E8]"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
-            AOUJ <span className="text-xs uppercase text-[#907553] font-sans tracking-normal">ADMIN</span>
+            AOUJ <span className="text-xs uppercase text-[#B89B68] font-sans tracking-normal">ADMIN</span>
           </span>
         </div>
         <Link
           href="/"
-          className="text-xs font-sans text-[#AF997E] hover:text-[#FAF7F2] flex items-center gap-1"
+          className="text-xs font-sans text-[#D1BC91] hover:text-[#F4F0E8] flex items-center gap-1"
         >
           <span>Store</span>
           <ExternalLink size={12} />
@@ -71,22 +71,22 @@ export const AdminSidebar: React.FC = () => {
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#151007] text-[#FAF7F2] border-r border-[#3A2E21] flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#17212D] text-[#F4F0E8] border-r border-[#344354] flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div>
           {/* Header Brand */}
-          <div className="p-6 border-b border-[#3A2E21]/80 flex items-center justify-between">
+          <div className="p-6 border-b border-[#344354]/80 flex items-center justify-between">
             <div>
               <Link href="/admin" className="block">
                 <span
-                  className="font-serif text-2xl tracking-[0.2em] text-[#FAF7F2] font-medium block"
+                  className="font-serif text-2xl tracking-[0.2em] text-[#F4F0E8] font-medium block"
                   style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                 >
                   AOUJ
                 </span>
-                <span className="text-[9px] font-sans uppercase tracking-[0.25em] text-[#907553] block mt-0.5">
+                <span className="text-[9px] font-sans uppercase tracking-[0.25em] text-[#B89B68] block mt-0.5">
                   ATELIER MANAGEMENT
                 </span>
               </Link>
@@ -94,7 +94,7 @@ export const AdminSidebar: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="lg:hidden p-1 text-[#AF997E] hover:text-[#FAF7F2]"
+              className="lg:hidden p-1 text-[#D1BC91] hover:text-[#F4F0E8]"
             >
               <X size={18} />
             </button>
@@ -104,7 +104,7 @@ export const AdminSidebar: React.FC = () => {
           <Link
             href="/admin/profile"
             onClick={() => setMobileOpen(false)}
-            className="px-6 py-4 bg-[#1A140A] border-b border-[#3A2E21]/50 flex items-center gap-3 hover:bg-[#221a0d] transition-colors group cursor-pointer block"
+            className="px-6 py-4 bg-[#1A140A] border-b border-[#344354]/50 flex items-center gap-3 hover:bg-[#221a0d] transition-colors group cursor-pointer block"
             title="Manage Admin Profile & Security"
           >
             <div className="flex items-center gap-3">
@@ -112,18 +112,18 @@ export const AdminSidebar: React.FC = () => {
                 <img
                   src={admin.avatarUrl}
                   alt={admin.fullName || "Admin"}
-                  className="w-8 h-8 rounded-full object-cover border border-[#907553] shrink-0"
+                  className="w-8 h-8 rounded-full object-cover border border-[#B89B68] shrink-0"
                 />
               ) : (
-                <div className="w-8 h-8 rounded-full bg-[#907553] text-[#FAF7F2] font-serif text-sm flex items-center justify-center font-medium shrink-0">
+                <div className="w-8 h-8 rounded-full bg-[#B89B68] text-[#F4F0E8] font-serif text-sm flex items-center justify-center font-medium shrink-0">
                   {admin?.fullName?.charAt(0) || "A"}
                 </div>
               )}
               <div className="overflow-hidden flex-1">
-                <p className="text-xs font-sans font-medium text-[#FAF7F2] truncate group-hover:text-[#907553] transition-colors">
+                <p className="text-xs font-sans font-medium text-[#F4F0E8] truncate group-hover:text-[#B89B68] transition-colors">
                   {admin?.fullName || "Administrator"}
                 </p>
-                <p className="text-[10px] font-sans text-[#907553] flex items-center gap-1">
+                <p className="text-[10px] font-sans text-[#B89B68] flex items-center gap-1">
                   <ShieldCheck size={11} /> Master Admin
                 </p>
               </div>
@@ -145,11 +145,11 @@ export const AdminSidebar: React.FC = () => {
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center gap-3 px-3.5 py-2.5 text-xs font-sans tracking-wide transition-all ${
                     isActive
-                      ? "bg-[#907553] text-[#FAF7F2] font-medium shadow-sm"
-                      : "text-[#DBCEBD]/80 hover:text-[#FAF7F2] hover:bg-[#3A2E21]/40"
+                      ? "bg-[#B89B68] text-[#F4F0E8] font-medium shadow-sm"
+                      : "text-[#D7D0C3]/80 hover:text-[#F4F0E8] hover:bg-[#344354]/40"
                   }`}
                 >
-                  <span className={isActive ? "text-[#FAF7F2]" : "text-[#907553]"}>
+                  <span className={isActive ? "text-[#F4F0E8]" : "text-[#B89B68]"}>
                     {link.icon}
                   </span>
                   <span>{link.label}</span>
@@ -160,17 +160,17 @@ export const AdminSidebar: React.FC = () => {
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 border-t border-[#3A2E21] space-y-2">
+        <div className="p-4 border-t border-[#344354] space-y-2">
           <Link
             href="/"
             target="_blank"
-            className="flex items-center justify-between w-full px-3.5 py-2 text-xs font-sans text-[#DBCEBD]/70 hover:text-[#FAF7F2] transition-colors"
+            className="flex items-center justify-between w-full px-3.5 py-2 text-xs font-sans text-[#D7D0C3]/70 hover:text-[#F4F0E8] transition-colors"
           >
             <span className="flex items-center gap-2">
               <ExternalLink size={14} />
               <span>Live Storefront</span>
             </span>
-            <span className="text-[9px] uppercase tracking-wider text-[#907553] px-1.5 py-0.5 border border-[#907553]/40">
+            <span className="text-[9px] uppercase tracking-wider text-[#B89B68] px-1.5 py-0.5 border border-[#B89B68]/40">
               OPEN
             </span>
           </Link>

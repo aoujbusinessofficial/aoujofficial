@@ -32,7 +32,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
           transition={{ duration: 0.25, ease: "easeOut" }}
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}
-          className="absolute top-full left-0 w-full bg-[#FAF7F2] border-t border-b border-[#D8C9B6] shadow-xl shadow-black/5 z-40 py-8 px-6 sm:px-12"
+          className="absolute top-full left-0 w-full bg-[#F4F0E8] border-t border-b border-[#D7D0C3] shadow-xl shadow-black/5 z-40 py-8 px-6 sm:px-12"
         >
           <div className="max-w-[1360px] mx-auto grid grid-cols-12 gap-8 items-start">
             {/* Nav Columns */}
@@ -40,7 +40,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
               {item.megaMenu.columns.map((column, colIdx) => (
                 <div key={column.title + colIdx} className="space-y-4">
                   <h4
-                    className="text-[12px] font-sans font-medium uppercase tracking-[0.2em] text-[#907553] border-b border-[#D8C9B6]/40 pb-2"
+                    className="text-[12px] font-sans font-medium uppercase tracking-[0.2em] text-[#B89B68] border-b border-[#D7D0C3]/40 pb-2"
                   >
                     {column.title}
                   </h4>
@@ -49,13 +49,13 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                       <li key={subItem.name}>
                         <Link
                           href={subItem.href}
-                          className="group inline-flex items-center gap-2 text-[13px] font-sans text-[#211A12]/80 hover:text-[#151007] hover:translate-x-0.5 transition-all duration-200"
+                          className="group inline-flex items-center gap-2 text-[13px] font-sans text-[#17212D]/80 hover:text-[#17212D] hover:translate-x-0.5 transition-all duration-200"
                         >
-                          <span className="group-hover:text-[#907553] transition-colors">
+                          <span className="group-hover:text-[#B89B68] transition-colors">
                             {subItem.name}
                           </span>
                           {subItem.badge && (
-                            <span className="text-[8px] uppercase tracking-wider bg-[#151007] text-[#FAF7F2] px-1.5 py-0.5 font-medium">
+                            <span className="text-[8px] uppercase tracking-wider bg-[#17212D] text-[#F4F0E8] px-1.5 py-0.5 font-medium">
                               {subItem.badge}
                             </span>
                           )}
@@ -69,10 +69,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
 
             {/* Featured Editorial Card */}
             {item.megaMenu.featured && (
-              <div className="col-span-4 pl-6 border-l border-[#D8C9B6]/50">
+              <div className="col-span-4 pl-6 border-l border-[#D7D0C3]/50">
                 <Link
                   href={item.megaMenu.featured.href}
-                  className="group block relative overflow-hidden bg-[#F2EAE0]"
+                  className="group block relative overflow-hidden bg-[#F4F0E8]"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <Image
@@ -82,9 +82,9 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                       sizes="380px"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#151007]/80 via-transparent to-transparent opacity-80" />
-                    <div className="absolute bottom-4 left-4 right-4 text-[#FAF7F2]">
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#DBCEBD]">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#17212D]/80 via-transparent to-transparent opacity-80" />
+                    <div className="absolute bottom-4 left-4 right-4 text-[#F4F0E8]">
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#D7D0C3]">
                         FEATURED CAMPAIGN
                       </p>
                       <h5
@@ -93,10 +93,10 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                       >
                         {item.megaMenu.featured.title}
                       </h5>
-                      <p className="text-xs text-[#FAF7F2]/80 font-sans mt-0.5 line-clamp-1">
+                      <p className="text-xs text-[#F4F0E8]/80 font-sans mt-0.5 line-clamp-1">
                         {item.megaMenu.featured.subtitle}
                       </p>
-                      <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-[#FAF7F2] mt-2 group-hover:text-[#DBCEBD] transition-colors">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-[#F4F0E8] mt-2 group-hover:text-[#D7D0C3] transition-colors">
                         EXPLORE NOW
                         <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                       </span>

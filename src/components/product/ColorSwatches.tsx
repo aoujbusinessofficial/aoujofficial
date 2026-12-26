@@ -36,7 +36,7 @@ export const ColorSwatches: React.FC<ColorSwatchesProps> = ({
               onSelectColor?.(color);
             }}
             className={`w-3.5 h-3.5 rounded-full transition-all duration-200 cursor-pointer p-[1px] ${
-              isSelected ? "ring-1 ring-[#151007] scale-110" : "hover:scale-105"
+              isSelected ? "ring-1 ring-[#17212D] scale-110" : "hover:scale-105"
             }`}
           >
             <span

@@ -101,8 +101,8 @@ export const Hero: React.FC = () => {
           />
 
           {/* Editorial Gradient Overlay for legibility: warm ivory to transparent */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2]/95 via-[#FAF7F2]/75 to-transparent sm:via-[#FAF7F2]/50 sm:to-transparent lg:w-[65%]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7F2]/60 via-transparent to-transparent sm:hidden" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F4F0E8]/95 via-[#F4F0E8]/75 to-transparent sm:via-[#F4F0E8]/50 sm:to-transparent lg:w-[65%]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#F4F0E8]/60 via-transparent to-transparent sm:hidden" />
         </motion.div>
       </AnimatePresence>
 
@@ -119,13 +119,13 @@ export const Hero: React.FC = () => {
               className="space-y-4 sm:space-y-6"
             >
               {/* Eyebrow */}
-              <p className="text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.25em] text-[#907553]">
+              <p className="text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.25em] text-[#B89B68]">
                 {activeSlide.eyebrow}
               </p>
 
               {/* Editorial Large Serif Heading */}
               <h1
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] text-[#151007] font-normal leading-[1.05] tracking-tight uppercase"
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] text-[#17212D] font-normal leading-[1.05] tracking-tight uppercase"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 {activeSlide.titleLine1}
@@ -134,7 +134,7 @@ export const Hero: React.FC = () => {
               </h1>
 
               {/* Supporting Copy */}
-              <p className="text-sm sm:text-base md:text-lg font-sans font-light text-[#3A2E21] max-w-md leading-relaxed">
+              <p className="text-sm sm:text-base md:text-lg font-sans font-light text-[#344354] max-w-md leading-relaxed">
                 {activeSlide.subtitle}
               </p>
 
@@ -179,12 +179,12 @@ export const Hero: React.FC = () => {
                 >
                   <span
                     className={`h-[1.5px] transition-all duration-300 ${
-                      isActive ? "w-7 sm:w-9 bg-[#151007]" : "w-3 sm:w-4 bg-[#3A2E21]/30 group-hover:bg-[#3A2E21]/60"
+                      isActive ? "w-7 sm:w-9 bg-[#17212D]" : "w-3 sm:w-4 bg-[#344354]/30 group-hover:bg-[#344354]/60"
                     }`}
                   />
                   <span
                     className={`text-[10px] sm:text-[11px] font-sans font-medium transition-colors ${
-                      isActive ? "text-[#151007]" : "text-[#3A2E21]/50 group-hover:text-[#151007]"
+                      isActive ? "text-[#17212D]" : "text-[#344354]/50 group-hover:text-[#17212D]"
                     }`}
                   >
                     0{index + 1}
@@ -200,7 +200,7 @@ export const Hero: React.FC = () => {
               type="button"
               onClick={handlePrev}
               aria-label="Previous Hero slide"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#151007] text-[#FAF7F2] border border-[#3A2E21] flex items-center justify-center hover:bg-[#3A2E21] hover:border-[#907553] active:scale-95 transition-all shadow-sm cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#17212D] text-[#F4F0E8] border border-[#344354] flex items-center justify-center hover:bg-[#344354] hover:border-[#B89B68] active:scale-95 transition-all shadow-sm cursor-pointer"
             >
               <ChevronLeft size={16} />
             </button>
@@ -208,7 +208,7 @@ export const Hero: React.FC = () => {
               type="button"
               onClick={handleNext}
               aria-label="Next Hero slide"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#151007] text-[#FAF7F2] border border-[#3A2E21] flex items-center justify-center hover:bg-[#3A2E21] hover:border-[#907553] active:scale-95 transition-all shadow-sm cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#17212D] text-[#F4F0E8] border border-[#344354] flex items-center justify-center hover:bg-[#344354] hover:border-[#B89B68] active:scale-95 transition-all shadow-sm cursor-pointer"
             >
               <ChevronRight size={16} />
             </button>

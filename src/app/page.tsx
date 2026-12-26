@@ -19,7 +19,7 @@ export default async function Home() {
   const displayNew = newArrivals.length > 0 ? newArrivals : products.slice(0, 8);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#211A12]">
+    <div className="min-h-screen flex flex-col bg-[#F4F0E8] text-[#17212D]">
       {/* Main Navigation */}
       <Header />
 
@@ -42,24 +42,24 @@ export default async function Home() {
             products={displayNew}
           />
         ) : (
-          <section className="py-16 px-4 sm:px-8 border-y border-[#D8C9B6]/40 bg-[#F7F1E8]/50 text-center">
+          <section className="py-16 px-4 sm:px-8 border-y border-[#D7D0C3]/40 bg-[#F4F0E8]/50 text-center">
             <div className="max-w-xl mx-auto space-y-4">
-              <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#907553] font-semibold flex items-center justify-center gap-1.5">
+              <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#B89B68] font-semibold flex items-center justify-center gap-1.5">
                 <Sparkles size={13} /> ATELIER ARCHIVE PREVIEW
               </span>
               <h3
-                className="text-2xl sm:text-3xl font-serif text-[#151007]"
+                className="text-2xl sm:text-3xl font-serif text-[#17212D]"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 Couture Capsules in Curation
               </h3>
-              <p className="text-xs sm:text-sm font-sans text-[#3A2E21]/80 leading-relaxed">
+              <p className="text-xs sm:text-sm font-sans text-[#344354]/80 leading-relaxed">
                 Our artisans are tailoring bespoke heirlooms and seasonal pret. New pieces published in the Atelier Portal will appear here live.
               </p>
               <div className="pt-2">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-sans font-medium text-[#151007] border-b border-[#151007] pb-1 hover:text-[#907553] hover:border-[#907553] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-sans font-medium text-[#17212D] border-b border-[#17212D] pb-1 hover:text-[#B89B68] hover:border-[#B89B68] transition-colors"
                 >
                   <span>Explore Catalog</span>
                   <ArrowRight size={13} />

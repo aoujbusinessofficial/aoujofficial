@@ -87,7 +87,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#211A12]">
+    <div className="min-h-screen flex flex-col bg-[#F4F0E8] text-[#17212D]">
       <AnnouncementBar />
       <Header />
 
@@ -95,27 +95,27 @@ export default function ContactPage() {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#3A2E21]/70 mb-8"
+          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-8"
         >
-          <Link href="/" className="hover:text-[#907553] transition-colors">
+          <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
           </Link>
           <ChevronRight size={12} />
-          <span className="text-[#151007] font-medium">Concierge &amp; Contact</span>
+          <span className="text-[#17212D] font-medium">Concierge &amp; Contact</span>
         </nav>
 
         {/* Hero Section */}
-        <div className="border-b border-[#D8C9B6]/60 pb-8 mb-12">
-          <p className="text-[11px] sm:text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#907553] mb-2">
+        <div className="border-b border-[#D7D0C3]/60 pb-8 mb-12">
+          <p className="text-[11px] sm:text-xs font-sans font-semibold uppercase tracking-[0.25em] text-[#B89B68] mb-2">
             ATELIER CLIENT SERVICES &amp; RESOLUTIONS
           </p>
           <h1
-            className="text-3xl sm:text-5xl text-[#151007] font-normal tracking-tight uppercase"
+            className="text-3xl sm:text-5xl text-[#17212D] font-normal tracking-tight uppercase"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             Contact &amp; Assistance
           </h1>
-          <p className="mt-3 text-xs sm:text-sm font-sans text-[#3A2E21]/80 max-w-2xl leading-relaxed">
+          <p className="mt-3 text-xs sm:text-sm font-sans text-[#344354]/80 max-w-2xl leading-relaxed">
             At AOUJ Atelier, every stitch and silhouette is crafted with unwavering dedication. If you have inquiries regarding your bespoke orders, sizing adjustments, payment verifications, or complaints, our dedicated concierge team is at your immediate service.
           </p>
         </div>
@@ -125,32 +125,32 @@ export default function ContactPage() {
           {/* LEFT: OFFICIAL ATELIER DIRECT CHANNELS (5 COLS) */}
           <div className="lg:col-span-5 space-y-6">
             {/* Primary Email Card */}
-            <div className="p-6 bg-[#F7F1E8] border border-[#D8C9B6] space-y-4">
+            <div className="p-6 bg-[#F4F0E8] border border-[#D7D0C3] space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#907553]/15 flex items-center justify-center text-[#907553] shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#B89B68]/15 flex items-center justify-center text-[#B89B68] shrink-0">
                   <Mail size={20} />
                 </div>
                 <div>
                   <h3
-                    className="text-lg font-serif text-[#151007]"
+                    className="text-lg font-serif text-[#17212D]"
                     style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                   >
                     Official Email Support
                   </h3>
-                  <p className="text-[10px] font-sans text-[#907553] uppercase tracking-wider font-semibold">
+                  <p className="text-[10px] font-sans text-[#B89B68] uppercase tracking-wider font-semibold">
                     Queries, Verifications &amp; Complaints
                   </p>
                 </div>
               </div>
 
-              <p className="text-xs font-sans text-[#3A2E21]/85 leading-relaxed">
+              <p className="text-xs font-sans text-[#344354]/85 leading-relaxed">
                 For formal order disputes, payment receipt submissions, custom bridal queries, or feedback, you can reach out directly to our official atelier inbox:
               </p>
 
-              <div className="p-3 bg-[#FAF7F2] border border-[#D8C9B6] flex items-center justify-between">
+              <div className="p-3 bg-[#F4F0E8] border border-[#D7D0C3] flex items-center justify-between">
                 <a
                   href={`mailto:${officialEmail}`}
-                  className="font-mono text-xs sm:text-sm font-semibold text-[#151007] hover:text-[#907553] transition-colors break-all"
+                  className="font-mono text-xs sm:text-sm font-semibold text-[#17212D] hover:text-[#B89B68] transition-colors break-all"
                 >
                   {officialEmail}
                 </a>
@@ -163,14 +163,14 @@ export default function ContactPage() {
             </div>
 
             {/* Instant WhatsApp Concierge Card */}
-            <div className="p-6 bg-[#FAF7F2] border border-[#D8C9B6] space-y-4">
+            <div className="p-6 bg-[#F4F0E8] border border-[#D7D0C3] space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
                   <MessageCircle size={20} />
                 </div>
                 <div>
                   <h3
-                    className="text-lg font-serif text-[#151007]"
+                    className="text-lg font-serif text-[#17212D]"
                     style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                   >
                     Live WhatsApp Concierge
@@ -181,7 +181,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <p className="text-xs font-sans text-[#3A2E21]/85 leading-relaxed">
+              <p className="text-xs font-sans text-[#344354]/85 leading-relaxed">
                 Chat directly with our lead advisor, <strong>{advisorName}</strong>, to share payment transfer screenshots, discuss fabric details, or track your live parcel.
               </p>
 
@@ -197,7 +197,7 @@ export default function ContactPage() {
                 </a>
                 <a
                   href={`tel:${officialPhone.replace(/\s+/g, "")}`}
-                  className="w-full sm:w-auto py-3 px-4 border border-[#D8C9B6] hover:border-[#151007] text-[#151007] text-xs font-sans font-medium uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto py-3 px-4 border border-[#D7D0C3] hover:border-[#17212D] text-[#17212D] text-xs font-sans font-medium uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
                 >
                   <Phone size={14} />
                   <span>{officialPhone}</span>
@@ -206,11 +206,11 @@ export default function ContactPage() {
             </div>
 
             {/* Timings & Atelier Details */}
-            <div className="p-5 bg-[#F7F1E8]/60 border border-[#D8C9B6]/60 text-xs font-sans space-y-3">
-              <div className="flex items-start gap-2.5 text-[#3A2E21]">
-                <Clock size={16} className="text-[#907553] shrink-0 mt-0.5" />
+            <div className="p-5 bg-[#F4F0E8]/60 border border-[#D7D0C3]/60 text-xs font-sans space-y-3">
+              <div className="flex items-start gap-2.5 text-[#344354]">
+                <Clock size={16} className="text-[#B89B68] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[#151007]">Artisan Working Hours</p>
+                  <p className="font-semibold text-[#17212D]">Artisan Working Hours</p>
                   <p className="text-[11px] text-[#665a4a]">
                     Monday – Friday: 10:00 AM – 7:00 PM (PKT)
                     <br />
@@ -219,10 +219,10 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 text-[#3A2E21] pt-2 border-t border-[#D8C9B6]/40">
-                <MapPin size={16} className="text-[#907553] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 text-[#344354] pt-2 border-t border-[#D7D0C3]/40">
+                <MapPin size={16} className="text-[#B89B68] shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[#151007]">Atelier Headquarters</p>
+                  <p className="font-semibold text-[#17212D]">Atelier Headquarters</p>
                   <p className="text-[11px] text-[#665a4a]">
                     AOUJ Haute Couture &amp; Heirloom House, Gujrat, Punjab, Pakistan.
                   </p>
@@ -232,16 +232,16 @@ export default function ContactPage() {
           </div>
 
           {/* RIGHT: RESOLUTION & INQUIRY FORM (7 COLS) */}
-          <div className="lg:col-span-7 bg-[#F7F1E8] p-6 sm:p-9 border border-[#D8C9B6]">
-            <div className="border-b border-[#D8C9B6]/60 pb-4 mb-6">
+          <div className="lg:col-span-7 bg-[#F4F0E8] p-6 sm:p-9 border border-[#D7D0C3]">
+            <div className="border-b border-[#D7D0C3]/60 pb-4 mb-6">
               <h2
-                className="text-2xl sm:text-3xl font-serif text-[#151007]"
+                className="text-2xl sm:text-3xl font-serif text-[#17212D]"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 Send Us A Direct Query
               </h2>
-              <p className="text-xs font-sans text-[#3A2E21]/70 mt-1">
-                Fill out the form below. Your message will be routed directly to our priority support inbox at <span className="font-semibold text-[#151007]">{officialEmail}</span>.
+              <p className="text-xs font-sans text-[#344354]/70 mt-1">
+                Fill out the form below. Your message will be routed directly to our priority support inbox at <span className="font-semibold text-[#17212D]">{officialEmail}</span>.
               </p>
             </div>
 
@@ -251,25 +251,25 @@ export default function ContactPage() {
                   <CheckCircle2 size={30} />
                 </div>
                 <h3
-                  className="text-2xl font-serif text-[#151007]"
+                  className="text-2xl font-serif text-[#17212D]"
                   style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                 >
                   Inquiry Dispatched Successfully
                 </h3>
-                <p className="text-xs sm:text-sm font-sans text-[#3A2E21]/80 max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm font-sans text-[#344354]/80 max-w-md mx-auto leading-relaxed">
                   Thank you, <strong>{name}</strong>. Your query has been routed to our concierge team. You will receive an official response on your email (<strong>{email}</strong>) within 24 business hours.
                 </p>
                 <div className="pt-4 flex justify-center gap-4">
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="px-6 py-2.5 bg-[#FAF7F2] border border-[#D8C9B6] text-xs font-sans uppercase tracking-widest hover:bg-[#151007] hover:text-[#FAF7F2] transition-colors"
+                    className="px-6 py-2.5 bg-[#F4F0E8] border border-[#D7D0C3] text-xs font-sans uppercase tracking-widest hover:bg-[#17212D] hover:text-[#F4F0E8] transition-colors"
                   >
                     Submit Another Query
                   </button>
                   <Link
                     href="/products"
-                    className="px-6 py-2.5 bg-[#151007] text-[#FAF7F2] text-xs font-sans uppercase tracking-widest hover:bg-[#907553] transition-colors"
+                    className="px-6 py-2.5 bg-[#17212D] text-[#F4F0E8] text-xs font-sans uppercase tracking-widest hover:bg-[#B89B68] transition-colors"
                   >
                     Continue Shopping
                   </Link>
@@ -279,7 +279,7 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-sans text-[#3A2E21] mb-1 font-medium">
+                    <label className="block text-[11px] uppercase tracking-wider font-sans text-[#344354] mb-1 font-medium">
                       Full Name *
                     </label>
                     <input
@@ -288,12 +288,12 @@ export default function ContactPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Ayesha Khan"
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] text-xs px-3.5 py-2.5 text-[#211A12] focus:outline-none focus:border-[#907553] font-sans"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] text-xs px-3.5 py-2.5 text-[#17212D] focus:outline-none focus:border-[#B89B68] font-sans"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-sans text-[#3A2E21] mb-1 font-medium">
+                    <label className="block text-[11px] uppercase tracking-wider font-sans text-[#344354] mb-1 font-medium">
                       Email Address *
                     </label>
                     <input
@@ -302,14 +302,14 @@ export default function ContactPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="e.g. ayesha@example.com"
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] text-xs px-3.5 py-2.5 text-[#211A12] focus:outline-none focus:border-[#907553] font-sans"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] text-xs px-3.5 py-2.5 text-[#17212D] focus:outline-none focus:border-[#B89B68] font-sans"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-sans text-[#3A2E21] mb-1 font-medium">
+                    <label className="block text-[11px] uppercase tracking-wider font-sans text-[#344354] mb-1 font-medium">
                       Mobile Number / WhatsApp *
                     </label>
                     <input
@@ -318,12 +318,12 @@ export default function ContactPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="03XX-XXXXXXX"
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] text-xs px-3.5 py-2.5 text-[#211A12] focus:outline-none focus:border-[#907553] font-sans"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] text-xs px-3.5 py-2.5 text-[#17212D] focus:outline-none focus:border-[#B89B68] font-sans"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider font-sans text-[#3A2E21] mb-1 font-medium">
+                    <label className="block text-[11px] uppercase tracking-wider font-sans text-[#344354] mb-1 font-medium">
                       Order Reference (If Applicable)
                     </label>
                     <input
@@ -331,19 +331,19 @@ export default function ContactPage() {
                       value={orderNumber}
                       onChange={(e) => setOrderNumber(e.target.value)}
                       placeholder="e.g. AOUJ-20261024-XXXX"
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] text-xs px-3.5 py-2.5 text-[#211A12] focus:outline-none focus:border-[#907553] font-sans font-mono"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] text-xs px-3.5 py-2.5 text-[#17212D] focus:outline-none focus:border-[#B89B68] font-sans font-mono"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-sans text-[#3A2E21] mb-1 font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider font-sans text-[#344354] mb-1 font-medium">
                     Query Category / Subject *
                   </label>
                   <select
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] text-xs px-3.5 py-2.5 text-[#211A12] focus:outline-none focus:border-[#907553] font-sans cursor-pointer"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] text-xs px-3.5 py-2.5 text-[#17212D] focus:outline-none focus:border-[#B89B68] font-sans cursor-pointer"
                   >
                     <option value="Order & Delivery Inquiry">Order &amp; Delivery Inquiry</option>
                     <option value="Payment Verification & Receipt">Payment Verification &amp; Receipt Submission</option>
@@ -354,7 +354,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] uppercase tracking-wider font-sans text-[#3A2E21] mb-1 font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider font-sans text-[#344354] mb-1 font-medium">
                     Your Message / Complaint Details *
                   </label>
                   <textarea
@@ -363,7 +363,7 @@ export default function ContactPage() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Please describe your query in detail. Our atelier concierge will review and get back to you promptly..."
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] text-xs p-3.5 text-[#211A12] focus:outline-none focus:border-[#907553] font-sans resize-none"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] text-xs p-3.5 text-[#17212D] focus:outline-none focus:border-[#B89B68] font-sans resize-none"
                   />
                 </div>
 
@@ -371,14 +371,14 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 bg-[#151007] text-[#FAF7F2] hover:bg-[#3A2E21] text-xs font-sans font-semibold uppercase tracking-[0.2em] transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
+                    className="w-full py-3.5 bg-[#17212D] text-[#F4F0E8] hover:bg-[#344354] text-xs font-sans font-semibold uppercase tracking-[0.2em] transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
                   >
                     <Send size={14} />
                     <span>{isSubmitting ? "Dispatching Inquiry..." : "Submit Inquiry to Concierge"}</span>
                   </button>
                 </div>
 
-                <p className="text-[10px] text-[#3A2E21]/60 text-center font-sans">
+                <p className="text-[10px] text-[#344354]/60 text-center font-sans">
                   🔒 Your information is confidential and strictly handled under AOUJ Atelier privacy standards.
                 </p>
               </form>

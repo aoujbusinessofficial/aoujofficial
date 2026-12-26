@@ -130,7 +130,7 @@ function ProductsContent() {
   }, [products, activeCategory, selectedSizeFilter, sortBy]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#211A12]">
+    <div className="min-h-screen flex flex-col bg-[#F4F0E8] text-[#17212D]">
       <AnnouncementBar />
       <Header />
 
@@ -138,17 +138,17 @@ function ProductsContent() {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#3A2E21]/70 mb-6"
+          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-6"
         >
-          <Link href="/" className="hover:text-[#907553] transition-colors">
+          <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
           </Link>
           <ChevronRight size={12} />
-          <span className="text-[#151007] font-medium">All Collections</span>
+          <span className="text-[#17212D] font-medium">All Collections</span>
           {activeCategory !== "all" && (
             <>
               <ChevronRight size={12} />
-              <span className="text-[#907553] uppercase font-medium">
+              <span className="text-[#B89B68] uppercase font-medium">
                 {activeCategory}
               </span>
             </>
@@ -156,13 +156,13 @@ function ProductsContent() {
         </nav>
 
         {/* Page Header */}
-        <div className="border-b border-[#D8C9B6]/60 pb-8 mb-8 text-center sm:text-left flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="border-b border-[#D7D0C3]/60 pb-8 mb-8 text-center sm:text-left flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.25em] text-[#907553] mb-2">
+            <p className="text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.25em] text-[#B89B68] mb-2">
               AOUJ ARCHIVE &amp; COUTURE
             </p>
             <h1
-              className="text-3xl sm:text-4xl md:text-5xl text-[#151007] font-normal leading-tight uppercase"
+              className="text-3xl sm:text-4xl md:text-5xl text-[#17212D] font-normal leading-tight uppercase"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               {activeCategory === "women"
@@ -173,7 +173,7 @@ function ProductsContent() {
                 ? "Family & Coordinated Edits"
                 : "All Collections"}
             </h1>
-            <p className="text-xs sm:text-sm font-sans font-light text-[#3A2E21]/80 mt-2 max-w-xl">
+            <p className="text-xs sm:text-sm font-sans font-light text-[#344354]/80 mt-2 max-w-xl">
               {activeCategory === "women"
                 ? "Elegant silhouettes tailored from Small (S) to Extra Large (XL) with bespoke measurements."
                 : activeCategory === "girls"
@@ -184,13 +184,13 @@ function ProductsContent() {
             </p>
           </div>
 
-          <div className="text-xs font-sans text-[#3A2E21]/70 self-center sm:self-end">
-            Showing <span className="font-semibold text-[#151007]">{filteredProducts.length}</span> pieces
+          <div className="text-xs font-sans text-[#344354]/70 self-center sm:self-end">
+            Showing <span className="font-semibold text-[#17212D]">{filteredProducts.length}</span> pieces
           </div>
         </div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#D8C9B6]/40 mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#D7D0C3]/40 mb-8">
           <div className="flex flex-wrap gap-2 sm:gap-3">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
@@ -203,8 +203,8 @@ function ProductsContent() {
                   }}
                   className={`px-4 sm:px-5 py-2 text-[11px] sm:text-xs font-sans uppercase tracking-[0.18em] transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-[#151007] text-[#FAF7F2] border border-[#151007]"
-                      : "bg-[#F7F1E8] text-[#211A12] border border-[#D8C9B6] hover:border-[#151007]"
+                      ? "bg-[#17212D] text-[#F4F0E8] border border-[#17212D]"
+                      : "bg-[#F4F0E8] text-[#17212D] border border-[#D7D0C3] hover:border-[#17212D]"
                   }`}
                 >
                   {cat.label}
@@ -215,13 +215,13 @@ function ProductsContent() {
 
           {/* Sort Dropdown */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-sans text-[#3A2E21]/70 uppercase tracking-wider">
+            <span className="text-xs font-sans text-[#344354]/70 uppercase tracking-wider">
               Sort By:
             </span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-[#FAF7F2] border border-[#D8C9B6] text-xs font-sans py-2 px-3 text-[#211A12] focus:outline-none focus:border-[#907553] cursor-pointer"
+              className="bg-[#F4F0E8] border border-[#D7D0C3] text-xs font-sans py-2 px-3 text-[#17212D] focus:outline-none focus:border-[#B89B68] cursor-pointer"
             >
               <option value="featured">Featured Collection</option>
               <option value="price-low">Price: Low to High</option>
@@ -242,28 +242,28 @@ function ProductsContent() {
             ))}
           </div>
         ) : products.length === 0 ? (
-          <div className="py-24 text-center max-w-xl mx-auto px-4 space-y-6 bg-[#F7F1E8]/70 border border-[#D8C9B6] my-8">
-            <div className="w-16 h-16 mx-auto rounded-full bg-[#FAF7F2] border border-[#907553] flex items-center justify-center text-[#907553]">
+          <div className="py-24 text-center max-w-xl mx-auto px-4 space-y-6 bg-[#F4F0E8]/70 border border-[#D7D0C3] my-8">
+            <div className="w-16 h-16 mx-auto rounded-full bg-[#F4F0E8] border border-[#B89B68] flex items-center justify-center text-[#B89B68]">
               <Sparkles size={28} />
             </div>
             <div className="space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.25em] text-[#907553] font-semibold">
+              <p className="text-[11px] uppercase tracking-[0.25em] text-[#B89B68] font-semibold">
                 CURATING NEW ATELIER COLLECTIONS
               </p>
               <h2
-                className="text-2xl sm:text-3xl text-[#151007] font-normal"
+                className="text-2xl sm:text-3xl text-[#17212D] font-normal"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 No Products Published Yet
               </h2>
-              <p className="text-xs sm:text-sm font-sans text-[#3A2E21]/80 max-w-md mx-auto leading-relaxed">
+              <p className="text-xs sm:text-sm font-sans text-[#344354]/80 max-w-md mx-auto leading-relaxed">
                 All mock listings have been removed from the client catalog. Products added and published from the Admin Portal will be displayed here live.
               </p>
             </div>
             <div className="pt-2">
               <Link
                 href="/admin/products?action=add"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#151007] text-[#FAF7F2] text-xs uppercase tracking-widest font-sans font-medium hover:bg-[#907553] transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#17212D] text-[#F4F0E8] text-xs uppercase tracking-widest font-sans font-medium hover:bg-[#B89B68] transition-colors shadow-sm"
               >
                 <PlusCircle size={14} />
                 <span>Add First Product in Admin</span>
@@ -272,7 +272,7 @@ function ProductsContent() {
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="py-20 text-center space-y-4">
-            <p className="text-lg font-serif text-[#151007]">
+            <p className="text-lg font-serif text-[#17212D]">
               No products found matching the selected filter.
             </p>
             <button
@@ -280,7 +280,7 @@ function ProductsContent() {
                 setActiveCategory("all");
                 setSelectedSizeFilter("all");
               }}
-              className="text-xs uppercase tracking-widest text-[#907553] underline font-sans cursor-pointer"
+              className="text-xs uppercase tracking-widest text-[#B89B68] underline font-sans cursor-pointer"
             >
               Reset Filters
             </button>
@@ -303,8 +303,8 @@ export default function ProductsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center">
-          <p className="font-serif text-xl text-[#907553]">Loading AOUJ Collections...</p>
+        <div className="min-h-screen bg-[#F4F0E8] flex items-center justify-center">
+          <p className="font-serif text-xl text-[#B89B68]">Loading AOUJ Collections...</p>
         </div>
       }
     >

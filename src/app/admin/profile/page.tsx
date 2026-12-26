@@ -185,25 +185,25 @@ export default function AdminProfilePage() {
           <div className="flex items-center gap-2 mb-1">
             <Link
               href="/admin"
-              className="text-xs font-sans text-[#AF997E] hover:text-[#FAF7F2] transition-colors flex items-center gap-1"
+              className="text-xs font-sans text-[#D1BC91] hover:text-[#F4F0E8] transition-colors flex items-center gap-1"
             >
               <ArrowLeft size={13} />
               <span>Back to Dashboard</span>
             </Link>
           </div>
           <h1
-            className="text-2xl sm:text-3xl text-[#FAF7F2] font-normal uppercase tracking-wide"
+            className="text-2xl sm:text-3xl text-[#F4F0E8] font-normal uppercase tracking-wide"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             Administrator Profile & Credentials
           </h1>
-          <p className="text-xs font-sans text-[#AF997E] mt-1">
+          <p className="text-xs font-sans text-[#D1BC91] mt-1">
             Manage your personal administrative information, avatar, and master security passcodes.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 bg-[#1A140A] border border-[#907553]/40 text-[#907553] text-[10px] font-sans uppercase tracking-[0.2em] flex items-center gap-1.5">
+          <span className="px-3 py-1 bg-[#1A140A] border border-[#B89B68]/40 text-[#B89B68] text-[10px] font-sans uppercase tracking-[0.2em] flex items-center gap-1.5">
             <ShieldCheck size={13} />
             <span>Role: ADMIN</span>
           </span>
@@ -213,31 +213,31 @@ export default function AdminProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Personal Information & Avatar */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-[#1A140A] border border-[#3A2E21] p-6 sm:p-8 space-y-6">
-            <div className="flex items-center gap-2 pb-4 border-b border-[#3A2E21]">
-              <User size={18} className="text-[#907553]" />
-              <h2 className="text-sm font-sans font-medium uppercase tracking-[0.18em] text-[#FAF7F2]">
+          <div className="bg-[#1A140A] border border-[#344354] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center gap-2 pb-4 border-b border-[#344354]">
+              <User size={18} className="text-[#B89B68]" />
+              <h2 className="text-sm font-sans font-medium uppercase tracking-[0.18em] text-[#F4F0E8]">
                 Profile Information
               </h2>
             </div>
 
             {/* Avatar Uploader Section */}
-            <div className="p-4 bg-[#151007] border border-[#3A2E21] flex flex-col sm:flex-row items-center sm:items-start gap-5">
+            <div className="p-4 bg-[#17212D] border border-[#344354] flex flex-col sm:flex-row items-center sm:items-start gap-5">
               <div className="relative group shrink-0">
                 {admin?.avatarUrl ? (
                   <img
                     src={admin.avatarUrl}
                     alt={admin.fullName || "Admin"}
-                    className="w-20 h-20 rounded-full object-cover border-2 border-[#907553] shadow-md"
+                    className="w-20 h-20 rounded-full object-cover border-2 border-[#B89B68] shadow-md"
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-full bg-[#151007] text-[#FAF7F2] font-serif text-3xl flex items-center justify-center border-2 border-[#907553]">
+                  <div className="w-20 h-20 rounded-full bg-[#17212D] text-[#F4F0E8] font-serif text-3xl flex items-center justify-center border-2 border-[#B89B68]">
                     {admin?.fullName?.charAt(0) || "A"}
                   </div>
                 )}
                 <label
                   htmlFor="admin-avatar-file"
-                  className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#907553] text-[#FAF7F2] flex items-center justify-center cursor-pointer hover:bg-[#af997e] transition-colors border-2 border-[#151007] shadow"
+                  className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#B89B68] text-[#F4F0E8] flex items-center justify-center cursor-pointer hover:bg-[#D1BC91] transition-colors border-2 border-[#17212D] shadow"
                   title="Upload New Administrator Picture"
                 >
                   {isUploadingAvatar ? (
@@ -259,15 +259,15 @@ export default function AdminProfilePage() {
               </div>
 
               <div className="space-y-1 text-center sm:text-left flex-1">
-                <p className="text-xs font-sans font-medium uppercase tracking-wider text-[#FAF7F2]">
+                <p className="text-xs font-sans font-medium uppercase tracking-wider text-[#F4F0E8]">
                   Administrator Portrait / Avatar
                 </p>
-                <p className="text-[11px] font-sans text-[#AF997E] leading-relaxed">
+                <p className="text-[11px] font-sans text-[#D1BC91] leading-relaxed">
                   Click the camera icon to upload a personal photo. Stored securely in your Supabase database profile.
                 </p>
                 <label
                   htmlFor="admin-avatar-file-alt"
-                  className="inline-block mt-2 text-[11px] font-sans uppercase tracking-[0.15em] text-[#907553] hover:text-[#FAF7F2] underline cursor-pointer"
+                  className="inline-block mt-2 text-[11px] font-sans uppercase tracking-[0.15em] text-[#B89B68] hover:text-[#F4F0E8] underline cursor-pointer"
                 >
                   Choose image file (JPG, PNG, WebP &lt; 2MB)
                   <input
@@ -304,18 +304,18 @@ export default function AdminProfilePage() {
             <form onSubmit={handleSaveProfile} className="space-y-4">
               {/* Full Name */}
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#AF997E]">
+                <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#D1BC91]">
                   Full Name *
                 </label>
                 <div className="relative flex items-center">
-                  <User size={15} className="absolute left-3 text-[#AF997E]/60" />
+                  <User size={15} className="absolute left-3 text-[#D1BC91]/60" />
                   <input
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     required
                     placeholder="e.g. Bilal Fazal"
-                    className="w-full bg-[#151007] border border-[#3A2E21] py-2.5 pl-9 pr-3 text-xs font-sans text-[#FAF7F2] focus:outline-none focus:border-[#907553] transition-colors"
+                    className="w-full bg-[#17212D] border border-[#344354] py-2.5 pl-9 pr-3 text-xs font-sans text-[#F4F0E8] focus:outline-none focus:border-[#B89B68] transition-colors"
                   />
                 </div>
               </div>
@@ -323,35 +323,35 @@ export default function AdminProfilePage() {
               {/* Email (Read Only) */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#AF997E]">
+                  <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#D1BC91]">
                     Administrator Email (Account ID)
                   </label>
-                  <span className="text-[10px] text-[#907553] font-sans">Primary Supabase Identity</span>
+                  <span className="text-[10px] text-[#B89B68] font-sans">Primary Supabase Identity</span>
                 </div>
                 <div className="relative flex items-center">
-                  <Mail size={15} className="absolute left-3 text-[#AF997E]/40" />
+                  <Mail size={15} className="absolute left-3 text-[#D1BC91]/40" />
                   <input
                     type="email"
                     value={admin?.email || ""}
                     disabled
-                    className="w-full bg-[#151007]/50 border border-[#3A2E21]/60 py-2.5 pl-9 pr-3 text-xs font-sans text-[#AF997E]/80 cursor-not-allowed"
+                    className="w-full bg-[#17212D]/50 border border-[#344354]/60 py-2.5 pl-9 pr-3 text-xs font-sans text-[#D1BC91]/80 cursor-not-allowed"
                   />
                 </div>
               </div>
 
               {/* Phone */}
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#AF997E]">
+                <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#D1BC91]">
                   Mobile / WhatsApp (Optional)
                 </label>
                 <div className="relative flex items-center">
-                  <Phone size={15} className="absolute left-3 text-[#AF997E]/60" />
+                  <Phone size={15} className="absolute left-3 text-[#D1BC91]/60" />
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+92 300 1234567"
-                    className="w-full bg-[#151007] border border-[#3A2E21] py-2.5 pl-9 pr-3 text-xs font-sans text-[#FAF7F2] focus:outline-none focus:border-[#907553] transition-colors"
+                    className="w-full bg-[#17212D] border border-[#344354] py-2.5 pl-9 pr-3 text-xs font-sans text-[#F4F0E8] focus:outline-none focus:border-[#B89B68] transition-colors"
                   />
                 </div>
               </div>
@@ -374,10 +374,10 @@ export default function AdminProfilePage() {
         {/* Right Column: Password Change & Security Details */}
         <div className="lg:col-span-5 space-y-6">
           {/* Change Password Card */}
-          <div className="bg-[#1A140A] border border-[#3A2E21] p-6 sm:p-8 space-y-6">
-            <div className="flex items-center gap-2 pb-4 border-b border-[#3A2E21]">
-              <KeyRound size={18} className="text-[#907553]" />
-              <h2 className="text-sm font-sans font-medium uppercase tracking-[0.18em] text-[#FAF7F2]">
+          <div className="bg-[#1A140A] border border-[#344354] p-6 sm:p-8 space-y-6">
+            <div className="flex items-center gap-2 pb-4 border-b border-[#344354]">
+              <KeyRound size={18} className="text-[#B89B68]" />
+              <h2 className="text-sm font-sans font-medium uppercase tracking-[0.18em] text-[#F4F0E8]">
                 Update Password
               </h2>
             </div>
@@ -403,24 +403,24 @@ export default function AdminProfilePage() {
               {/* Current Password */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#AF997E]">
+                  <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#D1BC91]">
                     Current Password
                   </label>
-                  <span className="text-[10px] text-[#907553] font-sans">Optional for Master Admin</span>
+                  <span className="text-[10px] text-[#B89B68] font-sans">Optional for Master Admin</span>
                 </div>
                 <div className="relative flex items-center">
-                  <Lock size={15} className="absolute left-3 text-[#AF997E]/60" />
+                  <Lock size={15} className="absolute left-3 text-[#D1BC91]/60" />
                   <input
                     type={showCurrentPass ? "text" : "password"}
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     placeholder="Enter current password (if known)"
-                    className="w-full bg-[#151007] border border-[#3A2E21] py-2.5 pl-9 pr-10 text-xs font-sans text-[#FAF7F2] focus:outline-none focus:border-[#907553] transition-colors"
+                    className="w-full bg-[#17212D] border border-[#344354] py-2.5 pl-9 pr-10 text-xs font-sans text-[#F4F0E8] focus:outline-none focus:border-[#B89B68] transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowCurrentPass(!showCurrentPass)}
-                    className="absolute right-3 text-[#AF997E]/60 hover:text-[#FAF7F2] cursor-pointer"
+                    className="absolute right-3 text-[#D1BC91]/60 hover:text-[#F4F0E8] cursor-pointer"
                   >
                     {showCurrentPass ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
@@ -429,23 +429,23 @@ export default function AdminProfilePage() {
 
               {/* New Password */}
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#AF997E]">
+                <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#D1BC91]">
                   New Password *
                 </label>
                 <div className="relative flex items-center">
-                  <Lock size={15} className="absolute left-3 text-[#AF997E]/60" />
+                  <Lock size={15} className="absolute left-3 text-[#D1BC91]/60" />
                   <input
                     type={showNewPass ? "text" : "password"}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     required
                     placeholder="At least 6 characters"
-                    className="w-full bg-[#151007] border border-[#3A2E21] py-2.5 pl-9 pr-10 text-xs font-sans text-[#FAF7F2] focus:outline-none focus:border-[#907553] transition-colors"
+                    className="w-full bg-[#17212D] border border-[#344354] py-2.5 pl-9 pr-10 text-xs font-sans text-[#F4F0E8] focus:outline-none focus:border-[#B89B68] transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowNewPass(!showNewPass)}
-                    className="absolute right-3 text-[#AF997E]/60 hover:text-[#FAF7F2] cursor-pointer"
+                    className="absolute right-3 text-[#D1BC91]/60 hover:text-[#F4F0E8] cursor-pointer"
                   >
                     {showNewPass ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
@@ -454,18 +454,18 @@ export default function AdminProfilePage() {
 
               {/* Confirm New Password */}
               <div className="space-y-1.5">
-                <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#AF997E]">
+                <label className="block text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#D1BC91]">
                   Confirm New Password *
                 </label>
                 <div className="relative flex items-center">
-                  <Lock size={15} className="absolute left-3 text-[#AF997E]/60" />
+                  <Lock size={15} className="absolute left-3 text-[#D1BC91]/60" />
                   <input
                     type="password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
                     placeholder="Repeat new password"
-                    className="w-full bg-[#151007] border border-[#3A2E21] py-2.5 pl-9 pr-3 text-xs font-sans text-[#FAF7F2] focus:outline-none focus:border-[#907553] transition-colors"
+                    className="w-full bg-[#17212D] border border-[#344354] py-2.5 pl-9 pr-3 text-xs font-sans text-[#F4F0E8] focus:outline-none focus:border-[#B89B68] transition-colors"
                   />
                 </div>
               </div>
@@ -485,10 +485,10 @@ export default function AdminProfilePage() {
           </div>
 
           {/* Security Protocols Notice */}
-          <div className="bg-[#1A140A] border border-[#3A2E21] p-6 space-y-4 text-xs font-sans text-[#AF997E]">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#3A2E21]">
-              <Database size={16} className="text-[#907553]" />
-              <p className="font-medium text-[#FAF7F2] uppercase tracking-wider text-[11px]">
+          <div className="bg-[#1A140A] border border-[#344354] p-6 space-y-4 text-xs font-sans text-[#D1BC91]">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#344354]">
+              <Database size={16} className="text-[#B89B68]" />
+              <p className="font-medium text-[#F4F0E8] uppercase tracking-wider text-[11px]">
                 Atelier Security Guard
               </p>
             </div>

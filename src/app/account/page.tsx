@@ -191,47 +191,47 @@ export default function AccountPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#211A12]">
+    <div className="min-h-screen flex flex-col bg-[#F4F0E8] text-[#17212D]">
       <AnnouncementBar />
       <Header />
 
       <main className="flex-1 w-full py-10 sm:py-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-sans text-[#3A2E21]/70 mb-8">
-            <Link href="/" className="hover:text-[#907553] transition-colors">
+          <div className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-8">
+            <Link href="/" className="hover:text-[#B89B68] transition-colors">
               Home
             </Link>
-            <ChevronRight size={12} className="text-[#907553]" />
-            <span className="text-[#151007] font-medium tracking-wide">
+            <ChevronRight size={12} className="text-[#B89B68]" />
+            <span className="text-[#17212D] font-medium tracking-wide">
               {isAuthenticated ? "My Account" : "Client Access"}
             </span>
           </div>
 
           {!isAuthenticated ? (
             /* Not logged in State: Option to Login, Signup, or Continue as Guest */
-            <div className="max-w-xl mx-auto bg-[#FAF7F2] border border-[#D8C9B6] p-8 sm:p-12 text-center space-y-6">
-              <div className="w-16 h-16 rounded-full bg-[#F7F1E8] border border-[#D8C9B6] mx-auto flex items-center justify-center text-[#907553]">
+            <div className="max-w-xl mx-auto bg-[#F4F0E8] border border-[#D7D0C3] p-8 sm:p-12 text-center space-y-6">
+              <div className="w-16 h-16 rounded-full bg-[#F4F0E8] border border-[#D7D0C3] mx-auto flex items-center justify-center text-[#B89B68]">
                 <User size={28} strokeWidth={1.5} />
               </div>
 
               <div>
-                <p className="text-xs uppercase tracking-[0.22em] font-sans text-[#907553] font-medium mb-1.5">
+                <p className="text-xs uppercase tracking-[0.22em] font-sans text-[#B89B68] font-medium mb-1.5">
                   AOUJ CLIENT PORTAL
                 </p>
                 <h1
-                  className="text-3xl sm:text-4xl text-[#151007] font-normal uppercase tracking-wide"
+                  className="text-3xl sm:text-4xl text-[#17212D] font-normal uppercase tracking-wide"
                   style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                 >
                   Account Access
                 </h1>
-                <p className="text-xs sm:text-sm font-sans font-light text-[#3A2E21]/80 max-w-md mx-auto mt-2 leading-relaxed">
+                <p className="text-xs sm:text-sm font-sans font-light text-[#344354]/80 max-w-md mx-auto mt-2 leading-relaxed">
                   Sign in or create an account to view your saved bespoke measurements, or feel free to continue shopping as a guest anytime.
                 </p>
               </div>
 
-              <div className="p-4 bg-[#F7F1E8] border border-[#D8C9B6]/60 text-xs font-sans text-[#3A2E21]/90 flex items-center justify-center gap-2">
-                <Sparkles size={15} className="text-[#907553] shrink-0" />
+              <div className="p-4 bg-[#F4F0E8] border border-[#D7D0C3]/60 text-xs font-sans text-[#344354]/90 flex items-center justify-center gap-2">
+                <Sparkles size={15} className="text-[#B89B68] shrink-0" />
                 <span>Account creation is 100% optional. Guest checkout is always available.</span>
               </div>
 
@@ -251,23 +251,23 @@ export default function AccountPage() {
             /* Authenticated Account Dashboard */
             <div className="space-y-8">
               {/* Header Card */}
-              <div className="bg-[#F7F1E8] border border-[#D8C9B6] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                   <div className="relative group shrink-0">
                     {user?.avatarUrl ? (
                       <img
                         src={user.avatarUrl}
                         alt={user.name || "User Avatar"}
-                        className="w-16 h-16 rounded-full object-cover border-2 border-[#907553] shadow-sm"
+                        className="w-16 h-16 rounded-full object-cover border-2 border-[#B89B68] shadow-sm"
                       />
                     ) : (
-                      <div className="w-16 h-16 rounded-full bg-[#151007] text-[#FAF7F2] font-serif text-2xl flex items-center justify-center border-2 border-[#907553]">
+                      <div className="w-16 h-16 rounded-full bg-[#17212D] text-[#F4F0E8] font-serif text-2xl flex items-center justify-center border-2 border-[#B89B68]">
                         {user?.name?.charAt(0) || "A"}
                       </div>
                     )}
                     <label
                       htmlFor="header-avatar-upload"
-                      className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#907553] text-[#FAF7F2] flex items-center justify-center cursor-pointer hover:bg-[#151007] transition-colors border border-[#FAF7F2] shadow"
+                      className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#B89B68] text-[#F4F0E8] flex items-center justify-center cursor-pointer hover:bg-[#17212D] transition-colors border border-[#F4F0E8] shadow"
                       title="Upload Profile Picture"
                     >
                       {isUploadingAvatar ? (
@@ -291,16 +291,16 @@ export default function AccountPage() {
                   <div>
                     <div className="flex items-center gap-2">
                       <h1
-                        className="text-2xl sm:text-3xl text-[#151007] font-normal"
+                        className="text-2xl sm:text-3xl text-[#17212D] font-normal"
                         style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                       >
                         Salam, {user?.name}
                       </h1>
-                      <span className="text-[10px] uppercase font-sans tracking-widest px-2 py-0.5 bg-[#FAF7F2] border border-[#D8C9B6] text-[#907553]">
+                      <span className="text-[10px] uppercase font-sans tracking-widest px-2 py-0.5 bg-[#F4F0E8] border border-[#D7D0C3] text-[#B89B68]">
                         {user?.role === "ADMIN" ? "Master Admin" : "Client Member"}
                       </span>
                     </div>
-                    <p className="text-xs font-sans text-[#3A2E21]/70 mt-0.5">{user?.email}</p>
+                    <p className="text-xs font-sans text-[#344354]/70 mt-0.5">{user?.email}</p>
                     {avatarMessage && (
                       <p
                         className={`text-[11px] font-sans mt-1 ${
@@ -322,7 +322,7 @@ export default function AccountPage() {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="inline-flex items-center gap-2 text-xs font-sans text-[#907553] hover:text-[#151007] border border-[#D8C9B6] bg-[#FAF7F2] px-4 py-2 hover:border-[#907553] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 text-xs font-sans text-[#B89B68] hover:text-[#17212D] border border-[#D7D0C3] bg-[#F4F0E8] px-4 py-2 hover:border-[#B89B68] transition-colors cursor-pointer"
                   >
                     <LogOut size={14} />
                     <span>SIGN OUT</span>
@@ -331,14 +331,14 @@ export default function AccountPage() {
               </div>
 
               {/* Navigation Tabs */}
-              <div className="flex border-b border-[#D8C9B6] gap-4 sm:gap-8 overflow-x-auto">
+              <div className="flex border-b border-[#D7D0C3] gap-4 sm:gap-8 overflow-x-auto">
                 <button
                   type="button"
                   onClick={() => setActiveTab("profile")}
                   className={`pb-3 text-xs sm:text-[13px] font-sans uppercase tracking-[0.18em] transition-colors cursor-pointer border-b-2 flex items-center gap-2 whitespace-nowrap ${
                     activeTab === "profile"
-                      ? "border-[#151007] text-[#151007] font-medium"
-                      : "border-transparent text-[#3A2E21]/60 hover:text-[#151007]"
+                      ? "border-[#17212D] text-[#17212D] font-medium"
+                      : "border-transparent text-[#344354]/60 hover:text-[#17212D]"
                   }`}
                 >
                   <User size={15} />
@@ -350,8 +350,8 @@ export default function AccountPage() {
                   onClick={() => setActiveTab("measurements")}
                   className={`pb-3 text-xs sm:text-[13px] font-sans uppercase tracking-[0.18em] transition-colors cursor-pointer border-b-2 flex items-center gap-2 whitespace-nowrap ${
                     activeTab === "measurements"
-                      ? "border-[#151007] text-[#151007] font-medium"
-                      : "border-transparent text-[#3A2E21]/60 hover:text-[#151007]"
+                      ? "border-[#17212D] text-[#17212D] font-medium"
+                      : "border-transparent text-[#344354]/60 hover:text-[#17212D]"
                   }`}
                 >
                   <Ruler size={15} />
@@ -363,8 +363,8 @@ export default function AccountPage() {
                   onClick={() => setActiveTab("orders")}
                   className={`pb-3 text-xs sm:text-[13px] font-sans uppercase tracking-[0.18em] transition-colors cursor-pointer border-b-2 flex items-center gap-2 whitespace-nowrap ${
                     activeTab === "orders"
-                      ? "border-[#151007] text-[#151007] font-medium"
-                      : "border-transparent text-[#3A2E21]/60 hover:text-[#151007]"
+                      ? "border-[#17212D] text-[#17212D] font-medium"
+                      : "border-transparent text-[#344354]/60 hover:text-[#17212D]"
                   }`}
                 >
                   <Package size={15} />
@@ -374,33 +374,33 @@ export default function AccountPage() {
 
               {/* Tab 1: Profile Details */}
               {activeTab === "profile" && (
-                <div className="bg-[#FAF7F2] border border-[#D8C9B6] p-6 sm:p-8 max-w-2xl space-y-6">
+                <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-6 sm:p-8 max-w-2xl space-y-6">
                   <h2
-                    className="text-2xl text-[#151007] font-normal uppercase"
+                    className="text-2xl text-[#17212D] font-normal uppercase"
                     style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                   >
                     Personal Information
                   </h2>
 
                   {/* Profile Picture Card */}
-                  <div className="p-5 bg-[#F7F1E8] border border-[#D8C9B6] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="p-5 bg-[#F4F0E8] border border-[#D7D0C3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                       {user?.avatarUrl ? (
                         <img
                           src={user.avatarUrl}
                           alt={user.name || "Profile Picture"}
-                          className="w-14 h-14 rounded-full object-cover border-2 border-[#907553]"
+                          className="w-14 h-14 rounded-full object-cover border-2 border-[#B89B68]"
                         />
                       ) : (
-                        <div className="w-14 h-14 rounded-full bg-[#151007] text-[#FAF7F2] font-serif text-xl flex items-center justify-center border-2 border-[#907553]">
+                        <div className="w-14 h-14 rounded-full bg-[#17212D] text-[#F4F0E8] font-serif text-xl flex items-center justify-center border-2 border-[#B89B68]">
                           {user?.name?.charAt(0) || "A"}
                         </div>
                       )}
                       <div>
-                        <p className="text-xs font-sans font-medium uppercase tracking-wider text-[#151007]">
+                        <p className="text-xs font-sans font-medium uppercase tracking-wider text-[#17212D]">
                           Profile Picture / Avatar
                         </p>
-                        <p className="text-[11px] font-sans text-[#3A2E21]/70 mt-0.5">
+                        <p className="text-[11px] font-sans text-[#344354]/70 mt-0.5">
                           Stored securely in your Supabase database profile.
                         </p>
                       </div>
@@ -408,7 +408,7 @@ export default function AccountPage() {
 
                     <label
                       htmlFor="tab-avatar-upload"
-                      className="inline-flex items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.15em] bg-[#151007] text-[#FAF7F2] hover:bg-[#907553] px-4 py-2.5 transition-colors cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.15em] bg-[#17212D] text-[#F4F0E8] hover:bg-[#B89B68] px-4 py-2.5 transition-colors cursor-pointer shrink-0"
                     >
                       {isUploadingAvatar ? (
                         <>
@@ -459,12 +459,12 @@ export default function AccountPage() {
                       <div className="space-y-1.5">
                         <label
                           htmlFor="client-fullname"
-                          className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]"
+                          className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]"
                         >
                           Full Name *
                         </label>
                         <div className="relative flex items-center">
-                          <User size={15} className="absolute left-3 text-[#3A2E21]/50" />
+                          <User size={15} className="absolute left-3 text-[#344354]/50" />
                           <input
                             id="client-fullname"
                             type="text"
@@ -472,7 +472,7 @@ export default function AccountPage() {
                             onChange={(e) => setProfileName(e.target.value)}
                             required
                             placeholder="Your full name"
-                            className="w-full bg-[#FAF7F2] border border-[#D8C9B6] py-2.5 pl-9 pr-3 text-xs font-sans text-[#211A12] focus:outline-none focus:border-[#907553] transition-colors"
+                            className="w-full bg-[#F4F0E8] border border-[#D7D0C3] py-2.5 pl-9 pr-3 text-xs font-sans text-[#17212D] focus:outline-none focus:border-[#B89B68] transition-colors"
                           />
                         </div>
                       </div>
@@ -482,18 +482,18 @@ export default function AccountPage() {
                         <div className="flex items-center justify-between">
                           <label
                             htmlFor="client-email"
-                            className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]"
+                            className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]"
                           >
                             Email Address
                           </label>
-                          <span className="text-[10px] text-[#907553] font-sans">Primary ID</span>
+                          <span className="text-[10px] text-[#B89B68] font-sans">Primary ID</span>
                         </div>
                         <input
                           id="client-email"
                           type="email"
                           value={user?.email || ""}
                           disabled
-                          className="w-full bg-[#F7F1E8] border border-[#D8C9B6]/60 py-2.5 px-3 text-xs font-sans text-[#3A2E21]/60 cursor-not-allowed"
+                          className="w-full bg-[#F4F0E8] border border-[#D7D0C3]/60 py-2.5 px-3 text-xs font-sans text-[#344354]/60 cursor-not-allowed"
                         />
                       </div>
 
@@ -501,7 +501,7 @@ export default function AccountPage() {
                       <div className="space-y-1.5">
                         <label
                           htmlFor="client-phone"
-                          className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]"
+                          className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]"
                         >
                           Mobile / WhatsApp (Optional)
                         </label>
@@ -511,16 +511,16 @@ export default function AccountPage() {
                           value={profilePhone}
                           onChange={(e) => setProfilePhone(e.target.value)}
                           placeholder="+92 300 1234567"
-                          className="w-full bg-[#FAF7F2] border border-[#D8C9B6] py-2.5 px-3 text-xs font-sans text-[#211A12] focus:outline-none focus:border-[#907553] transition-colors"
+                          className="w-full bg-[#F4F0E8] border border-[#D7D0C3] py-2.5 px-3 text-xs font-sans text-[#17212D] focus:outline-none focus:border-[#B89B68] transition-colors"
                         />
                       </div>
 
                       {/* Account Status Display */}
                       <div className="space-y-1.5">
-                        <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]">
+                        <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]">
                           Account Status
                         </label>
-                        <div className="py-2.5 px-3 bg-[#F7F1E8] border border-[#D8C9B6]/60 text-xs font-sans text-emerald-800 font-medium flex items-center gap-1.5">
+                        <div className="py-2.5 px-3 bg-[#F4F0E8] border border-[#D7D0C3]/60 text-xs font-sans text-emerald-800 font-medium flex items-center gap-1.5">
                           <CheckCircle2 size={14} className="text-emerald-600" />
                           <span>Active Client Member</span>
                         </div>
@@ -540,11 +540,11 @@ export default function AccountPage() {
                   </form>
 
                   {/* Password Change Section */}
-                  <div className="pt-6 border-t border-[#D8C9B6] space-y-4">
+                  <div className="pt-6 border-t border-[#D7D0C3] space-y-4">
                     <div className="flex items-center gap-2">
-                      <KeyRound size={16} className="text-[#907553]" />
+                      <KeyRound size={16} className="text-[#B89B68]" />
                       <h3
-                        className="text-lg text-[#151007] font-normal uppercase"
+                        className="text-lg text-[#17212D] font-normal uppercase"
                         style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                       >
                         Security &amp; Change Password
@@ -574,7 +574,7 @@ export default function AccountPage() {
                         <div className="space-y-1.5">
                           <label
                             htmlFor="client-cur-pass"
-                            className="block text-[10px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]"
+                            className="block text-[10px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]"
                           >
                             Current Password *
                           </label>
@@ -586,12 +586,12 @@ export default function AccountPage() {
                               onChange={(e) => setCurrentPassword(e.target.value)}
                               required
                               placeholder="Current password"
-                              className="w-full bg-[#FAF7F2] border border-[#D8C9B6] py-2 pl-3 pr-8 text-xs font-sans text-[#211A12] focus:outline-none focus:border-[#907553]"
+                              className="w-full bg-[#F4F0E8] border border-[#D7D0C3] py-2 pl-3 pr-8 text-xs font-sans text-[#17212D] focus:outline-none focus:border-[#B89B68]"
                             />
                             <button
                               type="button"
                               onClick={() => setShowCurrentPass(!showCurrentPass)}
-                              className="absolute right-2.5 text-[#3A2E21]/60 hover:text-[#151007]"
+                              className="absolute right-2.5 text-[#344354]/60 hover:text-[#17212D]"
                             >
                               {showCurrentPass ? <EyeOff size={14} /> : <Eye size={14} />}
                             </button>
@@ -602,7 +602,7 @@ export default function AccountPage() {
                         <div className="space-y-1.5">
                           <label
                             htmlFor="client-new-pass"
-                            className="block text-[10px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]"
+                            className="block text-[10px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]"
                           >
                             New Password *
                           </label>
@@ -614,12 +614,12 @@ export default function AccountPage() {
                               onChange={(e) => setNewPassword(e.target.value)}
                               required
                               placeholder="At least 6 chars"
-                              className="w-full bg-[#FAF7F2] border border-[#D8C9B6] py-2 pl-3 pr-8 text-xs font-sans text-[#211A12] focus:outline-none focus:border-[#907553]"
+                              className="w-full bg-[#F4F0E8] border border-[#D7D0C3] py-2 pl-3 pr-8 text-xs font-sans text-[#17212D] focus:outline-none focus:border-[#B89B68]"
                             />
                             <button
                               type="button"
                               onClick={() => setShowNewPass(!showNewPass)}
-                              className="absolute right-2.5 text-[#3A2E21]/60 hover:text-[#151007]"
+                              className="absolute right-2.5 text-[#344354]/60 hover:text-[#17212D]"
                             >
                               {showNewPass ? <EyeOff size={14} /> : <Eye size={14} />}
                             </button>
@@ -630,7 +630,7 @@ export default function AccountPage() {
                         <div className="space-y-1.5">
                           <label
                             htmlFor="client-confirm-pass"
-                            className="block text-[10px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]"
+                            className="block text-[10px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]"
                           >
                             Confirm Password *
                           </label>
@@ -641,7 +641,7 @@ export default function AccountPage() {
                             onChange={(e) => setConfirmPassword(e.target.value)}
                             required
                             placeholder="Repeat new password"
-                            className="w-full bg-[#FAF7F2] border border-[#D8C9B6] py-2 px-3 text-xs font-sans text-[#211A12] focus:outline-none focus:border-[#907553]"
+                            className="w-full bg-[#F4F0E8] border border-[#D7D0C3] py-2 px-3 text-xs font-sans text-[#17212D] focus:outline-none focus:border-[#B89B68]"
                           />
                         </div>
                       </div>
@@ -659,7 +659,7 @@ export default function AccountPage() {
                     </form>
                   </div>
 
-                  <div className="pt-4 border-t border-[#D8C9B6]">
+                  <div className="pt-4 border-t border-[#D7D0C3]">
                     <Button variant="outline" size="md" href="/products">
                       START SHOPPING NEW ARRIVALS
                     </Button>
@@ -669,15 +669,15 @@ export default function AccountPage() {
 
               {/* Tab 2: Saved Bespoke Measurements */}
               {activeTab === "measurements" && (
-                <div className="bg-[#FAF7F2] border border-[#D8C9B6] p-6 sm:p-8 max-w-2xl space-y-6">
+                <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-6 sm:p-8 max-w-2xl space-y-6">
                   <div>
                     <h2
-                      className="text-2xl text-[#151007] font-normal uppercase"
+                      className="text-2xl text-[#17212D] font-normal uppercase"
                       style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                     >
                       Bespoke Tailoring Profile
                     </h2>
-                    <p className="text-xs font-sans text-[#3A2E21]/80 mt-1">
+                    <p className="text-xs font-sans text-[#344354]/80 mt-1">
                       Save your exact measurements here. When choosing the &ldquo;Custom Size&rdquo; option on any outfit, our master tailors will craft the garment to these exact dimensions.
                     </p>
                   </div>
@@ -692,7 +692,7 @@ export default function AccountPage() {
                   <form onSubmit={handleSaveMeasurements} className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#151007]">
+                        <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#17212D]">
                           Bust (Inches)
                         </label>
                         <input
@@ -700,12 +700,12 @@ export default function AccountPage() {
                           value={bust}
                           onChange={(e) => setBust(e.target.value)}
                           placeholder="e.g. 36"
-                          className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 text-xs font-sans focus:outline-none focus:border-[#907553]"
+                          className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 text-xs font-sans focus:outline-none focus:border-[#B89B68]"
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#151007]">
+                        <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#17212D]">
                           Waist (Inches)
                         </label>
                         <input
@@ -713,12 +713,12 @@ export default function AccountPage() {
                           value={waist}
                           onChange={(e) => setWaist(e.target.value)}
                           placeholder="e.g. 29"
-                          className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 text-xs font-sans focus:outline-none focus:border-[#907553]"
+                          className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 text-xs font-sans focus:outline-none focus:border-[#B89B68]"
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#151007]">
+                        <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#17212D]">
                           Hip (Inches)
                         </label>
                         <input
@@ -726,12 +726,12 @@ export default function AccountPage() {
                           value={hip}
                           onChange={(e) => setHip(e.target.value)}
                           placeholder="e.g. 39"
-                          className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 text-xs font-sans focus:outline-none focus:border-[#907553]"
+                          className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 text-xs font-sans focus:outline-none focus:border-[#B89B68]"
                         />
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#151007]">
+                        <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#17212D]">
                           Shirt Length (Inches)
                         </label>
                         <input
@@ -739,7 +739,7 @@ export default function AccountPage() {
                           value={shirtLength}
                           onChange={(e) => setShirtLength(e.target.value)}
                           placeholder="e.g. 42"
-                          className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 text-xs font-sans focus:outline-none focus:border-[#907553]"
+                          className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 text-xs font-sans focus:outline-none focus:border-[#B89B68]"
                         />
                       </div>
                     </div>
@@ -755,20 +755,20 @@ export default function AccountPage() {
 
               {/* Tab 3: Order History */}
               {activeTab === "orders" && (
-                <div className="bg-[#FAF7F2] border border-[#D8C9B6] p-6 sm:p-8 space-y-6">
+                <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-6 sm:p-8 space-y-6">
                   <h2
-                    className="text-2xl text-[#151007] font-normal uppercase"
+                    className="text-2xl text-[#17212D] font-normal uppercase"
                     style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                   >
                     Your Orders
                   </h2>
 
-                  <div className="border border-[#D8C9B6] p-8 text-center bg-[#F7F1E8]/40 space-y-3">
-                    <ShoppingBag size={32} className="mx-auto text-[#907553]" strokeWidth={1.5} />
-                    <p className="text-xs font-sans font-medium uppercase tracking-widest text-[#151007]">
+                  <div className="border border-[#D7D0C3] p-8 text-center bg-[#F4F0E8]/40 space-y-3">
+                    <ShoppingBag size={32} className="mx-auto text-[#B89B68]" strokeWidth={1.5} />
+                    <p className="text-xs font-sans font-medium uppercase tracking-widest text-[#17212D]">
                       No Orders Placed Yet
                     </p>
-                    <p className="text-xs font-sans text-[#3A2E21]/70 max-w-sm mx-auto">
+                    <p className="text-xs font-sans text-[#344354]/70 max-w-sm mx-auto">
                       Your purchase archive will appear here once you place your first order.
                     </p>
                     <div className="pt-2">

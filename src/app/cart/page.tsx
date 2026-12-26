@@ -246,7 +246,7 @@ export default function CartPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#211A12]">
+    <div className="min-h-screen flex flex-col bg-[#F4F0E8] text-[#17212D]">
       <AnnouncementBar />
       <Header />
 
@@ -254,58 +254,58 @@ export default function CartPage() {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#3A2E21]/70 mb-6"
+          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-6"
         >
-          <Link href="/" className="hover:text-[#907553] transition-colors">
+          <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
           </Link>
           <ChevronRight size={12} />
-          <Link href="/products" className="hover:text-[#907553] transition-colors">
+          <Link href="/products" className="hover:text-[#B89B68] transition-colors">
             Collections
           </Link>
           <ChevronRight size={12} />
-          <span className="text-[#151007] font-medium">Shopping Bag</span>
+          <span className="text-[#17212D] font-medium">Shopping Bag</span>
         </nav>
 
         {/* Page Title */}
-        <div className="border-b border-[#D8C9B6]/60 pb-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="border-b border-[#D7D0C3]/60 pb-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.25em] text-[#907553] mb-1">
+            <p className="text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.25em] text-[#B89B68] mb-1">
               REVIEW YOUR SELECTIONS
             </p>
             <h1
-              className="text-3xl sm:text-4xl text-[#151007] font-normal leading-tight uppercase"
+              className="text-3xl sm:text-4xl text-[#17212D] font-normal leading-tight uppercase"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               Shopping Bag
             </h1>
           </div>
-          <div className="text-xs font-sans text-[#3A2E21]/80">
-            Total Items: <span className="font-semibold text-[#151007]">{totalCount}</span>
+          <div className="text-xs font-sans text-[#344354]/80">
+            Total Items: <span className="font-semibold text-[#17212D]">{totalCount}</span>
           </div>
         </div>
 
         {items.length === 0 ? (
           /* EMPTY CART VIEW */
-          <div className="py-20 px-4 text-center max-w-md mx-auto space-y-5 bg-[#F7F1E8] border border-[#D8C9B6] p-8">
-            <div className="w-14 h-14 rounded-full bg-[#FAF7F2] text-[#907553] mx-auto flex items-center justify-center border border-[#D8C9B6]">
+          <div className="py-20 px-4 text-center max-w-md mx-auto space-y-5 bg-[#F4F0E8] border border-[#D7D0C3] p-8">
+            <div className="w-14 h-14 rounded-full bg-[#F4F0E8] text-[#B89B68] mx-auto flex items-center justify-center border border-[#D7D0C3]">
               <ShoppingBag size={24} />
             </div>
             <div>
               <h2
-                className="text-2xl font-normal text-[#151007]"
+                className="text-2xl font-normal text-[#17212D]"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 Your Shopping Bag is Empty
               </h2>
-              <p className="text-xs font-sans text-[#3A2E21]/80 mt-2 leading-relaxed">
+              <p className="text-xs font-sans text-[#344354]/80 mt-2 leading-relaxed">
                 You haven&apos;t added any luxury pieces to your bag yet. Explore our curated collections for women, girls (New Born to XL), and matching family coordinates.
               </p>
             </div>
             <div className="pt-2">
               <Link
                 href="/products"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#151007] text-[#FAF7F2] hover:bg-[#3A2E21] text-xs font-sans uppercase tracking-[0.2em] transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#17212D] text-[#F4F0E8] hover:bg-[#344354] text-xs font-sans uppercase tracking-[0.2em] transition-all cursor-pointer"
               >
                 <span>EXPLORE COLLECTIONS</span>
                 <ArrowRight size={14} />
@@ -318,18 +318,18 @@ export default function CartPage() {
             {/* LEFT: LIST OF CART ITEMS */}
             <div className="lg:col-span-8 space-y-6">
               {/* Delivery Information Banner */}
-              <div className="p-3.5 bg-[#F2EAE0] border border-[#D8C9B6] flex items-center justify-between text-xs font-sans text-[#3A2E21]">
-                <span className="font-medium text-[#151007] flex items-center gap-2">
-                  <Truck size={15} className="text-[#907553]" />
+              <div className="p-3.5 bg-[#F4F0E8] border border-[#D7D0C3] flex items-center justify-between text-xs font-sans text-[#344354]">
+                <span className="font-medium text-[#17212D] flex items-center gap-2">
+                  <Truck size={15} className="text-[#B89B68]" />
                   <span>Standard Express Delivery across Pakistan</span>
                 </span>
-                <span className="font-semibold text-[#151007] bg-[#FAF7F2] px-2.5 py-0.5 border border-[#D8C9B6]">
+                <span className="font-semibold text-[#17212D] bg-[#F4F0E8] px-2.5 py-0.5 border border-[#D7D0C3]">
                   Fixed Rs. 350
                 </span>
               </div>
 
               {/* Items Card List */}
-              <div className="divide-y divide-[#D8C9B6]/60 border-t border-b border-[#D8C9B6]/60">
+              <div className="divide-y divide-[#D7D0C3]/60 border-t border-b border-[#D7D0C3]/60">
                 {items.map((item) => (
                   <div
                     key={item.id}
@@ -340,7 +340,7 @@ export default function CartPage() {
                       {/* Product Image */}
                       <Link
                         href={`/products/${item.productId}`}
-                        className="relative w-20 h-26 sm:w-24 sm:h-32 shrink-0 bg-[#F2EAE0] overflow-hidden border border-[#D8C9B6]"
+                        className="relative w-20 h-26 sm:w-24 sm:h-32 shrink-0 bg-[#F4F0E8] overflow-hidden border border-[#D7D0C3]"
                       >
                         <Image
                           src={item.image}
@@ -354,17 +354,17 @@ export default function CartPage() {
                       {/* Product Spec Details */}
                       <div className="space-y-1.5 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-[9px] uppercase tracking-[0.2em] text-[#907553] font-medium bg-[#F2EAE0] px-1.5 py-0.5 border border-[#D8C9B6]/60">
+                          <span className="text-[9px] uppercase tracking-[0.2em] text-[#B89B68] font-medium bg-[#F4F0E8] px-1.5 py-0.5 border border-[#D7D0C3]/60">
                             {item.category}
                           </span>
                         </div>
 
                         <Link
                           href={`/products/${item.productId}`}
-                          className="hover:text-[#907553] transition-colors"
+                          className="hover:text-[#B89B68] transition-colors"
                         >
                           <h3
-                            className="text-base sm:text-lg font-serif text-[#151007] leading-snug"
+                            className="text-base sm:text-lg font-serif text-[#17212D] leading-snug"
                             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                           >
                             {item.name}
@@ -372,9 +372,9 @@ export default function CartPage() {
                         </Link>
 
                         {/* Color */}
-                        <div className="flex items-center gap-2 text-xs font-sans text-[#3A2E21]/80">
+                        <div className="flex items-center gap-2 text-xs font-sans text-[#344354]/80">
                           <span>Color:</span>
-                          <span className="font-medium text-[#151007]">{item.color}</span>
+                          <span className="font-medium text-[#17212D]">{item.color}</span>
                           {item.colorHex && (
                             <span
                               className="w-3 h-3 rounded-full border border-black/20"
@@ -386,44 +386,44 @@ export default function CartPage() {
                         {/* ================================================= */}
                         {/* CLEAR SIZES DISPLAY (AS REQUESTED BY USER) */}
                         {/* ================================================= */}
-                        <div className="p-3 bg-[#FAF7F2] border border-[#D8C9B6] rounded-none space-y-1.5 my-2 max-w-md">
-                          <div className="flex items-center gap-1.5 text-xs font-sans font-semibold text-[#151007]">
-                            <Sparkles size={13} className="text-[#907553]" />
+                        <div className="p-3 bg-[#F4F0E8] border border-[#D7D0C3] rounded-none space-y-1.5 my-2 max-w-md">
+                          <div className="flex items-center gap-1.5 text-xs font-sans font-semibold text-[#17212D]">
+                            <Sparkles size={13} className="text-[#B89B68]" />
                             <span>Selected Size Configuration:</span>
                           </div>
 
                           {/* Family Category Dual Size Breakdown */}
                           {item.category === "family" ? (
-                            <div className="space-y-1 text-xs font-sans text-[#211A12] pl-2 border-l-2 border-[#907553]">
+                            <div className="space-y-1 text-xs font-sans text-[#17212D] pl-2 border-l-2 border-[#B89B68]">
                               <p>
                                 👩 <strong>Woman Size:</strong>{" "}
-                                <span className="text-[#907553] font-medium">
+                                <span className="text-[#B89B68] font-medium">
                                   {item.womanSize || "Standard"}
                                 </span>
                               </p>
                               <p>
                                 👧 <strong>Girl Size:</strong>{" "}
-                                <span className="text-[#907553] font-medium">
+                                <span className="text-[#B89B68] font-medium">
                                   {item.includeGirlPiece ? item.girlSize : "Omitted (Woman Only)"}
                                 </span>
                               </p>
                             </div>
                           ) : item.category === "girls" ? (
                             /* Girls Category Age Size */
-                            <div className="text-xs font-sans text-[#211A12] pl-2 border-l-2 border-[#907553]">
+                            <div className="text-xs font-sans text-[#17212D] pl-2 border-l-2 border-[#B89B68]">
                               <p>
                                 👧 <strong>Girl Age/Size:</strong>{" "}
-                                <span className="text-[#907553] font-medium">
+                                <span className="text-[#B89B68] font-medium">
                                   {item.sizeDescription}
                                 </span>
                               </p>
                             </div>
                           ) : (
                             /* Women Category Size */
-                            <div className="text-xs font-sans text-[#211A12] pl-2 border-l-2 border-[#907553]">
+                            <div className="text-xs font-sans text-[#17212D] pl-2 border-l-2 border-[#B89B68]">
                               <p>
                                 👩 <strong>Woman Size:</strong>{" "}
-                                <span className="text-[#907553] font-medium">
+                                <span className="text-[#B89B68] font-medium">
                                   {item.sizeDescription}
                                 </span>
                               </p>
@@ -432,8 +432,8 @@ export default function CartPage() {
 
                           {/* Bespoke / Custom Size Details if provided */}
                           {item.isCustomSize && item.customMeasurements && (
-                            <div className="mt-2 pt-2 border-t border-[#D8C9B6]/40 text-[11px] font-sans text-[#3A2E21] space-y-0.5 bg-[#F2EAE0] p-2">
-                              <p className="font-semibold text-[#151007]">
+                            <div className="mt-2 pt-2 border-t border-[#D7D0C3]/40 text-[11px] font-sans text-[#344354] space-y-0.5 bg-[#F4F0E8] p-2">
+                              <p className="font-semibold text-[#17212D]">
                                 ✂️ Custom Measurements:
                               </p>
                               {item.customMeasurements.ageOrHeight && (
@@ -456,8 +456,8 @@ export default function CartPage() {
                         </div>
 
                         {/* Price per item */}
-                        <div className="text-xs font-sans text-[#3A2E21]/80">
-                          Unit Price: <span className="font-medium text-[#151007]">{formatPrice(item.price)}</span>
+                        <div className="text-xs font-sans text-[#344354]/80">
+                          Unit Price: <span className="font-medium text-[#17212D]">{formatPrice(item.price)}</span>
                         </div>
                       </div>
                     </div>
@@ -465,17 +465,17 @@ export default function CartPage() {
                     {/* Quantity Stepper & Remove Actions */}
                     <div className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-4 self-center sm:self-start">
                       {/* Subtotal for line item */}
-                      <span className="text-sm sm:text-base font-sans font-medium text-[#151007]">
+                      <span className="text-sm sm:text-base font-sans font-medium text-[#17212D]">
                         {formatPrice(item.price * item.quantity)}
                       </span>
 
                       {/* Quantity buttons */}
-                      <div className="flex items-center border border-[#D8C9B6] bg-[#FAF7F2]">
+                      <div className="flex items-center border border-[#D7D0C3] bg-[#F4F0E8]">
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.id, -1)}
                           aria-label="Decrease quantity"
-                          className="w-7 h-7 flex items-center justify-center text-xs hover:bg-[#F2EAE0] cursor-pointer"
+                          className="w-7 h-7 flex items-center justify-center text-xs hover:bg-[#F4F0E8] cursor-pointer"
                         >
                           <Minus size={12} />
                         </button>
@@ -486,7 +486,7 @@ export default function CartPage() {
                           type="button"
                           onClick={() => updateQuantity(item.id, 1)}
                           aria-label="Increase quantity"
-                          className="w-7 h-7 flex items-center justify-center text-xs hover:bg-[#F2EAE0] cursor-pointer"
+                          className="w-7 h-7 flex items-center justify-center text-xs hover:bg-[#F4F0E8] cursor-pointer"
                         >
                           <Plus size={12} />
                         </button>
@@ -510,7 +510,7 @@ export default function CartPage() {
               <div className="flex items-center justify-between pt-2">
                 <Link
                   href="/products"
-                  className="text-xs uppercase font-sans tracking-widest text-[#151007] hover:text-[#907553] underline flex items-center gap-1.5"
+                  className="text-xs uppercase font-sans tracking-widest text-[#17212D] hover:text-[#B89B68] underline flex items-center gap-1.5"
                 >
                   ← Continue Shopping
                 </Link>
@@ -518,7 +518,7 @@ export default function CartPage() {
                 <button
                   type="button"
                   onClick={clearCart}
-                  className="text-xs font-sans text-[#3A2E21]/70 hover:text-[#9E5B4B] cursor-pointer"
+                  className="text-xs font-sans text-[#344354]/70 hover:text-[#9E5B4B] cursor-pointer"
                 >
                   Clear Bag
                 </button>
@@ -526,24 +526,24 @@ export default function CartPage() {
             </div>
 
             {/* RIGHT: ORDER SUMMARY & CHECKOUT */}
-            <div className="lg:col-span-4 bg-[#F7F1E8] p-6 sm:p-7 border border-[#D8C9B6] space-y-6">
+            <div className="lg:col-span-4 bg-[#F4F0E8] p-6 sm:p-7 border border-[#D7D0C3] space-y-6">
               <h2
-                className="text-xl font-serif text-[#151007] border-b border-[#D8C9B6]/60 pb-3"
+                className="text-xl font-serif text-[#17212D] border-b border-[#D7D0C3]/60 pb-3"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 Order Summary
               </h2>
 
               {/* Price Breakdown */}
-              <div className="space-y-3 text-xs font-sans text-[#3A2E21]">
+              <div className="space-y-3 text-xs font-sans text-[#344354]">
                 <div className="flex justify-between">
                   <span>Subtotal ({totalCount} items)</span>
-                  <span className="font-medium text-[#151007]">{formatPrice(subtotal)}</span>
+                  <span className="font-medium text-[#17212D]">{formatPrice(subtotal)}</span>
                 </div>
 
                 <div className="flex justify-between items-center">
                   <span>Standard Express Shipping</span>
-                  <span className="font-medium text-[#151007]">
+                  <span className="font-medium text-[#17212D]">
                     {formatPrice(shippingFee)}
                   </span>
                 </div>
@@ -557,18 +557,18 @@ export default function CartPage() {
                   </div>
                 )}
 
-                <div className="border-t border-[#D8C9B6] pt-3 flex justify-between text-sm sm:text-base font-medium text-[#151007]">
+                <div className="border-t border-[#D7D0C3] pt-3 flex justify-between text-sm sm:text-base font-medium text-[#17212D]">
                   <span>Estimated Total</span>
                   <span>{formatPrice(finalPayable)}</span>
                 </div>
-                <p className="text-[10px] text-[#3A2E21]/70 italic leading-normal">
+                <p className="text-[10px] text-[#344354]/70 italic leading-normal">
                   Handcrafted pieces are fulfilled within 20-30 working days. Cash on delivery available across Pakistan.
                 </p>
               </div>
 
               {/* Privilege Promo Code Box */}
               {promoApplied ? (
-                <div className="pt-2 border-t border-[#D8C9B6]/60">
+                <div className="pt-2 border-t border-[#D7D0C3]/60">
                   <div className="p-3 bg-[#F2F7ED] border border-[#A3D9A5] flex items-center justify-between text-xs font-sans text-[#276749]">
                     <div className="flex items-center gap-2">
                       <Tag size={14} className="text-[#3F6212]" />
@@ -586,8 +586,8 @@ export default function CartPage() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleApplyPromo} className="space-y-1.5 pt-2 border-t border-[#D8C9B6]/60">
-                  <label className="block text-[10px] uppercase font-sans tracking-wider text-[#3A2E21]">
+                <form onSubmit={handleApplyPromo} className="space-y-1.5 pt-2 border-t border-[#D7D0C3]/60">
+                  <label className="block text-[10px] uppercase font-sans tracking-wider text-[#344354]">
                     Privilege Promo Code
                   </label>
                   <div className="flex gap-2">
@@ -596,12 +596,12 @@ export default function CartPage() {
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
                       placeholder="e.g. AOUJ25, AOUJ10"
-                      className="flex-1 bg-[#FAF7F2] border border-[#D8C9B6] text-xs px-3 py-2 text-[#211A12] focus:outline-none focus:border-[#907553] uppercase font-sans"
+                      className="flex-1 bg-[#F4F0E8] border border-[#D7D0C3] text-xs px-3 py-2 text-[#17212D] focus:outline-none focus:border-[#B89B68] uppercase font-sans"
                     />
                     <button
                       type="submit"
                       disabled={promoLoading}
-                      className="px-4 py-2 bg-[#FAF7F2] hover:bg-[#151007] hover:text-[#FAF7F2] border border-[#D8C9B6] text-xs font-sans uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50"
+                      className="px-4 py-2 bg-[#F4F0E8] hover:bg-[#17212D] hover:text-[#F4F0E8] border border-[#D7D0C3] text-xs font-sans uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {promoLoading ? "Checking..." : "Apply"}
                     </button>
@@ -616,24 +616,24 @@ export default function CartPage() {
               <button
                 type="button"
                 onClick={() => setShowCheckoutModal(true)}
-                className="w-full py-4 bg-[#151007] text-[#FAF7F2] hover:text-[#FAF7F2] hover:bg-[#3A2E21] text-xs font-sans font-medium uppercase tracking-[0.2em] transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-4 bg-[#17212D] text-[#F4F0E8] hover:text-[#F4F0E8] hover:bg-[#344354] text-xs font-sans font-medium uppercase tracking-[0.2em] transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm"
               >
                 <span>PROCEED TO CHECKOUT</span>
                 <ArrowRight size={14} />
               </button>
 
               {/* Trust Badges */}
-              <div className="space-y-2.5 pt-2 border-t border-[#D8C9B6]/60 text-[11px] font-sans text-[#3A2E21]/80">
+              <div className="space-y-2.5 pt-2 border-t border-[#D7D0C3]/60 text-[11px] font-sans text-[#344354]/80">
                 <div className="flex items-start gap-2">
-                  <Truck size={14} className="text-[#907553] shrink-0 mt-0.5" />
+                  <Truck size={14} className="text-[#B89B68] shrink-0 mt-0.5" />
                   <span><strong>Delivery:</strong> Handcrafted &amp; fulfilled in <strong>20-30 working days</strong> (Mon-Fri)</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck size={14} className="text-[#907553] shrink-0" />
+                  <ShieldCheck size={14} className="text-[#B89B68] shrink-0" />
                   <span><strong>Cash on Delivery:</strong> Available across Pakistan (Fixed Rs. 350)</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <RotateCcw size={14} className="text-[#907553] shrink-0" />
+                  <RotateCcw size={14} className="text-[#B89B68] shrink-0" />
                   <span><strong>Exchange &amp; Return:</strong> Within 72 hours of delivery</span>
                 </div>
                 <div className="pt-1">
@@ -647,8 +647,8 @@ export default function CartPage() {
 
       {/* CHECKOUT MODAL */}
       {showCheckoutModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#151007]/60 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#FAF7F2] max-w-lg w-full p-6 sm:p-8 border border-[#D8C9B6] shadow-2xl relative max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212D]/60 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-[#F4F0E8] max-w-lg w-full p-6 sm:p-8 border border-[#D7D0C3] shadow-2xl relative max-h-[92vh] overflow-y-auto">
             {orderPlaced ? (
               /* ORDER CONFIRMATION SUCCESS */
               <div className="text-center py-6 space-y-4">
@@ -656,20 +656,20 @@ export default function CartPage() {
                   <CheckCircle2 size={36} />
                 </div>
                 <h3
-                  className="text-2xl sm:text-3xl font-serif text-[#151007]"
+                  className="text-2xl sm:text-3xl font-serif text-[#17212D]"
                   style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                 >
                   Order Placed Successfully!
                 </h3>
-                <p className="text-xs sm:text-sm font-sans text-[#3A2E21]/80 max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm font-sans text-[#344354]/80 max-w-md mx-auto leading-relaxed">
                   Thank you, <strong>{customerName}</strong>! Your order for AOUJ heirloom pieces has been saved directly to our database. A confirmation receipt has been dispatched to <strong>{customerEmail}</strong>.
                 </p>
                 {confirmedOrderNumber && (
-                  <div className="p-3 bg-[#F7F1E8] border border-[#907553] text-xs font-sans text-[#151007] max-w-sm mx-auto">
-                    Order Reference: <strong className="font-mono text-[#907553] text-sm">{confirmedOrderNumber}</strong>
+                  <div className="p-3 bg-[#F4F0E8] border border-[#B89B68] text-xs font-sans text-[#17212D] max-w-sm mx-auto">
+                    Order Reference: <strong className="font-mono text-[#B89B68] text-sm">{confirmedOrderNumber}</strong>
                   </div>
                 )}
-                <div className="p-3 bg-[#F2EAE0] border border-[#D8C9B6] text-xs font-sans text-[#151007] max-w-sm mx-auto space-y-1 text-left">
+                <div className="p-3 bg-[#F4F0E8] border border-[#D7D0C3] text-xs font-sans text-[#17212D] max-w-sm mx-auto space-y-1 text-left">
                   <p>Client: <strong>{customerName}</strong> ({customerPhone})</p>
                   <p>Destination: <strong>{customerAddress}, {customerCity}</strong></p>
                   <p>Payment: <strong>{paymentMethod}</strong> (Payable: {formatPrice(orderSummaryAmounts.total || displayPayable)})</p>
@@ -713,7 +713,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => setShowInvoiceModal(true)}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#907553] text-[#FAF7F2] text-xs uppercase font-sans tracking-wider hover:bg-[#A38662] transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#B89B68] text-[#F4F0E8] text-xs uppercase font-sans tracking-wider hover:bg-[#A38662] transition-colors cursor-pointer"
                   >
                     <FileText size={14} />
                     <span>Print / Save Invoice</span>
@@ -721,7 +721,7 @@ export default function CartPage() {
 
                   <Link
                     href={`/track-order?order=${confirmedOrderNumber}&phone=${customerPhone}`}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#151007] text-[#FAF7F2] text-xs uppercase font-sans tracking-wider hover:bg-[#3A2E21] transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-[#17212D] text-[#F4F0E8] text-xs uppercase font-sans tracking-wider hover:bg-[#344354] transition-colors"
                   >
                     <Truck size={14} />
                     <span>Track Order Live</span>
@@ -738,7 +738,7 @@ export default function CartPage() {
                       setWhatsappUrl("");
                       setOrderSummaryAmounts({ total: 0, advance: 0, remaining: 0 });
                     }}
-                    className="text-xs font-sans text-[#3A2E21]/70 underline hover:text-[#151007]"
+                    className="text-xs font-sans text-[#344354]/70 underline hover:text-[#17212D]"
                   >
                     Return to Homepage
                   </Link>
@@ -747,18 +747,18 @@ export default function CartPage() {
             ) : (
               /* CHECKOUT FORM */
               <form onSubmit={handlePlaceOrder} className="space-y-4">
-                <div className="flex items-center justify-between border-b border-[#D8C9B6] pb-3">
+                <div className="flex items-center justify-between border-b border-[#D7D0C3] pb-3">
                   <div>
-                    <p className="text-[10px] uppercase font-sans tracking-wider text-[#907553]">
+                    <p className="text-[10px] uppercase font-sans tracking-wider text-[#B89B68]">
                       OFFICIAL ATELIER CHECKOUT
                     </p>
                     <h3
-                      className="text-xl sm:text-2xl font-serif text-[#151007]"
+                      className="text-xl sm:text-2xl font-serif text-[#17212D]"
                       style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                     >
                       Customer &amp; Shipping Details
                     </h3>
-                    <p className="text-[10px] text-[#3A2E21]/70 font-sans mt-0.5">
+                    <p className="text-[10px] text-[#344354]/70 font-sans mt-0.5">
                       {isAuthenticated
                         ? `Logged in as ${user?.name}`
                         : "Guest Checkout • 100% Secure database record"}
@@ -767,7 +767,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => setShowCheckoutModal(false)}
-                    className="text-xs font-sans uppercase tracking-widest text-[#3A2E21] hover:text-[#907553] cursor-pointer"
+                    className="text-xs font-sans uppercase tracking-widest text-[#344354] hover:text-[#B89B68] cursor-pointer"
                   >
                     Close ✕
                   </button>
@@ -776,7 +776,7 @@ export default function CartPage() {
                 <div className="space-y-3 text-xs font-sans">
                   {/* Name */}
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-[#3A2E21] mb-1 font-medium">
+                    <label className="block text-[11px] uppercase tracking-wider text-[#344354] mb-1 font-medium">
                       Full Name *
                     </label>
                     <input
@@ -785,14 +785,14 @@ export default function CartPage() {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="e.g. Ayesha Khan"
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                     />
                   </div>
 
                   {/* Email & Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-[#3A2E21] mb-1 font-medium">
+                      <label className="block text-[11px] uppercase tracking-wider text-[#344354] mb-1 font-medium">
                         Email Address (For Receipt) *
                       </label>
                       <input
@@ -801,12 +801,12 @@ export default function CartPage() {
                         value={customerEmail}
                         onChange={(e) => setCustomerEmail(e.target.value)}
                         placeholder="e.g. ayesha@example.com"
-                        className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                        className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-[#3A2E21] mb-1 font-medium">
+                      <label className="block text-[11px] uppercase tracking-wider text-[#344354] mb-1 font-medium">
                         WhatsApp / Mobile *
                       </label>
                       <input
@@ -815,7 +815,7 @@ export default function CartPage() {
                         value={customerPhone}
                         onChange={(e) => setCustomerPhone(e.target.value)}
                         placeholder="e.g. 0300-1234567"
-                        className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                        className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                       />
                     </div>
                   </div>
@@ -823,7 +823,7 @@ export default function CartPage() {
                   {/* City & Province */}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-[#3A2E21] mb-1 font-medium">
+                      <label className="block text-[11px] uppercase tracking-wider text-[#344354] mb-1 font-medium">
                         City *
                       </label>
                       <input
@@ -832,18 +832,18 @@ export default function CartPage() {
                         value={customerCity}
                         onChange={(e) => setCustomerCity(e.target.value)}
                         placeholder="e.g. Lahore / Karachi / Islamabad"
-                        className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                        className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] uppercase tracking-wider text-[#3A2E21] mb-1 font-medium">
+                      <label className="block text-[11px] uppercase tracking-wider text-[#344354] mb-1 font-medium">
                         Province / Region
                       </label>
                       <select
                         value={customerProvince}
                         onChange={(e) => setCustomerProvince(e.target.value)}
-                        className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                        className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                       >
                         <option value="Punjab">Punjab</option>
                         <option value="Sindh">Sindh</option>
@@ -857,7 +857,7 @@ export default function CartPage() {
 
                   {/* Complete Address */}
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-[#3A2E21] mb-1 font-medium">
+                    <label className="block text-[11px] uppercase tracking-wider text-[#344354] mb-1 font-medium">
                       Complete Street &amp; House Delivery Address *
                     </label>
                     <textarea
@@ -866,13 +866,13 @@ export default function CartPage() {
                       value={customerAddress}
                       onChange={(e) => setCustomerAddress(e.target.value)}
                       placeholder="House / Apartment number, Street name, Block / Area..."
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                     />
                   </div>
 
                   {/* Order Notes */}
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-[#3A2E21] mb-1 font-medium">
+                    <label className="block text-[11px] uppercase tracking-wider text-[#344354] mb-1 font-medium">
                       Tailoring Notes / Special Delivery Instructions (Optional)
                     </label>
                     <input
@@ -880,13 +880,13 @@ export default function CartPage() {
                       value={orderNotes}
                       onChange={(e) => setOrderNotes(e.target.value)}
                       placeholder="e.g. Call before delivery, extra sleeve margin..."
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 focus:outline-none focus:border-[#907553]"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 focus:outline-none focus:border-[#B89B68]"
                     />
                   </div>
 
                   {/* Payment Method */}
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-[#3A2E21] mb-1 font-medium">
+                    <label className="block text-[11px] uppercase tracking-wider text-[#344354] mb-1 font-medium">
                       Select Payment Method *
                     </label>
                     <div className="space-y-2.5">
@@ -894,8 +894,8 @@ export default function CartPage() {
                       <label
                         className={`flex items-start gap-3 p-3 border cursor-pointer transition-colors ${
                           paymentMethod === "Cash on Delivery (COD)"
-                            ? "bg-[#FAF7F2] border-[#907553] ring-1 ring-[#907553]"
-                            : "bg-[#F2EAE0]/70 border-[#D8C9B6] hover:bg-[#F2EAE0]"
+                            ? "bg-[#F4F0E8] border-[#B89B68] ring-1 ring-[#B89B68]"
+                            : "bg-[#F4F0E8]/70 border-[#D7D0C3] hover:bg-[#F4F0E8]"
                         }`}
                       >
                         <input
@@ -903,19 +903,19 @@ export default function CartPage() {
                           name="paymentMethod"
                           checked={paymentMethod === "Cash on Delivery (COD)"}
                           onChange={() => setPaymentMethod("Cash on Delivery (COD)")}
-                          className="accent-[#151007] mt-0.5"
+                          className="accent-[#17212D] mt-0.5"
                         >
                         </input>
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-medium text-[#151007] text-xs">
+                            <span className="font-medium text-[#17212D] text-xs">
                               Cash on Delivery (COD)
                             </span>
-                            <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#907553]/15 text-[#907553] font-semibold">
+                            <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#B89B68]/15 text-[#B89B68] font-semibold">
                               Advance Required
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#3A2E21]/80 mt-1 leading-relaxed">
+                          <p className="text-[11px] text-[#344354]/80 mt-1 leading-relaxed">
                             Pay the remaining amount to courier rider at your doorstep upon delivery.
                           </p>
                         </div>
@@ -925,8 +925,8 @@ export default function CartPage() {
                       <label
                         className={`flex items-start gap-3 p-3 border cursor-pointer transition-colors ${
                           paymentMethod === "Direct Bank Transfer"
-                            ? "bg-[#FAF7F2] border-[#907553] ring-1 ring-[#907553]"
-                            : "bg-[#F2EAE0]/70 border-[#D8C9B6] hover:bg-[#F2EAE0]"
+                            ? "bg-[#F4F0E8] border-[#B89B68] ring-1 ring-[#B89B68]"
+                            : "bg-[#F4F0E8]/70 border-[#D7D0C3] hover:bg-[#F4F0E8]"
                         }`}
                       >
                         <input
@@ -934,19 +934,19 @@ export default function CartPage() {
                           name="paymentMethod"
                           checked={paymentMethod === "Direct Bank Transfer"}
                           onChange={() => setPaymentMethod("Direct Bank Transfer")}
-                          className="accent-[#151007] mt-0.5"
+                          className="accent-[#17212D] mt-0.5"
                         >
                         </input>
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-medium text-[#151007] text-xs">
+                            <span className="font-medium text-[#17212D] text-xs">
                               Direct Bank Transfer (Meezan Bank)
                             </span>
                             <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-emerald-100 text-emerald-800 font-semibold">
                               Instant Priority
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#3A2E21]/80 mt-1 leading-relaxed">
+                          <p className="text-[11px] text-[#344354]/80 mt-1 leading-relaxed">
                             Transfer directly from any Banking App, EasyPaisa, or JazzCash to our Meezan Bank account and share the receipt on WhatsApp.
                           </p>
                         </div>
@@ -955,37 +955,37 @@ export default function CartPage() {
 
                     {/* POLICY ALERT: 50% ADVANCE PAYMENT NOTICE (FOR COD) */}
                     {paymentMethod === "Cash on Delivery (COD)" && (
-                      <div className="mt-3 p-3.5 bg-[#FFF8EE] border-l-3 border-[#907553] border border-[#D8C9B6]/80 text-[#151007] space-y-2.5 animate-fadeIn">
-                        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#907553]">
+                      <div className="mt-3 p-3.5 bg-[#FFF8EE] border-l-3 border-[#B89B68] border border-[#D7D0C3]/80 text-[#17212D] space-y-2.5 animate-fadeIn">
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#B89B68]">
                           <AlertCircle size={14} />
                           <span>Important Order Confirmation Policy:</span>
                         </div>
-                        <p className="text-[11px] text-[#3A2E21] leading-relaxed">
+                        <p className="text-[11px] text-[#344354] leading-relaxed">
                           All AOUJ bespoke creations and luxury pret articles are handcrafted exclusively by master artisans. <strong>To confirm and dispatch your order, a 50% advance deposit ({formatPrice(advancePaidAmount)}) is required.</strong>
                         </p>
-                        <p className="text-[11px] text-[#665a4a] leading-normal pt-1.5 border-t border-[#D8C9B6]/60">
+                        <p className="text-[11px] text-[#665a4a] leading-normal pt-1.5 border-t border-[#D7D0C3]/60">
                           The remaining balance ({formatPrice(remainingPayable)}) is payable in cash to the courier rider upon delivery. Please transfer the 50% advance to our official Meezan Bank account:
                         </p>
 
                         {/* Account Box inside COD */}
-                        <div className="bg-[#FAF7F2] p-2.5 border border-[#D8C9B6] space-y-1.5 text-[11px]">
+                        <div className="bg-[#F4F0E8] p-2.5 border border-[#D7D0C3] space-y-1.5 text-[11px]">
                           <div className="flex justify-between items-center">
-                            <strong className="text-xs text-[#151007]">Meezan Bank Limited</strong>
+                            <strong className="text-xs text-[#17212D]">Meezan Bank Limited</strong>
                             <button
                               type="button"
                               onClick={() => copyToClipboard("40010107788132", "cod_meezan")}
-                              className="text-[10px] text-[#907553] hover:text-[#151007] flex items-center gap-1 font-mono uppercase cursor-pointer"
+                              className="text-[10px] text-[#B89B68] hover:text-[#17212D] flex items-center gap-1 font-mono uppercase cursor-pointer"
                             >
                               {copiedKey === "cod_meezan" ? <Check size={11} className="text-emerald-600" /> : <Copy size={11} />}
                               <span>{copiedKey === "cod_meezan" ? "Copied" : "Copy"}</span>
                             </button>
                           </div>
-                          <p className="text-[#3A2E21]">Account Title: <strong>Muhammad Adnan Choudhry</strong></p>
-                          <p className="text-[#3A2E21] font-mono">Account Number: <strong>40010107788132</strong></p>
-                          <p className="text-[10px] text-[#907553] pt-0.5">
+                          <p className="text-[#344354]">Account Title: <strong>Muhammad Adnan Choudhry</strong></p>
+                          <p className="text-[#344354] font-mono">Account Number: <strong>40010107788132</strong></p>
+                          <p className="text-[10px] text-[#B89B68] pt-0.5">
                             💡 You can transfer the 50% advance via any Mobile Banking App, EasyPaisa, or JazzCash by selecting &quot;Bank Transfer &gt; Meezan Bank&quot;.
                           </p>
-                          <div className="pt-2 border-t border-[#D8C9B6]/60 flex items-center gap-1 text-[11px] text-emerald-900 font-medium">
+                          <div className="pt-2 border-t border-[#D7D0C3]/60 flex items-center gap-1 text-[11px] text-emerald-900 font-medium">
                             <MessageCircle size={13} className="text-emerald-700 shrink-0" />
                             <span>Share Payment Receipt on WhatsApp: <strong>+92 342-6300002 (Adnan)</strong></span>
                           </div>
@@ -995,37 +995,37 @@ export default function CartPage() {
 
                     {/* BANK DETAILS BOX (FOR DIRECT BANK TRANSFER) */}
                     {paymentMethod === "Direct Bank Transfer" && (
-                      <div className="mt-3 p-3.5 bg-[#F7F1E8] border border-[#907553] text-[#151007] space-y-3 animate-fadeIn">
-                        <div className="flex items-center justify-between border-b border-[#D8C9B6] pb-2">
-                          <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-[#907553] flex items-center gap-1.5">
+                      <div className="mt-3 p-3.5 bg-[#F4F0E8] border border-[#B89B68] text-[#17212D] space-y-3 animate-fadeIn">
+                        <div className="flex items-center justify-between border-b border-[#D7D0C3] pb-2">
+                          <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-[#B89B68] flex items-center gap-1.5">
                             <Building2 size={13} />
                             Official Atelier Bank Account
                           </span>
-                          <span className="text-[10px] text-[#3A2E21]/70 font-sans">
+                          <span className="text-[10px] text-[#344354]/70 font-sans">
                             Instant Verification
                           </span>
                         </div>
 
                         {/* Official Meezan Bank Account */}
-                        <div className="bg-[#FAF7F2] p-3 border border-[#D8C9B6] space-y-1.5 text-[11px]">
+                        <div className="bg-[#F4F0E8] p-3 border border-[#D7D0C3] space-y-1.5 text-[11px]">
                           <div className="flex justify-between items-center">
-                            <strong className="text-xs text-[#151007]">Meezan Bank Limited</strong>
+                            <strong className="text-xs text-[#17212D]">Meezan Bank Limited</strong>
                             <button
                               type="button"
                               onClick={() => copyToClipboard("40010107788132", "meezan_direct")}
-                              className="text-[10px] text-[#907553] hover:text-[#151007] flex items-center gap-1 font-mono uppercase cursor-pointer"
+                              className="text-[10px] text-[#B89B68] hover:text-[#17212D] flex items-center gap-1 font-mono uppercase cursor-pointer"
                             >
                               {copiedKey === "meezan_direct" ? <Check size={11} className="text-emerald-600" /> : <Copy size={11} />}
                               <span>{copiedKey === "meezan_direct" ? "Copied" : "Copy"}</span>
                             </button>
                           </div>
-                          <p className="text-[#3A2E21]">
-                            Account Title: <strong className="text-sm text-[#151007]">Muhammad Adnan Choudhry</strong>
+                          <p className="text-[#344354]">
+                            Account Title: <strong className="text-sm text-[#17212D]">Muhammad Adnan Choudhry</strong>
                           </p>
-                          <p className="text-[#3A2E21] font-mono text-xs">
-                            Account Number: <strong className="text-sm text-[#151007]">40010107788132</strong>
+                          <p className="text-[#344354] font-mono text-xs">
+                            Account Number: <strong className="text-sm text-[#17212D]">40010107788132</strong>
                           </p>
-                          <div className="pt-1.5 border-t border-[#D8C9B6]/60 text-[10.5px] text-[#665a4a] leading-relaxed">
+                          <div className="pt-1.5 border-t border-[#D7D0C3]/60 text-[10.5px] text-[#665a4a] leading-relaxed">
                             💡 <strong>To transfer via EasyPaisa, JazzCash, or any Banking App:</strong>
                             <br />
                             Open your App &gt; Select <strong>&quot;Bank Transfer&quot;</strong> &gt; Select <strong>&quot;Meezan Bank&quot;</strong> &gt; Enter Account Number <strong>40010107788132</strong>.
@@ -1045,16 +1045,16 @@ export default function CartPage() {
                 </div>
 
                 {/* Total Summary & Exchange Guarantee Notice */}
-                <div className="pt-2 border-t border-[#D8C9B6] space-y-2">
+                <div className="pt-2 border-t border-[#D7D0C3] space-y-2">
                   <div className="flex justify-between items-center text-sm font-sans font-medium">
                     <span>Payable Amount:</span>
-                    <span className="text-base text-[#151007] font-semibold">
+                    <span className="text-base text-[#17212D] font-semibold">
                       {formatPrice(finalPayable)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] font-sans text-[#3A2E21]/80">
+                  <div className="flex items-center justify-between text-[11px] font-sans text-[#344354]/80">
                     <span className="flex items-center gap-1">
-                      <ShieldCheck size={13} className="text-[#907553]" /> 72-Hours Exchange Protection
+                      <ShieldCheck size={13} className="text-[#B89B68]" /> 72-Hours Exchange Protection
                     </span>
                     <ReturnExchangeModal />
                   </div>
@@ -1064,7 +1064,7 @@ export default function CartPage() {
                   <button
                     type="submit"
                     disabled={isPlacingOrder}
-                    className="w-full py-3.5 bg-[#151007] text-[#FAF7F2] hover:text-[#FAF7F2] hover:bg-[#3A2E21] text-xs font-sans uppercase tracking-widest font-medium transition-all cursor-pointer disabled:opacity-50"
+                    className="w-full py-3.5 bg-[#17212D] text-[#F4F0E8] hover:text-[#F4F0E8] hover:bg-[#344354] text-xs font-sans uppercase tracking-widest font-medium transition-all cursor-pointer disabled:opacity-50"
                   >
                     {isPlacingOrder ? "SAVING ORDER TO DATABASE..." : "CONFIRM & PLACE ORDER"}
                   </button>

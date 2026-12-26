@@ -8,7 +8,7 @@ import { InstagramIcon } from "@/components/ui/SocialIcons";
 
 export const InstagramSection: React.FC = () => {
   return (
-    <section className="py-14 sm:py-20 bg-[#FAF7F2]">
+    <section className="py-14 sm:py-20 bg-[#F4F0E8]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Section Header */}
         <SectionHeading
@@ -28,7 +28,7 @@ export const InstagramSection: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View Instagram post: ${post.alt}`}
-              className="group relative aspect-square w-full overflow-hidden bg-[#F2EAE0] select-none block"
+              className="group relative aspect-square w-full overflow-hidden bg-[#F4F0E8] select-none block"
             >
               <Image
                 src={post.image}
@@ -39,10 +39,10 @@ export const InstagramSection: React.FC = () => {
               />
 
               {/* Hover Overlay with Instagram Icon */}
-              <div className="absolute inset-0 bg-[#151007]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+              <div className="absolute inset-0 bg-[#17212D]/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
                 <div className="flex flex-col items-center gap-1 scale-90 group-hover:scale-100 transition-transform duration-300">
-                  <InstagramIcon size={22} className="text-[#FAF7F2]" />
-                  <span className="text-[10px] font-sans tracking-widest text-[#FAF7F2]/90">
+                  <InstagramIcon size={22} className="text-[#F4F0E8]" />
+                  <span className="text-[10px] font-sans tracking-widest text-[#F4F0E8]/90">
                     {post.likes}
                   </span>
                 </div>

@@ -83,13 +83,13 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       {/* Title & Quick Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D8C9B6] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D7D0C3] pb-6">
         <div>
-          <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#907553] font-semibold mb-1">
+          <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#B89B68] font-semibold mb-1">
             EXECUTIVE ATELIER SUITE
           </p>
           <h1
-            className="text-3xl sm:text-4xl text-[#151007] font-normal uppercase tracking-wide"
+            className="text-3xl sm:text-4xl text-[#17212D] font-normal uppercase tracking-wide"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             Dashboard Overview
@@ -109,15 +109,15 @@ export default function AdminDashboardPage() {
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         {/* Metric 1: Revenue */}
-        <div className="bg-[#FAF7F2] border border-[#D8C9B6] p-5 sm:p-6 space-y-2">
-          <div className="flex items-center justify-between text-[#907553]">
-            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#3A2E21]/70">
+        <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-5 sm:p-6 space-y-2">
+          <div className="flex items-center justify-between text-[#B89B68]">
+            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#344354]/70">
               TOTAL REVENUE
             </span>
             <DollarSign size={18} />
           </div>
           <p
-            className="text-2xl sm:text-3xl text-[#151007] font-normal"
+            className="text-2xl sm:text-3xl text-[#17212D] font-normal"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             {formatPrice(totalRevenue)}
@@ -128,15 +128,15 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Metric 2: Total Orders */}
-        <div className="bg-[#FAF7F2] border border-[#D8C9B6] p-5 sm:p-6 space-y-2">
-          <div className="flex items-center justify-between text-[#907553]">
-            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#3A2E21]/70">
+        <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-5 sm:p-6 space-y-2">
+          <div className="flex items-center justify-between text-[#B89B68]">
+            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#344354]/70">
               ORDERS RECEIVED
             </span>
             <ShoppingBag size={18} />
           </div>
           <p
-            className="text-2xl sm:text-3xl text-[#151007] font-normal"
+            className="text-2xl sm:text-3xl text-[#17212D] font-normal"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             {orders.length}
@@ -147,44 +147,44 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Metric 3: Active Products */}
-        <div className="bg-[#FAF7F2] border border-[#D8C9B6] p-5 sm:p-6 space-y-2">
-          <div className="flex items-center justify-between text-[#907553]">
-            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#3A2E21]/70">
+        <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-5 sm:p-6 space-y-2">
+          <div className="flex items-center justify-between text-[#B89B68]">
+            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#344354]/70">
               CATALOG PRODUCTS
             </span>
             <Package size={18} />
           </div>
           <p
-            className="text-2xl sm:text-3xl text-[#151007] font-normal"
+            className="text-2xl sm:text-3xl text-[#17212D] font-normal"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             {productsCount}
           </p>
           <Link
             href="/admin/products"
-            className="text-[11px] font-sans text-[#907553] hover:underline block"
+            className="text-[11px] font-sans text-[#B89B68] hover:underline block"
           >
             Manage inventory →
           </Link>
         </div>
 
         {/* Metric 4: Registered Clients */}
-        <div className="bg-[#FAF7F2] border border-[#D8C9B6] p-5 sm:p-6 space-y-2">
-          <div className="flex items-center justify-between text-[#907553]">
-            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#3A2E21]/70">
+        <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-5 sm:p-6 space-y-2">
+          <div className="flex items-center justify-between text-[#B89B68]">
+            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#344354]/70">
               REGISTERED CLIENTS
             </span>
             <Users size={18} />
           </div>
           <p
-            className="text-2xl sm:text-3xl text-[#151007] font-normal"
+            className="text-2xl sm:text-3xl text-[#17212D] font-normal"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             {usersCount}
           </p>
           <Link
             href="/admin/users"
-            className="text-[11px] font-sans text-[#907553] hover:underline block"
+            className="text-[11px] font-sans text-[#B89B68] hover:underline block"
           >
             View customer profiles →
           </Link>
@@ -192,22 +192,22 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Recent Orders Section */}
-      <div className="bg-[#FAF7F2] border border-[#D8C9B6] p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-[#D8C9B6] pb-4">
+      <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-[#D7D0C3] pb-4">
           <div>
             <h2
-              className="text-2xl text-[#151007] font-normal uppercase"
+              className="text-2xl text-[#17212D] font-normal uppercase"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               Recent Customer Orders
             </h2>
-            <p className="text-xs font-sans text-[#3A2E21]/70 mt-0.5">
+            <p className="text-xs font-sans text-[#344354]/70 mt-0.5">
               Real-time feed of placed orders from storefront
             </p>
           </div>
           <Link
             href="/admin/orders"
-            className="text-xs font-sans font-medium uppercase tracking-wider text-[#907553] hover:text-[#151007] flex items-center gap-1"
+            className="text-xs font-sans font-medium uppercase tracking-wider text-[#B89B68] hover:text-[#17212D] flex items-center gap-1"
           >
             <span>View All</span>
             <ArrowRight size={13} />
@@ -215,21 +215,21 @@ export default function AdminDashboardPage() {
         </div>
 
         {isLoading ? (
-          <div className="py-12 text-center text-xs font-sans text-[#3A2E21]/60">
+          <div className="py-12 text-center text-xs font-sans text-[#344354]/60">
             Loading recent orders from Supabase...
           </div>
         ) : orders.length === 0 ? (
           <div className="py-12 text-center space-y-2">
-            <ShoppingBag size={28} className="mx-auto text-[#907553]" />
-            <p className="text-sm font-sans font-medium text-[#151007]">No Orders Yet</p>
-            <p className="text-xs font-sans text-[#3A2E21]/70">
+            <ShoppingBag size={28} className="mx-auto text-[#B89B68]" />
+            <p className="text-sm font-sans font-medium text-[#17212D]">No Orders Yet</p>
+            <p className="text-xs font-sans text-[#344354]/70">
               As soon as a client or guest places an order, it will appear here instantly.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
-              <thead className="bg-[#F7F1E8] border-b border-[#D8C9B6] text-[10px] uppercase tracking-wider text-[#3A2E21]">
+              <thead className="bg-[#F4F0E8] border-b border-[#D7D0C3] text-[10px] uppercase tracking-wider text-[#344354]">
                 <tr>
                   <th className="py-3 px-4">Order #</th>
                   <th className="py-3 px-4">Customer</th>
@@ -240,21 +240,21 @@ export default function AdminDashboardPage() {
                   <th className="py-3 px-4">Quick Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D8C9B6]/40">
+              <tbody className="divide-y divide-[#D7D0C3]/40">
                 {orders.slice(0, 8).map((order) => (
-                  <tr key={order.id} className="hover:bg-[#F2EAE0]/50 transition-colors">
-                    <td className="py-3 px-4 font-mono font-medium text-[#151007]">
+                  <tr key={order.id} className="hover:bg-[#F4F0E8]/50 transition-colors">
+                    <td className="py-3 px-4 font-mono font-medium text-[#17212D]">
                       {order.orderNumber}
                     </td>
                     <td className="py-3 px-4">
-                      <p className="font-medium text-[#151007]">{order.customerName}</p>
-                      <p className="text-[11px] text-[#3A2E21]/70">{order.customerPhone}</p>
+                      <p className="font-medium text-[#17212D]">{order.customerName}</p>
+                      <p className="text-[11px] text-[#344354]/70">{order.customerPhone}</p>
                     </td>
                     <td className="py-3 px-4">{order.city}</td>
                     <td className="py-3 px-4">
                       <span className="font-medium">{order.items.length}</span> item(s)
                     </td>
-                    <td className="py-3 px-4 font-medium text-[#151007]">
+                    <td className="py-3 px-4 font-medium text-[#17212D]">
                       {formatPrice(order.grandTotal)}
                     </td>
                     <td className="py-3 px-4">
@@ -270,7 +270,7 @@ export default function AdminDashboardPage() {
                       <select
                         value={order.orderStatus}
                         onChange={(e) => handleStatusChange(order.id, e.target.value)}
-                        className="bg-[#FAF7F2] border border-[#D8C9B6] text-[11px] font-sans py-1 px-2 focus:outline-none focus:border-[#907553]"
+                        className="bg-[#F4F0E8] border border-[#D7D0C3] text-[11px] font-sans py-1 px-2 focus:outline-none focus:border-[#B89B68]"
                       >
                         <option value="PENDING">Mark Pending</option>
                         <option value="CONFIRMED">Mark Confirmed</option>

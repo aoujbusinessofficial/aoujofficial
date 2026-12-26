@@ -174,12 +174,12 @@ export default function AdminPromosPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="border-b border-[#D8C9B6] pb-5">
-        <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#907553] font-semibold mb-1">
+      <div className="border-b border-[#D7D0C3] pb-5">
+        <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#B89B68] font-semibold mb-1">
           MARKETING &amp; PROMOTIONAL PRIVILEGES
         </p>
         <h1
-          className="text-3xl sm:text-4xl text-[#151007] font-normal uppercase tracking-wide"
+          className="text-3xl sm:text-4xl text-[#17212D] font-normal uppercase tracking-wide"
           style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
         >
           Promo Codes &amp; Feature Toggles
@@ -195,22 +195,22 @@ export default function AdminPromosPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Form: Create Promo */}
-        <div className="lg:col-span-5 bg-[#FAF7F2] border border-[#D8C9B6] p-6 space-y-4">
+        <div className="lg:col-span-5 bg-[#F4F0E8] border border-[#D7D0C3] p-6 space-y-4">
           <div>
             <h3
-              className="text-2xl text-[#151007] font-normal uppercase"
+              className="text-2xl text-[#17212D] font-normal uppercase"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               Generate New Privilege Code
             </h3>
-            <p className="text-xs font-sans text-[#3A2E21]/70 mt-1">
+            <p className="text-xs font-sans text-[#344354]/70 mt-1">
               Create discount coupons that clients can apply in their shopping bag.
             </p>
           </div>
 
           <form onSubmit={handleCreatePromo} className="space-y-4 text-xs font-sans">
             <div className="space-y-1">
-              <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+              <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                 Promo Code *
               </label>
               <input
@@ -219,13 +219,13 @@ export default function AdminPromosPage() {
                 onChange={(e) => setNewCode(e.target.value)}
                 placeholder="e.g. EID2026, FESTIVE15"
                 required
-                className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 font-mono uppercase focus:outline-none focus:border-[#907553]"
+                className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 font-mono uppercase focus:outline-none focus:border-[#B89B68]"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                   Discount (%) *
                 </label>
                 <input
@@ -235,19 +235,19 @@ export default function AdminPromosPage() {
                   min={1}
                   max={90}
                   required
-                  className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                  className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                   Min. Order (PKR)
                 </label>
                 <input
                   type="number"
                   value={minOrder}
                   onChange={(e) => setMinOrder(Number(e.target.value))}
-                  className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                  className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                 />
               </div>
             </div>
@@ -267,37 +267,37 @@ export default function AdminPromosPage() {
         </div>
 
         {/* Right List: Active Promo Codes */}
-        <div className="lg:col-span-7 bg-[#FAF7F2] border border-[#D8C9B6] p-6 space-y-4">
+        <div className="lg:col-span-7 bg-[#F4F0E8] border border-[#D7D0C3] p-6 space-y-4">
           <h3
-            className="text-2xl text-[#151007] font-normal uppercase"
+            className="text-2xl text-[#17212D] font-normal uppercase"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             Active &amp; Expired Promo Codes
           </h3>
 
           {isLoading ? (
-            <div className="py-12 text-center text-xs font-sans text-[#3A2E21]/60">
+            <div className="py-12 text-center text-xs font-sans text-[#344354]/60">
               Loading promo codes...
             </div>
           ) : promos.length === 0 ? (
             <div className="py-12 text-center space-y-2">
-              <Tag size={28} className="mx-auto text-[#907553]" />
-              <p className="text-sm font-sans font-medium text-[#151007]">No Promo Codes</p>
+              <Tag size={28} className="mx-auto text-[#B89B68]" />
+              <p className="text-sm font-sans font-medium text-[#17212D]">No Promo Codes</p>
             </div>
           ) : (
-            <div className="divide-y divide-[#D8C9B6]/50">
+            <div className="divide-y divide-[#D7D0C3]/50">
               {promos.map((p) => (
                 <div
                   key={p.id}
                   className="py-3.5 flex items-center justify-between text-xs font-sans"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-[#F7F1E8] border border-[#D8C9B6] flex items-center justify-center text-[#907553]">
+                    <div className="w-9 h-9 rounded-full bg-[#F4F0E8] border border-[#D7D0C3] flex items-center justify-center text-[#B89B68]">
                       <Tag size={16} />
                     </div>
                     <div>
-                      <p className="font-mono font-bold text-sm text-[#151007]">{p.code}</p>
-                      <p className="text-[11px] text-[#3A2E21]/70">
+                      <p className="font-mono font-bold text-sm text-[#17212D]">{p.code}</p>
+                      <p className="text-[11px] text-[#344354]/70">
                         {p.discount_percent}% Discount on orders above PKR {p.min_order_amount}
                       </p>
                     </div>

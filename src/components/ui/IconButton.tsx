@@ -28,15 +28,15 @@ export const IconButton: React.FC<IconButtonProps> = ({
 
   const variantStyles = {
     ghost:
-      "text-[#211A12] hover:text-[#907553] hover:bg-[#F2EAE0]/50 active:scale-95 transition-all duration-200",
+      "text-[#17212D] hover:text-[#B89B68] hover:bg-[#F4F0E8]/50 active:scale-95 transition-all duration-200",
     "circle-dark":
-      "bg-[#151007] text-[#FAF7F2] border border-[#3A2E21] hover:bg-[#3A2E21] hover:border-[#907553] active:scale-95 transition-all duration-200 shadow-sm",
+      "bg-[#17212D] text-[#F4F0E8] border border-[#344354] hover:bg-[#344354] hover:border-[#B89B68] active:scale-95 transition-all duration-200 shadow-sm",
     "circle-light":
-      "bg-[#FAF7F2] text-[#151007] border border-[#D8C9B6] hover:bg-[#F7F1E8] hover:border-[#907553] active:scale-95 transition-all duration-200 shadow-sm",
+      "bg-[#F4F0E8] text-[#17212D] border border-[#D7D0C3] hover:bg-[#F4F0E8] hover:border-[#B89B68] active:scale-95 transition-all duration-200 shadow-sm",
     wishlist: `rounded-full transition-all duration-300 ${
       isActive
-        ? "bg-[#FAF7F2] text-[#907553] shadow-md"
-        : "bg-[#FAF7F2]/80 backdrop-blur-sm text-[#151007] hover:bg-[#FAF7F2] hover:text-[#907553]"
+        ? "bg-[#F4F0E8] text-[#B89B68] shadow-md"
+        : "bg-[#F4F0E8]/80 backdrop-blur-sm text-[#17212D] hover:bg-[#F4F0E8] hover:text-[#B89B68]"
     }`,
   };
 
@@ -44,12 +44,12 @@ export const IconButton: React.FC<IconButtonProps> = ({
     <button
       type="button"
       aria-label={ariaLabel}
-      className={`relative inline-flex items-center justify-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#907553] ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+      className={`relative inline-flex items-center justify-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B89B68] ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
       {...props}
     >
       {children}
       {badge !== undefined && (
-        <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] rounded-full bg-[#151007] text-[#FAF7F2] text-[10px] font-sans font-medium flex items-center justify-center px-1 border border-[#FAF7F2]">
+        <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] rounded-full bg-[#17212D] text-[#F4F0E8] text-[10px] font-sans font-medium flex items-center justify-center px-1 border border-[#F4F0E8]">
           {badge}
         </span>
       )}

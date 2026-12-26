@@ -170,7 +170,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-[#FAF7F2] text-[#211A12] flex flex-col selection:bg-[#907553] selection:text-white"
+        className="min-h-screen bg-[#F4F0E8] text-[#17212D] flex flex-col selection:bg-[#B89B68] selection:text-white"
       >
         <AuthProvider>
           <WishlistProvider>

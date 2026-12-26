@@ -21,7 +21,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    "inline-flex items-center justify-center font-sans tracking-[0.18em] uppercase transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#907553] cursor-pointer group disabled:opacity-50 disabled:cursor-not-allowed select-none";
+    "inline-flex items-center justify-center font-sans tracking-[0.18em] uppercase transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B89B68] cursor-pointer group disabled:opacity-50 disabled:cursor-not-allowed select-none";
 
   const sizeStyles = {
     sm: "text-[11px] py-2 px-4 gap-2",
@@ -31,15 +31,15 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantStyles = {
     primary:
-      "bg-[#151007] text-[#FAF7F2] border border-[#151007] hover:bg-[#3A2E21] hover:text-[#FAF7F2] hover:border-[#3A2E21] active:scale-[0.99]",
+      "bg-[#17212D] text-[#F4F0E8] border border-[#17212D] hover:bg-[#344354] hover:text-[#F4F0E8] hover:border-[#344354] active:scale-[0.99]",
     secondary:
-      "bg-[#F7F1E8] text-[#151007] border border-[#D8C9B6] hover:bg-[#151007] hover:text-[#FAF7F2] hover:border-[#151007] active:scale-[0.99]",
+      "bg-[#F4F0E8] text-[#17212D] border border-[#D7D0C3] hover:bg-[#17212D] hover:text-[#F4F0E8] hover:border-[#17212D] active:scale-[0.99]",
     outline:
-      "bg-transparent text-[#151007] border border-[#211A12] hover:bg-[#151007] hover:text-[#FAF7F2] hover:border-[#151007] active:scale-[0.99]",
+      "bg-transparent text-[#17212D] border border-[#17212D] hover:bg-[#17212D] hover:text-[#F4F0E8] hover:border-[#17212D] active:scale-[0.99]",
     champagne:
-      "bg-[#907553] text-[#FAF7F2] border border-[#907553] hover:bg-[#7D6444] hover:text-[#FAF7F2] hover:border-[#7D6444] active:scale-[0.99]",
+      "bg-[#B89B68] text-[#F4F0E8] border border-[#B89B68] hover:bg-[#7D6444] hover:text-[#F4F0E8] hover:border-[#7D6444] active:scale-[0.99]",
     link:
-      "bg-transparent text-[#211A12] p-0 border-b border-transparent hover:border-[#907553] hover:text-[#907553] tracking-[0.16em]",
+      "bg-transparent text-[#17212D] p-0 border-b border-transparent hover:border-[#B89B68] hover:text-[#B89B68] tracking-[0.16em]",
   };
 
   const appliedClass = `${baseStyles} ${variant !== "link" ? sizeStyles[size] : "text-[11px] sm:text-[12px] py-1 gap-1.5 font-medium"} ${variantStyles[variant]} ${className}`;

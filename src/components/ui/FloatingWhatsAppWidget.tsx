@@ -38,15 +38,15 @@ export function FloatingWhatsAppWidget() {
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
       {/* POPUP CHAT WINDOW */}
       {isOpen && (
-        <div className="mb-3 w-[310px] sm:w-[340px] bg-[#FAF7F2] border border-[#D8C9B6] shadow-2xl rounded-sm overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-200">
+        <div className="mb-3 w-[310px] sm:w-[340px] bg-[#F4F0E8] border border-[#D7D0C3] shadow-2xl rounded-sm overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-200">
           {/* Header */}
-          <div className="bg-[#151007] text-[#FAF7F2] p-4 flex items-center justify-between">
+          <div className="bg-[#17212D] text-[#F4F0E8] p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="w-9 h-9 rounded-full bg-[#907553] flex items-center justify-center text-white font-serif font-bold text-sm">
+                <div className="w-9 h-9 rounded-full bg-[#B89B68] flex items-center justify-center text-white font-serif font-bold text-sm">
                   A
                 </div>
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-[#151007]" />
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-[#17212D]" />
               </div>
               <div>
                 <h4 className="text-xs font-serif tracking-wide text-white">
@@ -59,7 +59,7 @@ export function FloatingWhatsAppWidget() {
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-[#D8C9B6] hover:text-white transition-colors cursor-pointer p-1"
+              className="text-[#D7D0C3] hover:text-white transition-colors cursor-pointer p-1"
               aria-label="Close chat"
             >
               <X size={16} />
@@ -68,21 +68,21 @@ export function FloatingWhatsAppWidget() {
 
           {/* Chat Body */}
           <div className="p-4 bg-[#F5EFE6]/60 space-y-3 max-h-[300px] overflow-y-auto text-xs font-sans">
-            <div className="bg-white p-3 rounded-tr-md rounded-br-md rounded-bl-md border border-[#D8C9B6]/60 shadow-xs text-[#211A12] space-y-1.5">
-              <p className="font-medium text-[#907553] text-[11px]">
+            <div className="bg-white p-3 rounded-tr-md rounded-br-md rounded-bl-md border border-[#D7D0C3]/60 shadow-xs text-[#17212D] space-y-1.5">
+              <p className="font-medium text-[#B89B68] text-[11px]">
                 Assalam o Alaikum! ✨
               </p>
-              <p className="text-[11.5px] leading-relaxed text-[#3A2E21]">
+              <p className="text-[11.5px] leading-relaxed text-[#344354]">
                 Main <strong>{advisorName}</strong> hoon. Fabric composition, custom size measurements, ya order verification ke mutalliq kuch poochna ho to foran rabta karein.
               </p>
-              <span className="text-[9.5px] text-[#3A2E21]/50 block text-right">
+              <span className="text-[9.5px] text-[#344354]/50 block text-right">
                 AOUJ Atelier
               </span>
             </div>
 
             {/* Quick Prompts */}
             <div className="space-y-1.5 pt-1">
-              <p className="text-[10px] uppercase tracking-wider text-[#907553] font-semibold">
+              <p className="text-[10px] uppercase tracking-wider text-[#B89B68] font-semibold">
                 Quick Inquiries:
               </p>
               <button
@@ -92,7 +92,7 @@ export function FloatingWhatsAppWidget() {
                     "Assalam o Alaikum Adnan Bhai, mujhe fabric quality aur delivery time ke baare mein poochna hai."
                   )
                 }
-                className="w-full text-left p-2 bg-white hover:bg-[#FAF7F2] border border-[#D8C9B6] text-[11px] text-[#151007] transition-colors cursor-pointer"
+                className="w-full text-left p-2 bg-white hover:bg-[#F4F0E8] border border-[#D7D0C3] text-[11px] text-[#17212D] transition-colors cursor-pointer"
               >
                 🧵 Fabric &amp; Delivery Inquiry
               </button>
@@ -103,7 +103,7 @@ export function FloatingWhatsAppWidget() {
                     "Assalam o Alaikum Adnan Bhai, maine order place kiya hai aur payment receipt share karni hai."
                   )
                 }
-                className="w-full text-left p-2 bg-white hover:bg-[#FAF7F2] border border-[#D8C9B6] text-[11px] text-[#151007] transition-colors cursor-pointer"
+                className="w-full text-left p-2 bg-white hover:bg-[#F4F0E8] border border-[#D7D0C3] text-[11px] text-[#17212D] transition-colors cursor-pointer"
               >
                 💳 Share Payment Receipt
               </button>
@@ -114,7 +114,7 @@ export function FloatingWhatsAppWidget() {
                     "Assalam o Alaikum Adnan Bhai, kya custom size ya unstitched option available hai?"
                   )
                 }
-                className="w-full text-left p-2 bg-white hover:bg-[#FAF7F2] border border-[#D8C9B6] text-[11px] text-[#151007] transition-colors cursor-pointer"
+                className="w-full text-left p-2 bg-white hover:bg-[#F4F0E8] border border-[#D7D0C3] text-[11px] text-[#17212D] transition-colors cursor-pointer"
               >
                 📏 Custom Stitching Inquiry
               </button>
@@ -124,14 +124,14 @@ export function FloatingWhatsAppWidget() {
           {/* Chat Input */}
           <form
             onSubmit={handleSendMessage}
-            className="p-3 bg-[#FAF7F2] border-t border-[#D8C9B6] flex items-center gap-2"
+            className="p-3 bg-[#F4F0E8] border-t border-[#D7D0C3] flex items-center gap-2"
           >
             <input
               type="text"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Type your message..."
-              className="flex-1 bg-white border border-[#D8C9B6] px-3 py-2 text-xs text-[#211A12] focus:outline-none focus:border-[#907553] font-sans"
+              className="flex-1 bg-white border border-[#D7D0C3] px-3 py-2 text-xs text-[#17212D] focus:outline-none focus:border-[#B89B68] font-sans"
             />
             <button
               type="submit"

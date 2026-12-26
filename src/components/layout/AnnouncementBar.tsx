@@ -24,14 +24,14 @@ export const AnnouncementBar: React.FC = () => {
   return (
     <aside
       aria-label="Announcements"
-      className="bg-[#151007] text-[#F7F1E8] border-b border-[#3A2E21]/50 h-8 sm:h-9 flex items-center justify-between px-3 sm:px-8 select-none transition-colors duration-300 z-50 relative"
+      className="bg-[#17212D] text-[#F4F0E8] border-b border-[#344354]/50 h-8 sm:h-9 flex items-center justify-between px-3 sm:px-8 select-none transition-colors duration-300 z-50 relative"
     >
       <div className="flex items-center gap-1">
         <button
           type="button"
           onClick={handlePrev}
           aria-label="Previous announcement"
-          className="text-[#DBCEBD]/70 hover:text-[#FAF7F2] p-1 transition-colors cursor-pointer"
+          className="text-[#D7D0C3]/70 hover:text-[#F4F0E8] p-1 transition-colors cursor-pointer"
         >
           <ChevronLeft size={13} />
         </button>
@@ -40,14 +40,14 @@ export const AnnouncementBar: React.FC = () => {
           type="button"
           onClick={handleNext}
           aria-label="Next announcement"
-          className="text-[#DBCEBD]/70 hover:text-[#FAF7F2] p-1 transition-colors cursor-pointer"
+          className="text-[#D7D0C3]/70 hover:text-[#F4F0E8] p-1 transition-colors cursor-pointer"
         >
           <ChevronRight size={13} />
         </button>
       </div>
 
       <div className="overflow-hidden flex items-center justify-center text-center px-2 flex-1">
-        <p className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#F7F1E8] truncate">
+        <p className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#F4F0E8] truncate">
           {announcements[currentIndex]}
         </p>
       </div>
@@ -55,9 +55,9 @@ export const AnnouncementBar: React.FC = () => {
       <div className="flex items-center gap-3">
         <Link
           href="/track-order"
-          className="hidden md:inline-flex items-center gap-1.5 text-[10px] uppercase font-sans tracking-widest text-[#D8C9B6] hover:text-[#FAF7F2] transition-colors"
+          className="hidden md:inline-flex items-center gap-1.5 text-[10px] uppercase font-sans tracking-widest text-[#D7D0C3] hover:text-[#F4F0E8] transition-colors"
         >
-          <Truck size={12} className="text-[#907553]" />
+          <Truck size={12} className="text-[#B89B68]" />
           <span>Track Order</span>
         </Link>
       </div>

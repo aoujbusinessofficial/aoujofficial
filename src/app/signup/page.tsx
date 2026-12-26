@@ -80,23 +80,23 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#211A12]">
+    <div className="min-h-screen flex flex-col bg-[#F4F0E8] text-[#17212D]">
       <AnnouncementBar />
       <Header />
 
       <main className="flex-1 w-full py-10 sm:py-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
           {/* Optional Notice Banner */}
-          <div className="mb-8 p-4 sm:p-5 bg-[#F7F1E8] border border-[#D8C9B6] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="mb-8 p-4 sm:p-5 bg-[#F4F0E8] border border-[#D7D0C3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#907553]/15 text-[#907553] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+              <div className="w-8 h-8 rounded-full bg-[#B89B68]/15 text-[#B89B68] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                 <Sparkles size={16} />
               </div>
               <div>
-                <p className="text-xs font-sans font-medium uppercase tracking-[0.16em] text-[#151007]">
+                <p className="text-xs font-sans font-medium uppercase tracking-[0.16em] text-[#17212D]">
                   Account Creation is Optional
                 </p>
-                <p className="text-xs font-sans text-[#3A2E21]/80 mt-0.5">
+                <p className="text-xs font-sans text-[#344354]/80 mt-0.5">
                   You can purchase any outfit, select custom sizes, and complete your order without making an account.
                 </p>
               </div>
@@ -105,28 +105,28 @@ export default function SignupPage() {
             <button
               type="button"
               onClick={handleGuestContinue}
-              className="inline-flex items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.18em] text-[#907553] hover:text-[#151007] border-b border-[#907553] pb-0.5 transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 text-xs font-sans font-medium uppercase tracking-[0.18em] text-[#B89B68] hover:text-[#17212D] border-b border-[#B89B68] pb-0.5 transition-colors cursor-pointer shrink-0"
             >
               <span>Skip & Shop as Guest</span>
               <ArrowRight size={13} />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 bg-[#FAF7F2] border border-[#D8C9B6]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 bg-[#F4F0E8] border border-[#D7D0C3]">
             {/* Left Form Column */}
             <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
               <div className="max-w-md mx-auto w-full space-y-6">
                 <div>
-                  <p className="text-xs font-sans uppercase tracking-[0.22em] text-[#907553] font-medium mb-1.5">
+                  <p className="text-xs font-sans uppercase tracking-[0.22em] text-[#B89B68] font-medium mb-1.5">
                     JOIN THE ATELIER
                   </p>
                   <h1
-                    className="text-3xl sm:text-4xl text-[#151007] font-normal uppercase tracking-wide"
+                    className="text-3xl sm:text-4xl text-[#17212D] font-normal uppercase tracking-wide"
                     style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                   >
                     Create an Account
                   </h1>
-                  <p className="text-xs sm:text-sm font-sans font-light text-[#3A2E21]/80 mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm font-sans font-light text-[#344354]/80 mt-2 leading-relaxed">
                     Enjoy faster checkouts, saved custom measurements, and tailored private previews. (Always optional)
                   </p>
                 </div>
@@ -149,19 +149,19 @@ export default function SignupPage() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="fullname"
-                      className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]"
+                      className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]"
                     >
                       Full Name *
                     </label>
                     <div className="relative flex items-center">
-                      <User size={15} className="absolute left-3 text-[#3A2E21]/50" />
+                      <User size={15} className="absolute left-3 text-[#344354]/50" />
                       <input
                         id="fullname"
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Ayesha Khan"
-                        className="w-full bg-[#FAF7F2] border border-[#D8C9B6] py-2.5 pl-9 pr-3 text-xs font-sans text-[#211A12] focus:outline-none focus:border-[#907553] transition-colors"
+                        className="w-full bg-[#F4F0E8] border border-[#D7D0C3] py-2.5 pl-9 pr-3 text-xs font-sans text-[#17212D] focus:outline-none focus:border-[#B89B68] transition-colors"
                         required
                       />
                     </div>
@@ -171,19 +171,19 @@ export default function SignupPage() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="email"
-                      className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]"
+                      className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]"
                     >
                       Email Address *
                     </label>
                     <div className="relative flex items-center">
-                      <Mail size={15} className="absolute left-3 text-[#3A2E21]/50" />
+                      <Mail size={15} className="absolute left-3 text-[#344354]/50" />
                       <input
                         id="email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="e.g. ayesha@example.com"
-                        className="w-full bg-[#FAF7F2] border border-[#D8C9B6] py-2.5 pl-9 pr-3 text-xs font-sans text-[#211A12] focus:outline-none focus:border-[#907553] transition-colors"
+                        className="w-full bg-[#F4F0E8] border border-[#D7D0C3] py-2.5 pl-9 pr-3 text-xs font-sans text-[#17212D] focus:outline-none focus:border-[#B89B68] transition-colors"
                         required
                       />
                     </div>
@@ -194,21 +194,21 @@ export default function SignupPage() {
                     <div className="flex items-center justify-between">
                       <label
                         htmlFor="phone"
-                        className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]"
+                        className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]"
                       >
                         Mobile / WhatsApp (Optional)
                       </label>
-                      <span className="text-[10px] text-[#3A2E21]/60 font-sans">For delivery updates</span>
+                      <span className="text-[10px] text-[#344354]/60 font-sans">For delivery updates</span>
                     </div>
                     <div className="relative flex items-center">
-                      <Phone size={15} className="absolute left-3 text-[#3A2E21]/50" />
+                      <Phone size={15} className="absolute left-3 text-[#344354]/50" />
                       <input
                         id="phone"
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+92 300 1234567"
-                        className="w-full bg-[#FAF7F2] border border-[#D8C9B6] py-2.5 pl-9 pr-3 text-xs font-sans text-[#211A12] focus:outline-none focus:border-[#907553] transition-colors"
+                        className="w-full bg-[#F4F0E8] border border-[#D7D0C3] py-2.5 pl-9 pr-3 text-xs font-sans text-[#17212D] focus:outline-none focus:border-[#B89B68] transition-colors"
                       />
                     </div>
                   </div>
@@ -217,25 +217,25 @@ export default function SignupPage() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="password"
-                      className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]"
+                      className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]"
                     >
                       Create Password *
                     </label>
                     <div className="relative flex items-center">
-                      <Lock size={15} className="absolute left-3 text-[#3A2E21]/50" />
+                      <Lock size={15} className="absolute left-3 text-[#344354]/50" />
                       <input
                         id="password"
                         type={showPassword ? "text" : "password"}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="At least 6 characters"
-                        className="w-full bg-[#FAF7F2] border border-[#D8C9B6] py-2.5 pl-9 pr-10 text-xs font-sans text-[#211A12] focus:outline-none focus:border-[#907553] transition-colors"
+                        className="w-full bg-[#F4F0E8] border border-[#D7D0C3] py-2.5 pl-9 pr-10 text-xs font-sans text-[#17212D] focus:outline-none focus:border-[#B89B68] transition-colors"
                         required
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 text-[#3A2E21]/60 hover:text-[#151007] cursor-pointer"
+                        className="absolute right-3 text-[#344354]/60 hover:text-[#17212D] cursor-pointer"
                         aria-label={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -245,7 +245,7 @@ export default function SignupPage() {
 
                   {/* Shopping Preference Selection */}
                   <div className="space-y-1.5 pt-1">
-                    <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#151007]">
+                    <label className="block text-[11px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D]">
                       Primary Style Preference
                     </label>
                     <div className="grid grid-cols-3 gap-2 text-xs font-sans">
@@ -260,8 +260,8 @@ export default function SignupPage() {
                           onClick={() => setPreference(item.id)}
                           className={`py-2 px-2 text-[11px] border text-center transition-all cursor-pointer ${
                             preference === item.id
-                              ? "bg-[#151007] text-[#FAF7F2] border-[#151007]"
-                              : "bg-[#FAF7F2] text-[#3A2E21] border-[#D8C9B6] hover:border-[#907553]"
+                              ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D]"
+                              : "bg-[#F4F0E8] text-[#344354] border-[#D7D0C3] hover:border-[#B89B68]"
                           }`}
                         >
                           {item.label}
@@ -277,9 +277,9 @@ export default function SignupPage() {
                       type="checkbox"
                       checked={agreeTerms}
                       onChange={(e) => setAgreeTerms(e.target.checked)}
-                      className="w-4 h-4 mt-0.5 rounded border-[#D8C9B6] text-[#907553] focus:ring-[#907553] accent-[#907553]"
+                      className="w-4 h-4 mt-0.5 rounded border-[#D7D0C3] text-[#B89B68] focus:ring-[#B89B68] accent-[#B89B68]"
                     />
-                    <label htmlFor="agreeTerms" className="text-[11px] font-sans text-[#3A2E21]/80 select-none cursor-pointer leading-tight">
+                    <label htmlFor="agreeTerms" className="text-[11px] font-sans text-[#344354]/80 select-none cursor-pointer leading-tight">
                       Receive occasional invitations to preview limited festive collections.
                     </label>
                   </div>
@@ -298,8 +298,8 @@ export default function SignupPage() {
                 </form>
 
                 <div className="relative flex items-center justify-center my-6">
-                  <div className="border-t border-[#D8C9B6] w-full" />
-                  <span className="bg-[#FAF7F2] px-3 text-[10px] uppercase tracking-[0.2em] font-sans text-[#3A2E21]/60 absolute">
+                  <div className="border-t border-[#D7D0C3] w-full" />
+                  <span className="bg-[#F4F0E8] px-3 text-[10px] uppercase tracking-[0.2em] font-sans text-[#344354]/60 absolute">
                     OR
                   </span>
                 </div>
@@ -318,11 +318,11 @@ export default function SignupPage() {
 
                 {/* Login Link */}
                 <div className="text-center pt-2">
-                  <p className="text-xs font-sans text-[#3A2E21]/80">
+                  <p className="text-xs font-sans text-[#344354]/80">
                     Already have an account?{" "}
                     <Link
                       href="/login"
-                      className="font-medium text-[#907553] hover:text-[#151007] underline underline-offset-4 transition-colors"
+                      className="font-medium text-[#B89B68] hover:text-[#17212D] underline underline-offset-4 transition-colors"
                     >
                       Sign In here
                     </Link>
@@ -332,8 +332,8 @@ export default function SignupPage() {
             </div>
 
             {/* Right Side Editorial Preview */}
-            <div className="lg:col-span-5 bg-[#F2EAE0] p-8 sm:p-12 border-t lg:border-t-0 lg:border-l border-[#D8C9B6] flex flex-col justify-between">
-              <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-64 w-full overflow-hidden bg-[#D8C9B6] border border-[#D8C9B6] mb-8">
+            <div className="lg:col-span-5 bg-[#F4F0E8] p-8 sm:p-12 border-t lg:border-t-0 lg:border-l border-[#D7D0C3] flex flex-col justify-between">
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-64 w-full overflow-hidden bg-[#D7D0C3] border border-[#D7D0C3] mb-8">
                 <Image
                   src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?q=85&w=900&auto=format&fit=crop"
                   alt="AOUJ Little Petals Editorial"
@@ -341,9 +341,9 @@ export default function SignupPage() {
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#151007]/50 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 text-[#FAF7F2]">
-                  <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#FAF7F2]/80">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#17212D]/50 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-[#F4F0E8]">
+                  <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#F4F0E8]/80">
                     LITTLE PETALS & FAMILY
                   </p>
                   <p
@@ -356,30 +356,30 @@ export default function SignupPage() {
               </div>
 
               <div className="space-y-4">
-                <p className="text-xs uppercase tracking-[0.22em] font-sans font-medium text-[#907553]">
+                <p className="text-xs uppercase tracking-[0.22em] font-sans font-medium text-[#B89B68]">
                   WHY CREATE AN ACCOUNT?
                 </p>
-                <p className="text-xs font-sans font-light text-[#3A2E21] leading-relaxed">
+                <p className="text-xs font-sans font-light text-[#344354] leading-relaxed">
                   While guest shopping is always available, having an account simplifies tailored orders:
                 </p>
 
-                <div className="space-y-2.5 text-xs font-sans text-[#3A2E21]">
+                <div className="space-y-2.5 text-xs font-sans text-[#344354]">
                   <div className="flex items-center gap-2">
-                    <Heart size={14} className="text-[#907553] shrink-0" />
+                    <Heart size={14} className="text-[#B89B68] shrink-0" />
                     <span>Save your favorite seasonal picks to a personalized wishlist</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Sparkles size={14} className="text-[#907553] shrink-0" />
+                    <Sparkles size={14} className="text-[#B89B68] shrink-0" />
                     <span>Store bespoke bust, waist, and length measurements for easy reorders</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <ShieldCheck size={14} className="text-[#907553] shrink-0" />
+                    <ShieldCheck size={14} className="text-[#B89B68] shrink-0" />
                     <span>Single-click checkout with your preferred shipping address</span>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#D8C9B6]/60">
-                  <p className="text-[11px] font-sans text-[#3A2E21]/70 italic">
+                <div className="pt-4 border-t border-[#D7D0C3]/60">
+                  <p className="text-[11px] font-sans text-[#344354]/70 italic">
                     Prefer not to register? No problem at all—you can proceed to checkout directly as a guest anytime!
                   </p>
                 </div>

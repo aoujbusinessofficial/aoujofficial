@@ -33,16 +33,16 @@ export function RecentlyViewed({ currentProductId }: RecentlyViewedProps) {
     `Rs. ${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
 
   return (
-    <section className="mt-16 pt-10 border-t border-[#D8C9B6]/60">
+    <section className="mt-16 pt-10 border-t border-[#D7D0C3]/60">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
-          <Clock size={16} className="text-[#907553]" />
+          <Clock size={16} className="text-[#B89B68]" />
           <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#907553] font-semibold">
+            <p className="text-[10px] uppercase tracking-[0.2em] font-sans text-[#B89B68] font-semibold">
               YOUR ATELIER JOURNEY
             </p>
             <h3
-              className="text-xl sm:text-2xl text-[#151007]"
+              className="text-xl sm:text-2xl text-[#17212D]"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               Recently Viewed Creations
@@ -56,9 +56,9 @@ export function RecentlyViewed({ currentProductId }: RecentlyViewedProps) {
           <Link
             key={p.id}
             href={`/products/${p.id}`}
-            className="group block bg-[#FAF7F2] border border-[#D8C9B6]/70 p-2 sm:p-2.5 transition-all hover:border-[#907553] hover:shadow-md"
+            className="group block bg-[#F4F0E8] border border-[#D7D0C3]/70 p-2 sm:p-2.5 transition-all hover:border-[#B89B68] hover:shadow-md"
           >
-            <div className="relative aspect-[3/4] overflow-hidden bg-[#F2EAE0] mb-2">
+            <div className="relative aspect-[3/4] overflow-hidden bg-[#F4F0E8] mb-2">
               <Image
                 src={p.images[0] || "/images/placeholder.jpg"}
                 alt={p.name}
@@ -66,21 +66,21 @@ export function RecentlyViewed({ currentProductId }: RecentlyViewedProps) {
                 sizes="(max-width: 640px) 50vw, 200px"
                 className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
               />
-              <span className="absolute bottom-1 right-1 p-1 bg-[#151007]/70 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+              <span className="absolute bottom-1 right-1 p-1 bg-[#17212D]/70 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
                 <Eye size={12} />
               </span>
             </div>
 
-            <p className="text-[10px] uppercase tracking-wider text-[#907553] font-sans truncate">
+            <p className="text-[10px] uppercase tracking-wider text-[#B89B68] font-sans truncate">
               {p.category}
             </p>
             <h4
-              className="text-xs sm:text-sm text-[#151007] font-medium truncate group-hover:text-[#907553] transition-colors"
+              className="text-xs sm:text-sm text-[#17212D] font-medium truncate group-hover:text-[#B89B68] transition-colors"
               style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
             >
               {p.name}
             </h4>
-            <p className="text-[11px] font-sans font-semibold text-[#151007] mt-1">
+            <p className="text-[11px] font-sans font-semibold text-[#17212D] mt-1">
               {formatPrice(p.price)}
             </p>
           </Link>

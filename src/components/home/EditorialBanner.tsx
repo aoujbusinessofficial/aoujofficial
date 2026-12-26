@@ -16,19 +16,19 @@ export const EditorialBanner: React.FC = () => {
           <div className="space-y-4 max-w-md">
             <div>
               <p
-                className="text-xs sm:text-sm font-sans font-medium uppercase tracking-[0.25em] text-[#907553] mb-1"
+                className="text-xs sm:text-sm font-sans font-medium uppercase tracking-[0.25em] text-[#B89B68] mb-1"
               >
                 THE
               </p>
               <h2
-                className="text-3xl sm:text-4xl lg:text-5xl text-[#151007] font-normal leading-[1.1] uppercase tracking-wide"
+                className="text-3xl sm:text-4xl lg:text-5xl text-[#17212D] font-normal leading-[1.1] uppercase tracking-wide"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 EVERYDAY EDIT
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base font-sans font-light text-[#3A2E21] leading-relaxed">
+            <p className="text-sm sm:text-base font-sans font-light text-[#344354] leading-relaxed">
               Effortless silhouettes, timeless designs and versatile pieces for every moment.
             </p>
 
@@ -46,7 +46,7 @@ export const EditorialBanner: React.FC = () => {
         </div>
 
         {/* Right / Background Editorial Image */}
-        <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-full w-full overflow-hidden bg-[#D8C9B6]">
+        <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-full w-full overflow-hidden bg-[#D7D0C3]">
           <Image
             src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=85&w=1400&auto=format&fit=crop"
             alt="The Everyday Edit - Luxury Pakistani Pret by AOUJ"

@@ -39,18 +39,18 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     >
       <div>
         {eyebrow && (
-          <p className="text-[11px] sm:text-[12px] font-sans font-medium uppercase tracking-[0.22em] text-[#907553] mb-1.5">
+          <p className="text-[11px] sm:text-[12px] font-sans font-medium uppercase tracking-[0.22em] text-[#B89B68] mb-1.5">
             {eyebrow}
           </p>
         )}
         <h2
-          className="text-2xl sm:text-3xl md:text-4xl text-[#151007] font-normal leading-[1.15]"
+          className="text-2xl sm:text-3xl md:text-4xl text-[#17212D] font-normal leading-[1.15]"
           style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
         >
           {title}
         </h2>
         {subtitle && (
-          <p className="text-sm sm:text-base font-sans font-light text-[#3A2E21]/80 mt-1.5">
+          <p className="text-sm sm:text-base font-sans font-light text-[#344354]/80 mt-1.5">
             {subtitle}
           </p>
         )}
@@ -61,7 +61,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           {actionText && actionHref && (
             <Link
               href={actionHref}
-              className="inline-flex items-center gap-1.5 text-xs font-sans font-medium uppercase tracking-[0.18em] text-[#151007] hover:text-[#907553] transition-colors duration-200 group"
+              className="inline-flex items-center gap-1.5 text-xs font-sans font-medium uppercase tracking-[0.18em] text-[#17212D] hover:text-[#B89B68] transition-colors duration-200 group"
             >
               <span>{actionText}</span>
               <ArrowRight
@@ -78,7 +78,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
                 onClick={onPrev}
                 disabled={prevDisabled}
                 aria-label="Previous slide"
-                className="w-8 h-8 rounded-full border border-[#D8C9B6] flex items-center justify-center text-[#151007] hover:border-[#151007] hover:bg-[#FAF7F2] active:scale-95 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
+                className="w-8 h-8 rounded-full border border-[#D7D0C3] flex items-center justify-center text-[#17212D] hover:border-[#17212D] hover:bg-[#F4F0E8] active:scale-95 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
               >
                 <ChevronLeft size={16} />
               </button>
@@ -87,7 +87,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
                 onClick={onNext}
                 disabled={nextDisabled}
                 aria-label="Next slide"
-                className="w-8 h-8 rounded-full border border-[#D8C9B6] flex items-center justify-center text-[#151007] hover:border-[#151007] hover:bg-[#FAF7F2] active:scale-95 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
+                className="w-8 h-8 rounded-full border border-[#D7D0C3] flex items-center justify-center text-[#17212D] hover:border-[#17212D] hover:bg-[#F4F0E8] active:scale-95 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer"
               >
                 <ChevronRight size={16} />
               </button>

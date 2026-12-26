@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 
 export const CollectionSplit: React.FC = () => {
   return (
-    <section className="py-8 sm:py-12 bg-[#FAF7F2]">
+    <section className="py-8 sm:py-12 bg-[#F4F0E8]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {/* Card 1: WOMEN'S COLLECTION */}
@@ -31,14 +31,14 @@ export const CollectionSplit: React.FC = () => {
             {/* Content Box */}
             <div className="relative z-10 p-6 sm:p-10 max-w-xs sm:max-w-sm space-y-3">
               <h3
-                className="text-2xl sm:text-3xl lg:text-4xl text-[#151007] font-normal uppercase leading-tight"
+                className="text-2xl sm:text-3xl lg:text-4xl text-[#17212D] font-normal uppercase leading-tight"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 WOMEN&apos;S
                 <br />
                 COLLECTION
               </h3>
-              <p className="text-xs sm:text-sm font-sans font-light text-[#3A2E21] leading-relaxed">
+              <p className="text-xs sm:text-sm font-sans font-light text-[#344354] leading-relaxed">
                 Modern elegance for the modern woman.
               </p>
               <div className="pt-2">
@@ -76,14 +76,14 @@ export const CollectionSplit: React.FC = () => {
             {/* Content Box */}
             <div className="relative z-10 p-6 sm:p-10 max-w-xs sm:max-w-sm space-y-3">
               <h3
-                className="text-2xl sm:text-3xl lg:text-4xl text-[#151007] font-normal uppercase leading-tight"
+                className="text-2xl sm:text-3xl lg:text-4xl text-[#17212D] font-normal uppercase leading-tight"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 GIRLS &amp; FAMILY
                 <br />
                 COLLECTION
               </h3>
-              <p className="text-xs sm:text-sm font-sans font-light text-[#3A2E21] leading-relaxed">
+              <p className="text-xs sm:text-sm font-sans font-light text-[#344354] leading-relaxed">
                 Little styles for cherished memories &amp; matching family moments.
               </p>
               <div className="pt-2">

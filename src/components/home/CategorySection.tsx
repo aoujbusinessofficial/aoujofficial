@@ -10,7 +10,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export const CategorySection: React.FC = () => {
   return (
-    <section className="py-14 sm:py-20 bg-[#FAF7F2]">
+    <section className="py-14 sm:py-20 bg-[#F4F0E8]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Section Heading */}
         <SectionHeading
@@ -33,7 +33,7 @@ export const CategorySection: React.FC = () => {
             >
               <Link
                 href={cat.href}
-                className="group relative block aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden bg-[#F2EAE0] select-none"
+                className="group relative block aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden bg-[#F4F0E8] select-none"
               >
                 {/* Background Image */}
                 <Image
@@ -45,11 +45,11 @@ export const CategorySection: React.FC = () => {
                 />
 
                 {/* Subtle dark gradient overlay at the bottom */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#151007]/90 via-[#151007]/30 to-transparent transition-opacity duration-300 group-hover:from-[#151007]/95" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#17212D]/90 via-[#17212D]/30 to-transparent transition-opacity duration-300 group-hover:from-[#17212D]/95" />
 
                 {/* Text Content at Bottom */}
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex flex-col justify-end text-[#FAF7F2]">
-                  <p className="text-[10px] tracking-[0.25em] text-[#DBCEBD] uppercase font-sans font-medium mb-1">
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex flex-col justify-end text-[#F4F0E8]">
+                  <p className="text-[10px] tracking-[0.25em] text-[#D7D0C3] uppercase font-sans font-medium mb-1">
                     COLLECTION
                   </p>
                   <h3
@@ -60,12 +60,12 @@ export const CategorySection: React.FC = () => {
                   </h3>
 
                   {cat.description && (
-                    <p className="text-xs font-sans font-light text-[#FAF7F2]/80 line-clamp-2 mt-1 mb-2">
+                    <p className="text-xs font-sans font-light text-[#F4F0E8]/80 line-clamp-2 mt-1 mb-2">
                       {cat.description}
                     </p>
                   )}
 
-                  <div className="inline-flex items-center gap-1.5 text-[11px] font-sans font-medium tracking-[0.2em] text-[#DBCEBD] group-hover:text-white transition-colors duration-200">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-sans font-medium tracking-[0.2em] text-[#D7D0C3] group-hover:text-white transition-colors duration-200">
                     <span>{cat.subtitle}</span>
                     <ArrowRight
                       size={13}

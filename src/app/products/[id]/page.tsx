@@ -135,12 +135,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#211A12]">
+      <div className="min-h-screen flex flex-col bg-[#F4F0E8] text-[#17212D]">
         <AnnouncementBar />
         <Header />
         <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-4">
-          <div className="w-10 h-10 border-2 border-[#907553] border-t-transparent rounded-full animate-spin" />
-          <p className="font-serif text-lg text-[#151007]">Loading Atelier Creation...</p>
+          <div className="w-10 h-10 border-2 border-[#B89B68] border-t-transparent rounded-full animate-spin" />
+          <p className="font-serif text-lg text-[#17212D]">Loading Atelier Creation...</p>
         </div>
         <Footer />
       </div>
@@ -149,25 +149,25 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
   if (!product) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#211A12]">
+      <div className="min-h-screen flex flex-col bg-[#F4F0E8] text-[#17212D]">
         <AnnouncementBar />
         <Header />
         <div className="flex-1 flex flex-col items-center justify-center p-8 text-center max-w-md mx-auto space-y-4 my-12">
-          <p className="text-[11px] uppercase tracking-[0.25em] text-[#907553] font-semibold">
+          <p className="text-[11px] uppercase tracking-[0.25em] text-[#B89B68] font-semibold">
             ATELIER ARCHIVE
           </p>
           <h2
-            className="text-3xl text-[#151007]"
+            className="text-3xl text-[#17212D]"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             Product Not Found
           </h2>
-          <p className="text-xs sm:text-sm font-sans text-[#3A2E21]/80 leading-relaxed">
+          <p className="text-xs sm:text-sm font-sans text-[#344354]/80 leading-relaxed">
             The requested design may have been archived or is no longer in the active catalog.
           </p>
           <Link
             href="/products"
-            className="inline-block px-6 py-3 bg-[#151007] text-[#FAF7F2] text-xs uppercase tracking-widest font-sans font-medium hover:bg-[#907553] transition-colors"
+            className="inline-block px-6 py-3 bg-[#17212D] text-[#F4F0E8] text-xs uppercase tracking-widest font-sans font-medium hover:bg-[#B89B68] transition-colors"
           >
             View Available Collections
           </Link>
@@ -297,7 +297,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#211A12]">
+    <div className="min-h-screen flex flex-col bg-[#F4F0E8] text-[#17212D]">
       {/* Product JSON-LD Structured Data for Google Rich Snippets */}
       <script
         type="application/ld+json"
@@ -313,24 +313,24 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#3A2E21]/70 mb-8 overflow-x-auto whitespace-nowrap"
+          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-8 overflow-x-auto whitespace-nowrap"
         >
-          <Link href="/" className="hover:text-[#907553] transition-colors">
+          <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
           </Link>
           <ChevronRight size={12} />
-          <Link href="/products" className="hover:text-[#907553] transition-colors">
+          <Link href="/products" className="hover:text-[#B89B68] transition-colors">
             Collections
           </Link>
           <ChevronRight size={12} />
           <Link
             href={`/products?category=${product.category}`}
-            className="hover:text-[#907553] transition-colors uppercase font-medium text-[#907553]"
+            className="hover:text-[#B89B68] transition-colors uppercase font-medium text-[#B89B68]"
           >
             {product.category}
           </Link>
           <ChevronRight size={12} />
-          <span className="text-[#151007] font-medium truncate max-w-[200px]">
+          <span className="text-[#17212D] font-medium truncate max-w-[200px]">
             {product.name}
           </span>
         </nav>
@@ -345,10 +345,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <button
                   key={img + idx}
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`relative w-16 h-20 sm:w-20 sm:h-26 overflow-hidden bg-[#F2EAE0] transition-all cursor-pointer ${
+                  className={`relative w-16 h-20 sm:w-20 sm:h-26 overflow-hidden bg-[#F4F0E8] transition-all cursor-pointer ${
                     activeImageIndex === idx
-                      ? "ring-2 ring-[#907553] opacity-100"
-                      : "opacity-70 hover:opacity-100 border border-[#D8C9B6]"
+                      ? "ring-2 ring-[#B89B68] opacity-100"
+                      : "opacity-70 hover:opacity-100 border border-[#D7D0C3]"
                   }`}
                 >
                   <Image
@@ -368,7 +368,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               onMouseLeave={() => setIsHoverZooming(false)}
               onMouseMove={handleMouseMove}
               onClick={() => setIsLightboxOpen(true)}
-              className="relative aspect-[3/4] sm:aspect-[4/5] flex-1 w-full overflow-hidden bg-[#F2EAE0] cursor-zoom-in group select-none border border-[#D8C9B6]/60"
+              className="relative aspect-[3/4] sm:aspect-[4/5] flex-1 w-full overflow-hidden bg-[#F4F0E8] cursor-zoom-in group select-none border border-[#D7D0C3]/60"
             >
               <Image
                 src={product.images[activeImageIndex] || product.images[0]}
@@ -388,15 +388,15 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               />
 
               {isTotalOutOfStock ? (
-                <span className="absolute top-4 left-4 z-10 px-2.5 py-1 text-[10px] uppercase font-sans tracking-[0.2em] bg-[#8B1E1E] text-[#FAF7F2] font-bold shadow-sm">
+                <span className="absolute top-4 left-4 z-10 px-2.5 py-1 text-[10px] uppercase font-sans tracking-[0.2em] bg-[#8B1E1E] text-[#F4F0E8] font-bold shadow-sm">
                   SOLD OUT
                 </span>
               ) : hasDiscount ? (
-                <span className="absolute top-4 left-4 z-10 px-2.5 py-1 text-[10px] uppercase font-sans tracking-[0.2em] bg-[#907553] text-[#FAF7F2] font-bold shadow-sm">
+                <span className="absolute top-4 left-4 z-10 px-2.5 py-1 text-[10px] uppercase font-sans tracking-[0.2em] bg-[#B89B68] text-[#F4F0E8] font-bold shadow-sm">
                   {product.saleDiscountPercent}% OFF
                 </span>
               ) : product.badge ? (
-                <span className="absolute top-4 left-4 z-10 px-2.5 py-1 text-[10px] uppercase font-sans tracking-[0.2em] bg-[#151007] text-[#FAF7F2] font-medium shadow-sm">
+                <span className="absolute top-4 left-4 z-10 px-2.5 py-1 text-[10px] uppercase font-sans tracking-[0.2em] bg-[#17212D] text-[#F4F0E8] font-medium shadow-sm">
                   {product.badge}
                 </span>
               ) : null}
@@ -408,7 +408,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   e.stopPropagation();
                   setIsLightboxOpen(true);
                 }}
-                className="absolute top-4 right-4 z-10 p-2 bg-[#FAF7F2]/90 hover:bg-[#151007] hover:text-[#FAF7F2] text-[#151007] rounded-none border border-[#D8C9B6] backdrop-blur-sm transition-colors cursor-pointer shadow-sm"
+                className="absolute top-4 right-4 z-10 p-2 bg-[#F4F0E8]/90 hover:bg-[#17212D] hover:text-[#F4F0E8] text-[#17212D] rounded-none border border-[#D7D0C3] backdrop-blur-sm transition-colors cursor-pointer shadow-sm"
                 title="Click to Zoom Fullscreen"
               >
                 <Maximize2 size={15} />
@@ -416,8 +416,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
               {/* Bottom Interactive Hover & Zoom Pill */}
               <div className="absolute inset-x-3 bottom-3 z-10 flex items-center justify-between pointer-events-none">
-                <span className="bg-[#151007]/80 backdrop-blur-md text-[#FAF7F2] text-[10px] font-sans px-2.5 py-1 flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
-                  <ZoomIn size={12} className="text-[#D8C9B6]" />
+                <span className="bg-[#17212D]/80 backdrop-blur-md text-[#F4F0E8] text-[10px] font-sans px-2.5 py-1 flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
+                  <ZoomIn size={12} className="text-[#D7D0C3]" />
                   <span>Hover to zoom • Click to expand ({activeImageIndex + 1}/{product.images.length})</span>
                 </span>
               </div>
@@ -427,13 +427,13 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           {/* RIGHT: Product Purchasing Column */}
           <div className="lg:col-span-5 flex flex-col justify-start space-y-6">
             <div>
-              <p className="text-[11px] font-sans font-medium uppercase tracking-[0.24em] text-[#907553] mb-1.5">
+              <p className="text-[11px] font-sans font-medium uppercase tracking-[0.24em] text-[#B89B68] mb-1.5">
                 {product.category === "family"
                   ? "FAMILY & MATCHING EDIT"
                   : `${product.category} COLLECTION`}
               </p>
               <h1
-                className="text-2xl sm:text-3xl md:text-4xl text-[#151007] font-normal leading-tight"
+                className="text-2xl sm:text-3xl md:text-4xl text-[#17212D] font-normal leading-tight"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 {product.name}
@@ -443,15 +443,15 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               <div className="flex items-center gap-2 mt-2">
                 <a
                   href="#reviews"
-                  className="flex items-center gap-1.5 text-xs font-sans text-[#907553] hover:text-[#151007] transition-colors cursor-pointer group"
+                  className="flex items-center gap-1.5 text-xs font-sans text-[#B89B68] hover:text-[#17212D] transition-colors cursor-pointer group"
                 >
-                  <div className="flex text-[#907553]">
+                  <div className="flex text-[#B89B68]">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} size={13} className="fill-[#907553]" />
+                      <Star key={i} size={13} className="fill-[#B89B68]" />
                     ))}
                   </div>
-                  <span className="font-semibold text-[#151007]">4.9</span>
-                  <span className="text-[#3A2E21]/60 underline underline-offset-2 group-hover:text-[#907553]">
+                  <span className="font-semibold text-[#17212D]">4.9</span>
+                  <span className="text-[#344354]/60 underline underline-offset-2 group-hover:text-[#B89B68]">
                     (Client Reflections)
                   </span>
                 </a>
@@ -459,12 +459,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
               {/* Price */}
               <div className="flex flex-wrap items-center gap-3 mt-3">
-                <span className="text-xl sm:text-2xl font-sans font-bold text-[#151007]">
+                <span className="text-xl sm:text-2xl font-sans font-bold text-[#17212D]">
                   Rs. {currentPrice.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                 </span>
                 {hasDiscount ? (
                   <>
-                    <span className="text-sm font-sans text-[#3A2E21]/60 line-through">
+                    <span className="text-sm font-sans text-[#344354]/60 line-through">
                       Rs. {basePrice.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                     </span>
                     <span className="text-xs font-sans font-bold px-2 py-0.5 bg-red-100 text-red-800 border border-red-300">
@@ -472,11 +472,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     </span>
                   </>
                 ) : product.originalPrice ? (
-                  <span className="text-sm font-sans text-[#3A2E21]/60 line-through">
+                  <span className="text-sm font-sans text-[#344354]/60 line-through">
                     Rs. {product.originalPrice.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                   </span>
                 ) : null}
-                <span className="text-[11px] font-sans px-2 py-0.5 bg-[#F2EAE0] text-[#907553] font-medium border border-[#D8C9B6]">
+                <span className="text-[11px] font-sans px-2 py-0.5 bg-[#F4F0E8] text-[#B89B68] font-medium border border-[#D7D0C3]">
                   Inclusive of all taxes
                 </span>
               </div>
@@ -488,10 +488,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
             {product.category === "family" ? (
               /* DUAL SIZE SELECTOR FOR FAMILY (WOMAN + GIRL) */
-              <div className="space-y-5 pt-3 border-t border-[#D8C9B6]/60">
+              <div className="space-y-5 pt-3 border-t border-[#D7D0C3]/60">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-sans uppercase tracking-[0.18em] text-[#151007] font-semibold flex items-center gap-1.5">
-                    <Users size={15} className="text-[#907553]" />
+                  <span className="text-xs font-sans uppercase tracking-[0.18em] text-[#17212D] font-semibold flex items-center gap-1.5">
+                    <Users size={15} className="text-[#B89B68]" />
                     Family Sizing (Select Both Sizes)
                   </span>
 
@@ -501,7 +501,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       setSizeModalTab("women");
                       setShowSizeModal(true);
                     }}
-                    className="text-[11px] font-sans text-[#907553] hover:text-[#151007] flex items-center gap-1 underline cursor-pointer"
+                    className="text-[11px] font-sans text-[#B89B68] hover:text-[#17212D] flex items-center gap-1 underline cursor-pointer"
                   >
                     <Ruler size={13} />
                     <span>Size Guide</span>
@@ -509,12 +509,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
 
                 {/* 1. WOMAN'S SIZE SELECTOR */}
-                <div className="bg-[#FAF7F2] p-3.5 border border-[#D8C9B6] space-y-2">
+                <div className="bg-[#F4F0E8] p-3.5 border border-[#D7D0C3] space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-sans font-medium text-[#151007] uppercase tracking-wider">
-                      1. Woman&apos;s Size: <span className="text-[#907553]">{selectedWomanSize}</span>
+                    <label className="text-xs font-sans font-medium text-[#17212D] uppercase tracking-wider">
+                      1. Woman&apos;s Size: <span className="text-[#B89B68]">{selectedWomanSize}</span>
                     </label>
-                    <span className="text-[10px] text-[#3A2E21]/70 font-sans">Small to Extra Large</span>
+                    <span className="text-[10px] text-[#344354]/70 font-sans">Small to Extra Large</span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -531,12 +531,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                           onClick={() => !isOos && setSelectedWomanSize(sz)}
                           className={`py-2 px-2.5 text-xs font-sans text-center transition-all border ${
                             isOos
-                              ? "bg-[#FAF7F2]/50 text-[#3A2E21]/40 border-dashed border-[#D8C9B6] cursor-not-allowed opacity-60"
+                              ? "bg-[#F4F0E8]/50 text-[#344354]/40 border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
                               : isSelected
-                              ? "bg-[#151007] text-[#FAF7F2] border-[#151007] font-medium cursor-pointer"
+                              ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D] font-medium cursor-pointer"
                               : isCustom
-                              ? "bg-[#F7F1E8] text-[#907553] border-[#907553]/60 hover:border-[#151007] cursor-pointer"
-                              : "bg-[#FAF7F2] text-[#211A12] border-[#D8C9B6] hover:border-[#907553] cursor-pointer"
+                              ? "bg-[#F4F0E8] text-[#B89B68] border-[#B89B68]/60 hover:border-[#17212D] cursor-pointer"
+                              : "bg-[#F4F0E8] text-[#17212D] border-[#D7D0C3] hover:border-[#B89B68] cursor-pointer"
                           }`}
                         >
                           <span className={isOos ? "line-through" : ""}>{sz}</span>
@@ -552,9 +552,9 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
 
                 {/* 2. GIRL'S / DAUGHTER'S SIZE SELECTOR (OPTIONAL / INCLUDED) */}
-                <div className="bg-[#FAF7F2] p-3.5 border border-[#D8C9B6] space-y-3">
+                <div className="bg-[#F4F0E8] p-3.5 border border-[#D7D0C3] space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-sans font-medium text-[#151007] uppercase tracking-wider flex items-center gap-1.5">
+                    <label className="text-xs font-sans font-medium text-[#17212D] uppercase tracking-wider flex items-center gap-1.5">
                       <span>2. Girl&apos;s / Daughter&apos;s Size:</span>
                     </label>
                     <div className="flex items-center gap-2">
@@ -563,8 +563,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         onClick={() => setIncludeGirlPiece(true)}
                         className={`text-[11px] px-2 py-0.5 border font-sans cursor-pointer ${
                           includeGirlPiece
-                            ? "bg-[#907553] text-[#FAF7F2] border-[#907553]"
-                            : "bg-[#FAF7F2] text-[#3A2E21] border-[#D8C9B6]"
+                            ? "bg-[#B89B68] text-[#F4F0E8] border-[#B89B68]"
+                            : "bg-[#F4F0E8] text-[#344354] border-[#D7D0C3]"
                         }`}
                       >
                         Include Girl
@@ -574,8 +574,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         onClick={() => setIncludeGirlPiece(false)}
                         className={`text-[11px] px-2 py-0.5 border font-sans cursor-pointer ${
                           !includeGirlPiece
-                            ? "bg-[#151007] text-[#FAF7F2] border-[#151007]"
-                            : "bg-[#FAF7F2] text-[#3A2E21] border-[#D8C9B6]"
+                            ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D]"
+                            : "bg-[#F4F0E8] text-[#344354] border-[#D7D0C3]"
                         }`}
                       >
                         Woman Only
@@ -585,7 +585,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
                   {includeGirlPiece ? (
                     <>
-                      <p className="text-[11px] font-sans text-[#3A2E21]/70">
+                      <p className="text-[11px] font-sans text-[#344354]/70">
                         Available from <strong>New Born (0-3 Months)</strong> up to <strong>Extra Large (Teen)</strong>:
                       </p>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-56 overflow-y-auto pr-1">
@@ -602,12 +602,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                               onClick={() => !isOos && setSelectedGirlSize(sz)}
                               className={`py-2 px-2 text-xs font-sans text-center transition-all border ${
                                 isOos
-                                  ? "bg-[#FAF7F2]/50 text-[#3A2E21]/40 border-dashed border-[#D8C9B6] cursor-not-allowed opacity-60"
+                                  ? "bg-[#F4F0E8]/50 text-[#344354]/40 border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
                                   : isSelected
-                                  ? "bg-[#151007] text-[#FAF7F2] border-[#151007] font-medium cursor-pointer"
+                                  ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D] font-medium cursor-pointer"
                                   : isCustom
-                                  ? "bg-[#F7F1E8] text-[#907553] border-[#907553]/60 hover:border-[#151007] cursor-pointer"
-                                  : "bg-[#FAF7F2] text-[#211A12] border-[#D8C9B6] hover:border-[#907553] cursor-pointer"
+                                  ? "bg-[#F4F0E8] text-[#B89B68] border-[#B89B68]/60 hover:border-[#17212D] cursor-pointer"
+                                  : "bg-[#F4F0E8] text-[#17212D] border-[#D7D0C3] hover:border-[#B89B68] cursor-pointer"
                               }`}
                             >
                               <span className={isOos ? "line-through" : ""}>{sz}</span>
@@ -622,7 +622,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       </div>
                     </>
                   ) : (
-                    <p className="text-xs font-sans text-[#907553] italic">
+                    <p className="text-xs font-sans text-[#B89B68] italic">
                       Daughter piece omitted. You will receive only the Woman&apos;s tailored outfit.
                     </p>
                   )}
@@ -630,10 +630,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
             ) : product.category === "girls" ? (
               /* GIRLS SIZING (NEW BORN TO EXTRA LARGE) */
-              <div className="space-y-3 pt-2 border-t border-[#D8C9B6]/50">
+              <div className="space-y-3 pt-2 border-t border-[#D7D0C3]/50">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-sans uppercase tracking-[0.18em] text-[#151007] font-semibold flex items-center gap-1.5">
-                    <Sparkles size={14} className="text-[#907553]" />
+                  <span className="text-xs font-sans uppercase tracking-[0.18em] text-[#17212D] font-semibold flex items-center gap-1.5">
+                    <Sparkles size={14} className="text-[#B89B68]" />
                     Select Girl&apos;s Size (New Born to Extra Large):
                   </span>
 
@@ -643,7 +643,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       setSizeModalTab("girls");
                       setShowSizeModal(true);
                     }}
-                    className="text-[11px] font-sans text-[#907553] hover:text-[#151007] flex items-center gap-1 underline cursor-pointer"
+                    className="text-[11px] font-sans text-[#B89B68] hover:text-[#17212D] flex items-center gap-1 underline cursor-pointer"
                   >
                     <Ruler size={13} />
                     <span>Age &amp; Size Guide</span>
@@ -664,12 +664,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         onClick={() => !isOos && setSelectedSingleSize(sz)}
                         className={`py-2 px-2 text-xs font-sans text-center transition-all duration-200 border ${
                           isOos
-                            ? "bg-[#FAF7F2]/50 text-[#3A2E21]/40 border-dashed border-[#D8C9B6] cursor-not-allowed opacity-60"
+                            ? "bg-[#F4F0E8]/50 text-[#344354]/40 border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
                             : isSelected
-                            ? "bg-[#151007] text-[#FAF7F2] border-[#151007] font-medium shadow-sm cursor-pointer"
+                            ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D] font-medium shadow-sm cursor-pointer"
                             : isCustom
-                            ? "bg-[#F7F1E8] text-[#907553] border-[#907553]/60 hover:border-[#151007] cursor-pointer"
-                            : "bg-[#FAF7F2] text-[#211A12] border-[#D8C9B6] hover:border-[#907553] cursor-pointer"
+                            ? "bg-[#F4F0E8] text-[#B89B68] border-[#B89B68]/60 hover:border-[#17212D] cursor-pointer"
+                            : "bg-[#F4F0E8] text-[#17212D] border-[#D7D0C3] hover:border-[#B89B68] cursor-pointer"
                         }`}
                       >
                         <span className={isOos ? "line-through" : ""}>{sz}</span>
@@ -685,10 +685,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
             ) : (
               /* WOMEN'S SIZING (SMALL TO EXTRA LARGE) */
-              <div className="space-y-3 pt-2 border-t border-[#D8C9B6]/50">
+              <div className="space-y-3 pt-2 border-t border-[#D7D0C3]/50">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-sans uppercase tracking-[0.18em] text-[#151007] font-semibold flex items-center gap-1.5">
-                    <Sparkles size={14} className="text-[#907553]" />
+                  <span className="text-xs font-sans uppercase tracking-[0.18em] text-[#17212D] font-semibold flex items-center gap-1.5">
+                    <Sparkles size={14} className="text-[#B89B68]" />
                     Select Woman&apos;s Size (Small to Extra Large):
                   </span>
 
@@ -698,7 +698,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       setSizeModalTab("women");
                       setShowSizeModal(true);
                     }}
-                    className="text-[11px] font-sans text-[#907553] hover:text-[#151007] flex items-center gap-1 underline cursor-pointer"
+                    className="text-[11px] font-sans text-[#B89B68] hover:text-[#17212D] flex items-center gap-1 underline cursor-pointer"
                   >
                     <Ruler size={13} />
                     <span>Size Guide</span>
@@ -719,12 +719,12 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         onClick={() => !isOos && setSelectedSingleSize(sz)}
                         className={`py-2.5 px-3 text-xs font-sans text-center transition-all duration-200 border ${
                           isOos
-                            ? "bg-[#FAF7F2]/50 text-[#3A2E21]/40 border-dashed border-[#D8C9B6] cursor-not-allowed opacity-60"
+                            ? "bg-[#F4F0E8]/50 text-[#344354]/40 border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
                             : isSelected
-                            ? "bg-[#151007] text-[#FAF7F2] border-[#151007] font-medium shadow-sm cursor-pointer"
+                            ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D] font-medium shadow-sm cursor-pointer"
                             : isCustom
-                            ? "bg-[#F7F1E8] text-[#907553] border-[#907553]/60 hover:border-[#151007] cursor-pointer"
-                            : "bg-[#FAF7F2] text-[#211A12] border-[#D8C9B6] hover:border-[#907553] cursor-pointer"
+                            ? "bg-[#F4F0E8] text-[#B89B68] border-[#B89B68]/60 hover:border-[#17212D] cursor-pointer"
+                            : "bg-[#F4F0E8] text-[#17212D] border-[#D7D0C3] hover:border-[#B89B68] cursor-pointer"
                         }`}
                       >
                         <span className={isOos ? "line-through" : ""}>{sz}</span>
@@ -742,18 +742,18 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
             {/* CUSTOMIZED MEASUREMENT FIELDS (shown when Customized Size is selected) */}
             {isCustomSelected && (
-              <div className="p-4 bg-[#F2EAE0] border border-[#907553]/40 space-y-3 animate-fadeIn">
-                <div className="flex items-center gap-1.5 text-xs font-sans font-medium text-[#151007]">
-                  <Sparkles size={14} className="text-[#907553]" />
+              <div className="p-4 bg-[#F4F0E8] border border-[#B89B68]/40 space-y-3 animate-fadeIn">
+                <div className="flex items-center gap-1.5 text-xs font-sans font-medium text-[#17212D]">
+                  <Sparkles size={14} className="text-[#B89B68]" />
                   <span>Bespoke / Customized Sizing Details</span>
                 </div>
-                <p className="text-[11px] font-sans text-[#3A2E21]/80">
+                <p className="text-[11px] font-sans text-[#344354]/80">
                   Please provide body measurements or age details in inches. Our master atelier will hand-tailor your order with generous comfort margins.
                 </p>
 
                 <div className="grid grid-cols-2 gap-2 text-xs font-sans">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-wider text-[#3A2E21] mb-1">
+                    <label className="block text-[10px] uppercase tracking-wider text-[#344354] mb-1">
                       Age or Height
                     </label>
                     <input
@@ -761,11 +761,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       value={customAge}
                       onChange={(e) => setCustomAge(e.target.value)}
                       placeholder="e.g. 3 Years or 5 ft 4 in"
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 text-xs focus:outline-none focus:border-[#907553]"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 text-xs focus:outline-none focus:border-[#B89B68]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-wider text-[#3A2E21] mb-1">
+                    <label className="block text-[10px] uppercase tracking-wider text-[#344354] mb-1">
                       Chest (Inches)
                     </label>
                     <input
@@ -773,11 +773,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       value={customChest}
                       onChange={(e) => setCustomChest(e.target.value)}
                       placeholder="e.g. 24 in"
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 text-xs focus:outline-none focus:border-[#907553]"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 text-xs focus:outline-none focus:border-[#B89B68]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-wider text-[#3A2E21] mb-1">
+                    <label className="block text-[10px] uppercase tracking-wider text-[#344354] mb-1">
                       Shirt Length (Inches)
                     </label>
                     <input
@@ -785,11 +785,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       value={customLength}
                       onChange={(e) => setCustomLength(e.target.value)}
                       placeholder="e.g. 26 in"
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 text-xs focus:outline-none focus:border-[#907553]"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 text-xs focus:outline-none focus:border-[#B89B68]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-wider text-[#3A2E21] mb-1">
+                    <label className="block text-[10px] uppercase tracking-wider text-[#344354] mb-1">
                       Waist / Trouser Length
                     </label>
                     <input
@@ -797,13 +797,13 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                       value={customWaist}
                       onChange={(e) => setCustomWaist(e.target.value)}
                       placeholder="e.g. 22 in"
-                      className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 text-xs focus:outline-none focus:border-[#907553]"
+                      className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 text-xs focus:outline-none focus:border-[#B89B68]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-[#3A2E21] mb-1">
+                  <label className="block text-[10px] uppercase tracking-wider text-[#344354] mb-1">
                     Special Tailoring Notes
                   </label>
                   <input
@@ -811,23 +811,23 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     value={customNotes}
                     onChange={(e) => setCustomNotes(e.target.value)}
                     placeholder="e.g. Keep 1.5 inch growth margin, loose straight fit"
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 text-xs focus:outline-none focus:border-[#907553]"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 text-xs focus:outline-none focus:border-[#B89B68]"
                   />
                 </div>
               </div>
             )}
 
             {/* Quantity Selector & Action Buttons */}
-            <div className="space-y-3 pt-4 border-t border-[#D8C9B6]/50">
+            <div className="space-y-3 pt-4 border-t border-[#D7D0C3]/50">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-sans uppercase tracking-[0.16em] text-[#151007]">
+                <span className="text-xs font-sans uppercase tracking-[0.16em] text-[#17212D]">
                   Quantity:
                 </span>
-                <div className="flex items-center border border-[#D8C9B6] bg-[#FAF7F2]">
+                <div className="flex items-center border border-[#D7D0C3] bg-[#F4F0E8]">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="w-8 h-8 flex items-center justify-center text-sm hover:bg-[#F2EAE0] cursor-pointer"
+                    className="w-8 h-8 flex items-center justify-center text-sm hover:bg-[#F4F0E8] cursor-pointer"
                   >
                     -
                   </button>
@@ -837,7 +837,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="w-8 h-8 flex items-center justify-center text-sm hover:bg-[#F2EAE0] cursor-pointer"
+                    className="w-8 h-8 flex items-center justify-center text-sm hover:bg-[#F4F0E8] cursor-pointer"
                   >
                     +
                   </button>
@@ -852,8 +852,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   onClick={handleAddToBag}
                   className={`sm:col-span-5 py-3.5 px-5 text-xs font-sans font-medium uppercase tracking-[0.2em] transition-all duration-200 flex items-center justify-center gap-2 ${
                     isSoldOut
-                      ? "bg-[#D8C9B6]/50 text-[#3A2E21]/50 border border-[#D8C9B6] cursor-not-allowed"
-                      : "bg-[#151007] text-[#FAF7F2] hover:text-[#FAF7F2] hover:bg-[#3A2E21] cursor-pointer"
+                      ? "bg-[#D7D0C3]/50 text-[#344354]/50 border border-[#D7D0C3] cursor-not-allowed"
+                      : "bg-[#17212D] text-[#F4F0E8] hover:text-[#F4F0E8] hover:bg-[#344354] cursor-pointer"
                   }`}
                 >
                   <ShoppingBag size={15} />
@@ -872,8 +872,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   onClick={handleBuyNow}
                   className={`sm:col-span-5 py-3.5 px-5 text-xs font-sans font-medium uppercase tracking-[0.2em] transition-all duration-200 flex items-center justify-center gap-2 ${
                     isSoldOut
-                      ? "bg-[#D8C9B6]/30 text-[#3A2E21]/40 border border-[#D8C9B6]/50 cursor-not-allowed"
-                      : "bg-[#907553] text-[#FAF7F2] hover:text-[#FAF7F2] hover:bg-[#7D6444] cursor-pointer"
+                      ? "bg-[#D7D0C3]/30 text-[#344354]/40 border border-[#D7D0C3]/50 cursor-not-allowed"
+                      : "bg-[#B89B68] text-[#F4F0E8] hover:text-[#F4F0E8] hover:bg-[#7D6444] cursor-pointer"
                   }`}
                 >
                   <span>
@@ -889,7 +889,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   <WishlistButton
                     product={product}
                     size={17}
-                    className="!w-full !h-full py-3.5 border border-[#D8C9B6] rounded-none hover:border-[#907553]"
+                    className="!w-full !h-full py-3.5 border border-[#D7D0C3] rounded-none hover:border-[#B89B68]"
                   />
                 </div>
               </div>
@@ -903,16 +903,16 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
               {/* Added to Bag confirmation banner */}
               {addedToBag && (
-                <div className="p-3 bg-[#EAE2D5] border border-[#907553] text-[#151007] flex items-center justify-between text-xs font-sans animate-fadeIn">
+                <div className="p-3 bg-[#EAE2D5] border border-[#B89B68] text-[#17212D] flex items-center justify-between text-xs font-sans animate-fadeIn">
                   <div className="flex items-center gap-2">
-                    <Check size={16} className="text-[#907553]" />
+                    <Check size={16} className="text-[#B89B68]" />
                     <span>
                       Added <strong>{product.name}</strong> ({selectedSizeDescription}) to your bag!
                     </span>
                   </div>
                   <Link
                     href="/cart"
-                    className="underline font-medium text-[#907553] hover:text-[#151007]"
+                    className="underline font-medium text-[#B89B68] hover:text-[#17212D]"
                   >
                     View Bag →
                   </Link>
@@ -921,15 +921,15 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             {/* Service & Delivery Notes */}
-            <div className="border-t border-[#D8C9B6]/60 pt-4 space-y-3 text-xs font-sans text-[#3A2E21]/80">
+            <div className="border-t border-[#D7D0C3]/60 pt-4 space-y-3 text-xs font-sans text-[#344354]/80">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-[#151007]">
-                  <Truck size={16} className="text-[#907553] shrink-0" />
+                <div className="flex items-center gap-2 text-[#17212D]">
+                  <Truck size={16} className="text-[#B89B68] shrink-0" />
                   <span className="font-semibold uppercase tracking-wider text-[11px]">
                     Delivery &amp; Handcrafting Timeline (20-30 Working Days)
                   </span>
                 </div>
-                <p className="text-[11.5px] leading-relaxed text-[#3A2E21] pl-6 font-light">
+                <p className="text-[11.5px] leading-relaxed text-[#344354] pl-6 font-light">
                   Each Piece is meticulously hand made to fit your need of excellence. These are designed to be timeless, not only for a specific event. That craftsmanship takes time and responsibility. We aim to fulfill all orders within <strong>20-30 working days</strong>.
                 </p>
                 <p className="text-[11px] leading-relaxed text-[#665a4a] pl-6 italic">
@@ -937,14 +937,14 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[#D8C9B6]/40 flex items-center gap-2.5">
-                <ShieldCheck size={16} className="text-[#907553] shrink-0" />
+              <div className="pt-2 border-t border-[#D7D0C3]/40 flex items-center gap-2.5">
+                <ShieldCheck size={16} className="text-[#B89B68] shrink-0" />
                 <span><strong>Cash on Delivery:</strong> Available across Pakistan (Fixed Rs. 350 shipping)</span>
               </div>
 
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <RotateCcw size={16} className="text-[#907553] shrink-0" />
+                  <RotateCcw size={16} className="text-[#B89B68] shrink-0" />
                   <span><strong>Exchange &amp; Return:</strong> Within 72 hours of delivery</span>
                 </div>
                 <ReturnExchangeModal />
@@ -957,18 +957,18 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             {/* Product Details & Fabric Specs */}
-            <div className="border-t border-[#D8C9B6]/60 pt-5 space-y-4">
+            <div className="border-t border-[#D7D0C3]/60 pt-5 space-y-4">
               <div>
-                <h3 className="text-xs font-sans font-medium uppercase tracking-[0.18em] text-[#151007] mb-2">
+                <h3 className="text-xs font-sans font-medium uppercase tracking-[0.18em] text-[#17212D] mb-2">
                   Fabric &amp; Craftsmanship
                 </h3>
                 {product.description && (
-                  <p className="text-xs font-sans font-light leading-relaxed text-[#3A2E21]">
+                  <p className="text-xs font-sans font-light leading-relaxed text-[#344354]">
                     {product.description}
                   </p>
                 )}
                 {product.fabric && (
-                  <p className="text-xs font-sans font-medium text-[#907553] mt-2">
+                  <p className="text-xs font-sans font-medium text-[#B89B68] mt-2">
                     Fabric Composition: {product.fabric}
                   </p>
                 )}
@@ -976,10 +976,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
               {product.details && product.details.length > 0 && (
                 <div>
-                  <h4 className="text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#151007] mb-1.5">
+                  <h4 className="text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#17212D] mb-1.5">
                     Package Details:
                   </h4>
-                  <ul className="list-disc list-inside text-xs font-sans space-y-1 text-[#3A2E21]/80">
+                  <ul className="list-disc list-inside text-xs font-sans space-y-1 text-[#344354]/80">
                     {product.details.map((d, i) => (
                       <li key={i}>{d}</li>
                     ))}
@@ -995,14 +995,14 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
         {/* RELATED PRODUCTS ("Complete The Look" / "You May Also Like") */}
         {relatedProducts.length > 0 && (
-          <section className="mt-20 pt-12 border-t border-[#D8C9B6]">
+          <section className="mt-20 pt-12 border-t border-[#D7D0C3]">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] font-sans text-[#907553] font-semibold">
+                <p className="text-[11px] uppercase tracking-[0.2em] font-sans text-[#B89B68] font-semibold">
                   COMPLETE THE LOOK • COMPLEMENTARY EDITS
                 </p>
                 <h2
-                  className="text-2xl sm:text-3xl text-[#151007] font-normal"
+                  className="text-2xl sm:text-3xl text-[#17212D] font-normal"
                   style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                 >
                   You May Also Admire
@@ -1010,7 +1010,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
               <Link
                 href="/products"
-                className="text-xs uppercase tracking-widest text-[#151007] hover:text-[#907553] font-sans underline"
+                className="text-xs uppercase tracking-widest text-[#17212D] hover:text-[#B89B68] font-sans underline"
               >
                 View Full Catalog →
               </Link>
@@ -1030,32 +1030,32 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
       {/* SIZE & AGE GUIDE MODAL WITH TABS */}
       {showSizeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#151007]/60 backdrop-blur-sm">
-          <div className="bg-[#FAF7F2] max-w-xl w-full p-6 sm:p-8 border border-[#D8C9B6] shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#D8C9B6] pb-3 mb-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17212D]/60 backdrop-blur-sm">
+          <div className="bg-[#F4F0E8] max-w-xl w-full p-6 sm:p-8 border border-[#D7D0C3] shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#D7D0C3] pb-3 mb-4">
               <h3
-                className="text-xl sm:text-2xl font-serif text-[#151007]"
+                className="text-xl sm:text-2xl font-serif text-[#17212D]"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 AOUJ Size &amp; Age Guide
               </h3>
               <button
                 onClick={() => setShowSizeModal(false)}
-                className="text-xs font-sans uppercase tracking-widest text-[#3A2E21] hover:text-[#907553] cursor-pointer"
+                className="text-xs font-sans uppercase tracking-widest text-[#344354] hover:text-[#B89B68] cursor-pointer"
               >
                 Close ✕
               </button>
             </div>
 
             {/* Modal Tabs */}
-            <div className="flex gap-2 border-b border-[#D8C9B6]/60 pb-3 mb-4">
+            <div className="flex gap-2 border-b border-[#D7D0C3]/60 pb-3 mb-4">
               <button
                 type="button"
                 onClick={() => setSizeModalTab("girls")}
                 className={`text-xs font-sans px-3 py-1.5 uppercase tracking-wider cursor-pointer ${
                   sizeModalTab === "girls"
-                    ? "bg-[#151007] text-[#FAF7F2]"
-                    : "bg-[#F2EAE0] text-[#3A2E21]"
+                    ? "bg-[#17212D] text-[#F4F0E8]"
+                    : "bg-[#F4F0E8] text-[#344354]"
                 }`}
               >
                 Girls (New Born to XL)
@@ -1065,8 +1065,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 onClick={() => setSizeModalTab("women")}
                 className={`text-xs font-sans px-3 py-1.5 uppercase tracking-wider cursor-pointer ${
                   sizeModalTab === "women"
-                    ? "bg-[#151007] text-[#FAF7F2]"
-                    : "bg-[#F2EAE0] text-[#3A2E21]"
+                    ? "bg-[#17212D] text-[#F4F0E8]"
+                    : "bg-[#F4F0E8] text-[#344354]"
                 }`}
               >
                 Women (Small to XL)
@@ -1074,153 +1074,153 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             {sizeModalTab === "girls" ? (
-              <div className="space-y-4 text-xs font-sans text-[#211A12]">
-                <p className="text-[#3A2E21]/80">
+              <div className="space-y-4 text-xs font-sans text-[#17212D]">
+                <p className="text-[#344354]/80">
                   Measurements in inches. Children&apos;s pieces are tailored with gentle comfort linings and growth seam margins.
                 </p>
 
                 <div className="overflow-x-auto max-h-72">
-                  <table className="w-full border-collapse border border-[#D8C9B6] text-center text-xs">
-                    <thead className="sticky top-0 bg-[#F2EAE0]">
-                      <tr className="text-[#151007]">
-                        <th className="p-2 border border-[#D8C9B6]">Age / Size</th>
-                        <th className="p-2 border border-[#D8C9B6]">Chest (in)</th>
-                        <th className="p-2 border border-[#D8C9B6]">Length (in)</th>
-                        <th className="p-2 border border-[#D8C9B6]">Trouser (in)</th>
+                  <table className="w-full border-collapse border border-[#D7D0C3] text-center text-xs">
+                    <thead className="sticky top-0 bg-[#F4F0E8]">
+                      <tr className="text-[#17212D]">
+                        <th className="p-2 border border-[#D7D0C3]">Age / Size</th>
+                        <th className="p-2 border border-[#D7D0C3]">Chest (in)</th>
+                        <th className="p-2 border border-[#D7D0C3]">Length (in)</th>
+                        <th className="p-2 border border-[#D7D0C3]">Trouser (in)</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td className="p-2 border border-[#D8C9B6] font-medium">New Born (0-3 M)</td>
-                        <td className="p-2 border border-[#D8C9B6]">17 - 18</td>
-                        <td className="p-2 border border-[#D8C9B6]">13 - 14</td>
-                        <td className="p-2 border border-[#D8C9B6]">12 - 13</td>
+                        <td className="p-2 border border-[#D7D0C3] font-medium">New Born (0-3 M)</td>
+                        <td className="p-2 border border-[#D7D0C3]">17 - 18</td>
+                        <td className="p-2 border border-[#D7D0C3]">13 - 14</td>
+                        <td className="p-2 border border-[#D7D0C3]">12 - 13</td>
                       </tr>
-                      <tr className="bg-[#FAF7F2]">
-                        <td className="p-2 border border-[#D8C9B6] font-medium">3-6 Months</td>
-                        <td className="p-2 border border-[#D8C9B6]">18 - 19</td>
-                        <td className="p-2 border border-[#D8C9B6]">14 - 15</td>
-                        <td className="p-2 border border-[#D8C9B6]">13 - 14</td>
-                      </tr>
-                      <tr>
-                        <td className="p-2 border border-[#D8C9B6] font-medium">6-12 Months</td>
-                        <td className="p-2 border border-[#D8C9B6]">19 - 20</td>
-                        <td className="p-2 border border-[#D8C9B6]">15 - 16</td>
-                        <td className="p-2 border border-[#D8C9B6]">14 - 15</td>
-                      </tr>
-                      <tr className="bg-[#FAF7F2]">
-                        <td className="p-2 border border-[#D8C9B6] font-medium">1 Year</td>
-                        <td className="p-2 border border-[#D8C9B6]">20 - 21</td>
-                        <td className="p-2 border border-[#D8C9B6]">17 - 18</td>
-                        <td className="p-2 border border-[#D8C9B6]">16 - 17</td>
+                      <tr className="bg-[#F4F0E8]">
+                        <td className="p-2 border border-[#D7D0C3] font-medium">3-6 Months</td>
+                        <td className="p-2 border border-[#D7D0C3]">18 - 19</td>
+                        <td className="p-2 border border-[#D7D0C3]">14 - 15</td>
+                        <td className="p-2 border border-[#D7D0C3]">13 - 14</td>
                       </tr>
                       <tr>
-                        <td className="p-2 border border-[#D8C9B6] font-medium">2 Years</td>
-                        <td className="p-2 border border-[#D8C9B6]">22 - 23</td>
-                        <td className="p-2 border border-[#D8C9B6]">19 - 20</td>
-                        <td className="p-2 border border-[#D8C9B6]">18 - 19</td>
+                        <td className="p-2 border border-[#D7D0C3] font-medium">6-12 Months</td>
+                        <td className="p-2 border border-[#D7D0C3]">19 - 20</td>
+                        <td className="p-2 border border-[#D7D0C3]">15 - 16</td>
+                        <td className="p-2 border border-[#D7D0C3]">14 - 15</td>
                       </tr>
-                      <tr className="bg-[#FAF7F2]">
-                        <td className="p-2 border border-[#D8C9B6] font-medium">2-3 Years</td>
-                        <td className="p-2 border border-[#D8C9B6]">23 - 24</td>
-                        <td className="p-2 border border-[#D8C9B6]">21 - 22</td>
-                        <td className="p-2 border border-[#D8C9B6]">20 - 21</td>
-                      </tr>
-                      <tr>
-                        <td className="p-2 border border-[#D8C9B6] font-medium">3-4 Years</td>
-                        <td className="p-2 border border-[#D8C9B6]">24 - 25</td>
-                        <td className="p-2 border border-[#D8C9B6]">23 - 24</td>
-                        <td className="p-2 border border-[#D8C9B6]">22 - 23</td>
-                      </tr>
-                      <tr className="bg-[#FAF7F2]">
-                        <td className="p-2 border border-[#D8C9B6] font-medium">4-5 Years</td>
-                        <td className="p-2 border border-[#D8C9B6]">25 - 26</td>
-                        <td className="p-2 border border-[#D8C9B6]">25 - 26</td>
-                        <td className="p-2 border border-[#D8C9B6]">24 - 25</td>
+                      <tr className="bg-[#F4F0E8]">
+                        <td className="p-2 border border-[#D7D0C3] font-medium">1 Year</td>
+                        <td className="p-2 border border-[#D7D0C3]">20 - 21</td>
+                        <td className="p-2 border border-[#D7D0C3]">17 - 18</td>
+                        <td className="p-2 border border-[#D7D0C3]">16 - 17</td>
                       </tr>
                       <tr>
-                        <td className="p-2 border border-[#D8C9B6] font-medium">5-6 Years</td>
-                        <td className="p-2 border border-[#D8C9B6]">26 - 27</td>
-                        <td className="p-2 border border-[#D8C9B6]">27 - 28</td>
-                        <td className="p-2 border border-[#D8C9B6]">26 - 27</td>
+                        <td className="p-2 border border-[#D7D0C3] font-medium">2 Years</td>
+                        <td className="p-2 border border-[#D7D0C3]">22 - 23</td>
+                        <td className="p-2 border border-[#D7D0C3]">19 - 20</td>
+                        <td className="p-2 border border-[#D7D0C3]">18 - 19</td>
                       </tr>
-                      <tr className="bg-[#FAF7F2]">
-                        <td className="p-2 border border-[#D8C9B6] font-medium">7-8 Years</td>
-                        <td className="p-2 border border-[#D8C9B6]">28 - 29</td>
-                        <td className="p-2 border border-[#D8C9B6]">29 - 30</td>
-                        <td className="p-2 border border-[#D8C9B6]">28 - 29</td>
-                      </tr>
-                      <tr>
-                        <td className="p-2 border border-[#D8C9B6] font-medium">9-10 Years</td>
-                        <td className="p-2 border border-[#D8C9B6]">30 - 31</td>
-                        <td className="p-2 border border-[#D8C9B6]">32 - 33</td>
-                        <td className="p-2 border border-[#D8C9B6]">31 - 32</td>
-                      </tr>
-                      <tr className="bg-[#FAF7F2]">
-                        <td className="p-2 border border-[#D8C9B6] font-medium">11-12 Years</td>
-                        <td className="p-2 border border-[#D8C9B6]">32 - 33</td>
-                        <td className="p-2 border border-[#D8C9B6]">34 - 35</td>
-                        <td className="p-2 border border-[#D8C9B6]">33 - 34</td>
+                      <tr className="bg-[#F4F0E8]">
+                        <td className="p-2 border border-[#D7D0C3] font-medium">2-3 Years</td>
+                        <td className="p-2 border border-[#D7D0C3]">23 - 24</td>
+                        <td className="p-2 border border-[#D7D0C3]">21 - 22</td>
+                        <td className="p-2 border border-[#D7D0C3]">20 - 21</td>
                       </tr>
                       <tr>
-                        <td className="p-2 border border-[#D8C9B6] font-medium">Extra Large (Teen)</td>
-                        <td className="p-2 border border-[#D8C9B6]">34 - 36</td>
-                        <td className="p-2 border border-[#D8C9B6]">36 - 38</td>
-                        <td className="p-2 border border-[#D8C9B6]">35 - 37</td>
+                        <td className="p-2 border border-[#D7D0C3] font-medium">3-4 Years</td>
+                        <td className="p-2 border border-[#D7D0C3]">24 - 25</td>
+                        <td className="p-2 border border-[#D7D0C3]">23 - 24</td>
+                        <td className="p-2 border border-[#D7D0C3]">22 - 23</td>
+                      </tr>
+                      <tr className="bg-[#F4F0E8]">
+                        <td className="p-2 border border-[#D7D0C3] font-medium">4-5 Years</td>
+                        <td className="p-2 border border-[#D7D0C3]">25 - 26</td>
+                        <td className="p-2 border border-[#D7D0C3]">25 - 26</td>
+                        <td className="p-2 border border-[#D7D0C3]">24 - 25</td>
+                      </tr>
+                      <tr>
+                        <td className="p-2 border border-[#D7D0C3] font-medium">5-6 Years</td>
+                        <td className="p-2 border border-[#D7D0C3]">26 - 27</td>
+                        <td className="p-2 border border-[#D7D0C3]">27 - 28</td>
+                        <td className="p-2 border border-[#D7D0C3]">26 - 27</td>
+                      </tr>
+                      <tr className="bg-[#F4F0E8]">
+                        <td className="p-2 border border-[#D7D0C3] font-medium">7-8 Years</td>
+                        <td className="p-2 border border-[#D7D0C3]">28 - 29</td>
+                        <td className="p-2 border border-[#D7D0C3]">29 - 30</td>
+                        <td className="p-2 border border-[#D7D0C3]">28 - 29</td>
+                      </tr>
+                      <tr>
+                        <td className="p-2 border border-[#D7D0C3] font-medium">9-10 Years</td>
+                        <td className="p-2 border border-[#D7D0C3]">30 - 31</td>
+                        <td className="p-2 border border-[#D7D0C3]">32 - 33</td>
+                        <td className="p-2 border border-[#D7D0C3]">31 - 32</td>
+                      </tr>
+                      <tr className="bg-[#F4F0E8]">
+                        <td className="p-2 border border-[#D7D0C3] font-medium">11-12 Years</td>
+                        <td className="p-2 border border-[#D7D0C3]">32 - 33</td>
+                        <td className="p-2 border border-[#D7D0C3]">34 - 35</td>
+                        <td className="p-2 border border-[#D7D0C3]">33 - 34</td>
+                      </tr>
+                      <tr>
+                        <td className="p-2 border border-[#D7D0C3] font-medium">Extra Large (Teen)</td>
+                        <td className="p-2 border border-[#D7D0C3]">34 - 36</td>
+                        <td className="p-2 border border-[#D7D0C3]">36 - 38</td>
+                        <td className="p-2 border border-[#D7D0C3]">35 - 37</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
 
-                <div className="p-3 bg-[#F2EAE0] border border-[#907553]/30">
-                  <p className="text-[11px] text-[#3A2E21]">
+                <div className="p-3 bg-[#F4F0E8] border border-[#B89B68]/30">
+                  <p className="text-[11px] text-[#344354]">
                     <strong>Custom Tailored Sizing:</strong> Select &quot;Customized Size&quot; and enter your child&apos;s height, chest, or length to receive a tailor-made fit without additional charges.
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="space-y-4 text-xs font-sans text-[#211A12]">
-                <p className="text-[#3A2E21]/80">
+              <div className="space-y-4 text-xs font-sans text-[#17212D]">
+                <p className="text-[#344354]/80">
                   Standard women sizing in inches. Custom tailored orders available on request.
                 </p>
-                <table className="w-full border-collapse border border-[#D8C9B6] text-center text-xs">
+                <table className="w-full border-collapse border border-[#D7D0C3] text-center text-xs">
                   <thead>
-                    <tr className="bg-[#F2EAE0] text-[#151007]">
-                      <th className="p-2 border border-[#D8C9B6]">Size</th>
-                      <th className="p-2 border border-[#D8C9B6]">Chest</th>
-                      <th className="p-2 border border-[#D8C9B6]">Waist</th>
-                      <th className="p-2 border border-[#D8C9B6]">Hips</th>
-                      <th className="p-2 border border-[#D8C9B6]">Shirt Length</th>
+                    <tr className="bg-[#F4F0E8] text-[#17212D]">
+                      <th className="p-2 border border-[#D7D0C3]">Size</th>
+                      <th className="p-2 border border-[#D7D0C3]">Chest</th>
+                      <th className="p-2 border border-[#D7D0C3]">Waist</th>
+                      <th className="p-2 border border-[#D7D0C3]">Hips</th>
+                      <th className="p-2 border border-[#D7D0C3]">Shirt Length</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td className="p-2 border border-[#D8C9B6] font-medium">Small (S)</td>
-                      <td className="p-2 border border-[#D8C9B6]">38</td>
-                      <td className="p-2 border border-[#D8C9B6]">34</td>
-                      <td className="p-2 border border-[#D8C9B6]">40</td>
-                      <td className="p-2 border border-[#D8C9B6]">38</td>
+                      <td className="p-2 border border-[#D7D0C3] font-medium">Small (S)</td>
+                      <td className="p-2 border border-[#D7D0C3]">38</td>
+                      <td className="p-2 border border-[#D7D0C3]">34</td>
+                      <td className="p-2 border border-[#D7D0C3]">40</td>
+                      <td className="p-2 border border-[#D7D0C3]">38</td>
                     </tr>
-                    <tr className="bg-[#FAF7F2]">
-                      <td className="p-2 border border-[#D8C9B6] font-medium">Medium (M)</td>
-                      <td className="p-2 border border-[#D8C9B6]">41</td>
-                      <td className="p-2 border border-[#D8C9B6]">37</td>
-                      <td className="p-2 border border-[#D8C9B6]">43</td>
-                      <td className="p-2 border border-[#D8C9B6]">39</td>
+                    <tr className="bg-[#F4F0E8]">
+                      <td className="p-2 border border-[#D7D0C3] font-medium">Medium (M)</td>
+                      <td className="p-2 border border-[#D7D0C3]">41</td>
+                      <td className="p-2 border border-[#D7D0C3]">37</td>
+                      <td className="p-2 border border-[#D7D0C3]">43</td>
+                      <td className="p-2 border border-[#D7D0C3]">39</td>
                     </tr>
                     <tr>
-                      <td className="p-2 border border-[#D8C9B6] font-medium">Large (L)</td>
-                      <td className="p-2 border border-[#D8C9B6]">44</td>
-                      <td className="p-2 border border-[#D8C9B6]">40</td>
-                      <td className="p-2 border border-[#D8C9B6]">46</td>
-                      <td className="p-2 border border-[#D8C9B6]">40</td>
+                      <td className="p-2 border border-[#D7D0C3] font-medium">Large (L)</td>
+                      <td className="p-2 border border-[#D7D0C3]">44</td>
+                      <td className="p-2 border border-[#D7D0C3]">40</td>
+                      <td className="p-2 border border-[#D7D0C3]">46</td>
+                      <td className="p-2 border border-[#D7D0C3]">40</td>
                     </tr>
-                    <tr className="bg-[#FAF7F2]">
-                      <td className="p-2 border border-[#D8C9B6] font-medium">Extra Large (XL)</td>
-                      <td className="p-2 border border-[#D8C9B6]">47</td>
-                      <td className="p-2 border border-[#D8C9B6]">43</td>
-                      <td className="p-2 border border-[#D8C9B6]">49</td>
-                      <td className="p-2 border border-[#D8C9B6]">41</td>
+                    <tr className="bg-[#F4F0E8]">
+                      <td className="p-2 border border-[#D7D0C3] font-medium">Extra Large (XL)</td>
+                      <td className="p-2 border border-[#D7D0C3]">47</td>
+                      <td className="p-2 border border-[#D7D0C3]">43</td>
+                      <td className="p-2 border border-[#D7D0C3]">49</td>
+                      <td className="p-2 border border-[#D7D0C3]">41</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1231,7 +1231,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               <button
                 type="button"
                 onClick={() => setShowSizeModal(false)}
-                className="px-6 py-2.5 bg-[#151007] text-[#FAF7F2] text-xs uppercase tracking-widest font-sans cursor-pointer"
+                className="px-6 py-2.5 bg-[#17212D] text-[#F4F0E8] text-xs uppercase tracking-widest font-sans cursor-pointer"
               >
                 Got It
               </button>
@@ -1250,11 +1250,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           {/* Lightbox Header */}
           <div className="flex items-center justify-between text-white border-b border-white/10 pb-3">
             <div>
-              <p className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#D8C9B6]">
+              <p className="text-[10px] uppercase font-sans tracking-[0.2em] text-[#D7D0C3]">
                 HIGH-RESOLUTION ZOOM VIEW
               </p>
               <h4
-                className="text-lg sm:text-xl font-serif text-[#FAF7F2]"
+                className="text-lg sm:text-xl font-serif text-[#F4F0E8]"
                 style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
               >
                 {product.name}
@@ -1272,7 +1272,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   onClick={() => setLightboxZoom(1)}
                   className={`px-3 py-1.5 transition-colors cursor-pointer ${
                     lightboxZoom === 1
-                      ? "bg-[#907553] text-[#FAF7F2] font-semibold"
+                      ? "bg-[#B89B68] text-[#F4F0E8] font-semibold"
                       : "text-white/70 hover:bg-white/10"
                   }`}
                 >
@@ -1283,7 +1283,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   onClick={() => setLightboxZoom(2)}
                   className={`px-3 py-1.5 transition-colors cursor-pointer ${
                     lightboxZoom === 2
-                      ? "bg-[#907553] text-[#FAF7F2] font-semibold"
+                      ? "bg-[#B89B68] text-[#F4F0E8] font-semibold"
                       : "text-white/70 hover:bg-white/10"
                   }`}
                 >
@@ -1294,7 +1294,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   onClick={() => setLightboxZoom(3)}
                   className={`px-3 py-1.5 transition-colors cursor-pointer ${
                     lightboxZoom === 3
-                      ? "bg-[#907553] text-[#FAF7F2] font-semibold"
+                      ? "bg-[#B89B68] text-[#F4F0E8] font-semibold"
                       : "text-white/70 hover:bg-white/10"
                   }`}
                 >
@@ -1329,7 +1329,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     prev > 0 ? prev - 1 : product.images.length - 1
                   );
                 }}
-                className="absolute left-2 sm:left-6 z-20 p-3 bg-black/60 hover:bg-[#907553] text-white rounded-full transition-colors cursor-pointer border border-white/20 shadow-lg"
+                className="absolute left-2 sm:left-6 z-20 p-3 bg-black/60 hover:bg-[#B89B68] text-white rounded-full transition-colors cursor-pointer border border-white/20 shadow-lg"
                 title="Previous Photograph"
               >
                 <ChevronLeft size={22} />
@@ -1369,7 +1369,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     prev < product.images.length - 1 ? prev + 1 : 0
                   );
                 }}
-                className="absolute right-2 sm:right-6 z-20 p-3 bg-black/60 hover:bg-[#907553] text-white rounded-full transition-colors cursor-pointer border border-white/20 shadow-lg"
+                className="absolute right-2 sm:right-6 z-20 p-3 bg-black/60 hover:bg-[#B89B68] text-white rounded-full transition-colors cursor-pointer border border-white/20 shadow-lg"
                 title="Next Photograph"
               >
                 <ChevronRight size={22} />
@@ -1389,7 +1389,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 }}
                 className={`relative w-12 h-16 sm:w-14 sm:h-18 rounded-none overflow-hidden transition-all cursor-pointer border ${
                   activeImageIndex === idx
-                    ? "border-[#907553] ring-2 ring-[#907553] scale-105 opacity-100"
+                    ? "border-[#B89B68] ring-2 ring-[#B89B68] scale-105 opacity-100"
                     : "border-white/20 opacity-40 hover:opacity-100"
                 }`}
               >

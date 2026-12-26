@@ -50,7 +50,7 @@ export const ProductSection: React.FC<ProductSectionProps> = ({
   };
 
   return (
-    <section id={id} className={`py-12 sm:py-16 bg-[#FAF7F2] ${className}`}>
+    <section id={id} className={`py-12 sm:py-16 bg-[#F4F0E8] ${className}`}>
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Section Header with Carousel Controls */}
         <SectionHeading

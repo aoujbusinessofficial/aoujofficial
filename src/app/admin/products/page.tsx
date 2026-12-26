@@ -351,13 +351,13 @@ export default function AdminProductsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D8C9B6] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D7D0C3] pb-5">
         <div>
-          <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#907553] font-semibold mb-1">
+          <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#B89B68] font-semibold mb-1">
             CATALOG &amp; MERCHANDISING
           </p>
           <h1
-            className="text-3xl sm:text-4xl text-[#151007] font-normal uppercase tracking-wide"
+            className="text-3xl sm:text-4xl text-[#17212D] font-normal uppercase tracking-wide"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             Product Management
@@ -370,7 +370,7 @@ export default function AdminProductsPage() {
             resetForm();
             setShowAddModal(true);
           }}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#151007] text-[#FAF7F2] hover:text-[#FAF7F2] text-xs font-sans uppercase tracking-widest hover:bg-[#3A2E21] transition-all cursor-pointer shadow-sm"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#17212D] text-[#F4F0E8] hover:text-[#F4F0E8] text-xs font-sans uppercase tracking-widest hover:bg-[#344354] transition-all cursor-pointer shadow-sm"
         >
           <Plus size={15} />
           <span>Add New Product</span>
@@ -378,7 +378,7 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#FAF7F2] border border-[#D8C9B6] p-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#F4F0E8] border border-[#D7D0C3] p-4">
         {/* Category Filter */}
         <div className="flex items-center gap-2">
           {[
@@ -393,8 +393,8 @@ export default function AdminProductsPage() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3 py-1.5 text-xs font-sans uppercase tracking-wider transition-all cursor-pointer border ${
                 selectedCategory === cat.id
-                  ? "bg-[#151007] text-[#FAF7F2] border-[#151007]"
-                  : "bg-[#F7F1E8] text-[#3A2E21] border-[#D8C9B6] hover:border-[#907553]"
+                  ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D]"
+                  : "bg-[#F4F0E8] text-[#344354] border-[#D7D0C3] hover:border-[#B89B68]"
               }`}
             >
               {cat.label}
@@ -404,35 +404,35 @@ export default function AdminProductsPage() {
 
         {/* Search */}
         <div className="relative min-w-[240px]">
-          <Search size={14} className="absolute left-3 top-3 text-[#3A2E21]/50" />
+          <Search size={14} className="absolute left-3 top-3 text-[#344354]/50" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by title, SKU, fabric..."
-            className="w-full bg-[#FAF7F2] border border-[#D8C9B6] py-2 pl-9 pr-3 text-xs font-sans text-[#151007] focus:outline-none focus:border-[#907553]"
+            className="w-full bg-[#F4F0E8] border border-[#D7D0C3] py-2 pl-9 pr-3 text-xs font-sans text-[#17212D] focus:outline-none focus:border-[#B89B68]"
           />
         </div>
       </div>
 
       {/* Products Grid / Table */}
-      <div className="bg-[#FAF7F2] border border-[#D8C9B6] overflow-hidden">
+      <div className="bg-[#F4F0E8] border border-[#D7D0C3] overflow-hidden">
         {isLoading ? (
-          <div className="py-16 text-center text-xs font-sans text-[#3A2E21]/70">
+          <div className="py-16 text-center text-xs font-sans text-[#344354]/70">
             Loading products from database...
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="py-16 text-center space-y-2">
-            <Package size={32} className="mx-auto text-[#907553]" strokeWidth={1.5} />
-            <p className="text-sm font-sans font-medium text-[#151007]">No Products Found</p>
-            <p className="text-xs font-sans text-[#3A2E21]/70">
+            <Package size={32} className="mx-auto text-[#B89B68]" strokeWidth={1.5} />
+            <p className="text-sm font-sans font-medium text-[#17212D]">No Products Found</p>
+            <p className="text-xs font-sans text-[#344354]/70">
               Click &quot;Add New Product&quot; to publish your first design.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
-              <thead className="bg-[#F7F1E8] border-b border-[#D8C9B6] text-[10px] uppercase tracking-wider text-[#3A2E21]">
+              <thead className="bg-[#F4F0E8] border-b border-[#D7D0C3] text-[10px] uppercase tracking-wider text-[#344354]">
                 <tr>
                   <th className="py-3 px-4">Item</th>
                   <th className="py-3 px-4">Category</th>
@@ -443,12 +443,12 @@ export default function AdminProductsPage() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D8C9B6]/40">
+              <tbody className="divide-y divide-[#D7D0C3]/40">
                 {filteredProducts.map((p) => (
-                  <tr key={p.id} className="hover:bg-[#F2EAE0]/50 transition-colors">
+                  <tr key={p.id} className="hover:bg-[#F4F0E8]/50 transition-colors">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="relative w-12 h-14 bg-[#D8C9B6] border border-[#D8C9B6] shrink-0 overflow-hidden">
+                        <div className="relative w-12 h-14 bg-[#D7D0C3] border border-[#D7D0C3] shrink-0 overflow-hidden">
                           {p.images?.[0] ? (
                             <Image
                               src={p.images[0]}
@@ -457,19 +457,19 @@ export default function AdminProductsPage() {
                               className="object-cover"
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[9px] text-[#3A2E21]">
+                            <div className="w-full h-full flex items-center justify-center text-[9px] text-[#344354]">
                               No img
                             </div>
                           )}
                         </div>
                         <div>
-                          <p className="font-semibold text-[#151007] text-[13px]">{p.name}</p>
-                          <p className="text-[10px] font-mono text-[#907553]">{p.sku}</p>
+                          <p className="font-semibold text-[#17212D] text-[13px]">{p.name}</p>
+                          <p className="text-[10px] font-mono text-[#B89B68]">{p.sku}</p>
                         </div>
                       </div>
                     </td>
 
-                    <td className="py-3 px-4 uppercase text-[11px] font-medium text-[#3A2E21]">
+                    <td className="py-3 px-4 uppercase text-[11px] font-medium text-[#344354]">
                       {p.categorySlug}
                     </td>
 
@@ -477,22 +477,22 @@ export default function AdminProductsPage() {
                       {p.saleDiscountPercent && p.saleDiscountPercent > 0 ? (
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <p className="font-bold text-[#151007]">
+                            <p className="font-bold text-[#17212D]">
                               {formatPrice(Math.round(p.price * (1 - p.saleDiscountPercent / 100)))}
                             </p>
                             <span className="px-1 py-0.2 text-[9px] font-bold bg-red-100 text-red-800 border border-red-200">
                               {p.saleDiscountPercent}% OFF
                             </span>
                           </div>
-                          <p className="text-[10px] text-[#3A2E21]/60 line-through">
+                          <p className="text-[10px] text-[#344354]/60 line-through">
                             {formatPrice(p.price)}
                           </p>
                         </div>
                       ) : (
                         <div>
-                          <p className="font-semibold text-[#151007]">{formatPrice(p.price)}</p>
+                          <p className="font-semibold text-[#17212D]">{formatPrice(p.price)}</p>
                           {p.compareAtPrice && (
-                            <p className="text-[10px] text-[#3A2E21]/60 line-through">
+                            <p className="text-[10px] text-[#344354]/60 line-through">
                               {formatPrice(p.compareAtPrice)}
                             </p>
                           )}
@@ -508,7 +508,7 @@ export default function AdminProductsPage() {
                               ? "text-red-700 bg-red-50 px-1.5 py-0.5 border border-red-200 text-[10px] uppercase tracking-wider"
                               : p.stock < 10
                               ? "text-amber-800"
-                              : "text-[#151007]"
+                              : "text-[#17212D]"
                           }`}
                         >
                           {p.stock <= 0 ? "Out of Stock" : `${p.stock} units`}
@@ -542,7 +542,7 @@ export default function AdminProductsPage() {
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold border transition-all cursor-pointer ${
                           p.isOnSale
                             ? "bg-red-50 text-red-700 border-red-300"
-                            : "bg-[#F7F1E8] text-[#3A2E21]/70 border-[#D8C9B6]"
+                            : "bg-[#F4F0E8] text-[#344354]/70 border-[#D7D0C3]"
                         }`}
                         title="Click to toggle sale on/off"
                       >
@@ -554,12 +554,12 @@ export default function AdminProductsPage() {
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-1">
                         {p.isNewArrival && (
-                          <span className="px-1.5 py-0.5 bg-[#FAF7F2] border border-[#D8C9B6] text-[9px] uppercase tracking-wider font-medium text-[#151007]">
+                          <span className="px-1.5 py-0.5 bg-[#F4F0E8] border border-[#D7D0C3] text-[9px] uppercase tracking-wider font-medium text-[#17212D]">
                             NEW
                           </span>
                         )}
                         {p.isBestSeller && (
-                          <span className="px-1.5 py-0.5 bg-[#907553]/15 text-[#907553] text-[9px] uppercase tracking-wider font-medium">
+                          <span className="px-1.5 py-0.5 bg-[#B89B68]/15 text-[#B89B68] text-[9px] uppercase tracking-wider font-medium">
                             BEST
                           </span>
                         )}
@@ -571,7 +571,7 @@ export default function AdminProductsPage() {
                         <button
                           type="button"
                           onClick={() => openEditModal(p)}
-                          className="p-1.5 text-[#151007] hover:text-[#907553] hover:bg-[#FAF7F2] border border-[#D8C9B6] cursor-pointer"
+                          className="p-1.5 text-[#17212D] hover:text-[#B89B68] hover:bg-[#F4F0E8] border border-[#D7D0C3] cursor-pointer"
                           title="Edit Product"
                         >
                           <Edit2 size={13} />
@@ -597,14 +597,14 @@ export default function AdminProductsPage() {
       {/* ADD / EDIT PRODUCT MODAL */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#FAF7F2] max-w-2xl w-full p-6 sm:p-8 border border-[#D8C9B6] shadow-2xl max-h-[90vh] overflow-y-auto space-y-6">
-            <div className="flex items-center justify-between border-b border-[#D8C9B6] pb-4">
+          <div className="bg-[#F4F0E8] max-w-2xl w-full p-6 sm:p-8 border border-[#D7D0C3] shadow-2xl max-h-[90vh] overflow-y-auto space-y-6">
+            <div className="flex items-center justify-between border-b border-[#D7D0C3] pb-4">
               <div>
-                <p className="text-[10px] uppercase font-sans tracking-widest text-[#907553]">
+                <p className="text-[10px] uppercase font-sans tracking-widest text-[#B89B68]">
                   ATELIER MERCHANDISE
                 </p>
                 <h3
-                  className="text-2xl font-serif text-[#151007]"
+                  className="text-2xl font-serif text-[#17212D]"
                   style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
                 >
                   {editingProduct ? `Edit ${editingProduct.name}` : "Create New Product"}
@@ -616,7 +616,7 @@ export default function AdminProductsPage() {
                   setShowAddModal(false);
                   resetForm();
                 }}
-                className="p-1.5 text-[#3A2E21] hover:text-[#151007] cursor-pointer"
+                className="p-1.5 text-[#344354] hover:text-[#17212D] cursor-pointer"
               >
                 <X size={20} />
               </button>
@@ -638,7 +638,7 @@ export default function AdminProductsPage() {
             <form onSubmit={handleSaveProduct} className="space-y-4 text-xs font-sans">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                     Product Title *
                   </label>
                   <input
@@ -647,12 +647,12 @@ export default function AdminProductsPage() {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Embroidered Organza Suit"
                     required
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 focus:outline-none focus:border-[#907553]"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 focus:outline-none focus:border-[#B89B68]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                     SKU Code *
                   </label>
                   <input
@@ -661,14 +661,14 @@ export default function AdminProductsPage() {
                     onChange={(e) => setSku(e.target.value)}
                     placeholder="e.g. AOUJ-W-05"
                     required
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 focus:outline-none focus:border-[#907553]"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 focus:outline-none focus:border-[#B89B68]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                     Category *
                   </label>
                   <select
@@ -687,7 +687,7 @@ export default function AdminProductsPage() {
                         return updated;
                       });
                     }}
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 focus:outline-none focus:border-[#907553]"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 focus:outline-none focus:border-[#B89B68]"
                   >
                     <option value="women">Women Collection</option>
                     <option value="girls">Girls Collection</option>
@@ -696,7 +696,7 @@ export default function AdminProductsPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                     Price (PKR) *
                   </label>
                   <input
@@ -704,26 +704,26 @@ export default function AdminProductsPage() {
                     value={price}
                     onChange={(e) => setPrice(Number(e.target.value))}
                     required
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 focus:outline-none focus:border-[#907553]"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 focus:outline-none focus:border-[#B89B68]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                     Original / Compare Price
                   </label>
                   <input
                     type="number"
                     value={compareAtPrice}
                     onChange={(e) => setCompareAtPrice(Number(e.target.value))}
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 focus:outline-none focus:border-[#907553]"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 focus:outline-none focus:border-[#B89B68]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                     Fabric Type
                   </label>
                   <input
@@ -731,31 +731,31 @@ export default function AdminProductsPage() {
                     value={fabric}
                     onChange={(e) => setFabric(e.target.value)}
                     placeholder="e.g. Pure Organic Combed Lawn"
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 focus:outline-none focus:border-[#907553]"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 focus:outline-none focus:border-[#B89B68]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                     Total Stock Quantity (Auto-Calculated)
                   </label>
                   <input
                     type="number"
                     value={stock}
                     onChange={(e) => setStock(Number(e.target.value))}
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2 focus:outline-none focus:border-[#907553]"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2 focus:outline-none focus:border-[#B89B68]"
                   />
                 </div>
               </div>
 
               {/* Size-Wise Inventory & Stock Management */}
-              <div className="space-y-3 pt-2 border-t border-[#D8C9B6]/60">
+              <div className="space-y-3 pt-2 border-t border-[#D7D0C3]/60">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-semibold">
+                    <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-semibold">
                       Size-Wise Stock Quantity &amp; Availability
                     </label>
-                    <p className="text-[11px] text-[#3A2E21]/70">
+                    <p className="text-[11px] text-[#344354]/70">
                       Specify stock per size. Setting quantity to 0 will mark that size as &quot;OUT OF STOCK&quot; on the website.
                     </p>
                   </div>
@@ -771,7 +771,7 @@ export default function AdminProductsPage() {
                         setSizeInventory(updated);
                         setStock(available.length * 10);
                       }}
-                      className="text-[10px] uppercase font-sans font-medium px-2 py-1 bg-[#F2EAE0] border border-[#D8C9B6] text-[#907553] hover:border-[#907553] cursor-pointer"
+                      className="text-[10px] uppercase font-sans font-medium px-2 py-1 bg-[#F4F0E8] border border-[#D7D0C3] text-[#B89B68] hover:border-[#B89B68] cursor-pointer"
                     >
                       Set 10 Each
                     </button>
@@ -793,7 +793,7 @@ export default function AdminProductsPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-[#F7F1E8] p-3 border border-[#D8C9B6] max-h-56 overflow-y-auto">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-[#F4F0E8] p-3 border border-[#D7D0C3] max-h-56 overflow-y-auto">
                   {getAvailableSizesForCategory(categorySlug).map((sz) => {
                     const currentQty = sizeInventory[sz] ?? 5;
                     const isOos = currentQty <= 0;
@@ -803,11 +803,11 @@ export default function AdminProductsPage() {
                         className={`flex items-center justify-between p-2 border transition-colors ${
                           isOos
                             ? "bg-red-50/70 border-red-300"
-                            : "bg-[#FAF7F2] border-[#D8C9B6]"
+                            : "bg-[#F4F0E8] border-[#D7D0C3]"
                         }`}
                       >
                         <div className="flex-1 mr-2 min-w-0">
-                          <p className="text-xs font-sans font-medium text-[#151007] truncate">
+                          <p className="text-xs font-sans font-medium text-[#17212D] truncate">
                             {sz}
                           </p>
                           <span
@@ -831,7 +831,7 @@ export default function AdminProductsPage() {
                               const total = Object.values(updated).reduce((acc, c) => acc + (c || 0), 0);
                               setStock(total);
                             }}
-                            className="w-16 bg-[#FAF7F2] border border-[#D8C9B6] p-1 text-xs text-center font-mono focus:outline-none focus:border-[#907553]"
+                            className="w-16 bg-[#F4F0E8] border border-[#D7D0C3] p-1 text-xs text-center font-mono focus:outline-none focus:border-[#B89B68]"
                           />
                           <button
                             type="button"
@@ -859,7 +859,7 @@ export default function AdminProductsPage() {
 
               {/* Product Description */}
               <div className="space-y-1">
-                <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                   Product Description
                 </label>
                 <textarea
@@ -867,24 +867,24 @@ export default function AdminProductsPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Enter detailed description of the outfit, embroidery craftsmanship, fabric feel, styling recommendations, and wash care..."
-                  className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 text-xs font-sans text-[#151007] placeholder-[#3A2E21]/50 focus:outline-none focus:border-[#907553] leading-relaxed"
+                  className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 text-xs font-sans text-[#17212D] placeholder-[#344354]/50 focus:outline-none focus:border-[#B89B68] leading-relaxed"
                 />
               </div>
 
               {/* Product Images Manager (Up to 7 Images) */}
-              <div className="space-y-3 pt-2 border-t border-[#D8C9B6]/60">
+              <div className="space-y-3 pt-2 border-t border-[#D7D0C3]/60">
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-semibold">
+                    <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-semibold">
                       Product Images (Max 7 Photos) *
                     </label>
-                    <p className="text-[11px] text-[#3A2E21]/70">
+                    <p className="text-[11px] text-[#344354]/70">
                       First image is the primary cover. Upload up to 7 photos showcasing fabric, cuts, &amp; details.
                     </p>
                   </div>
                   <span className={`text-xs font-semibold px-2.5 py-0.5 border ${
                     images.length > 0
-                      ? "bg-[#F7F1E8] text-[#907553] border-[#907553]"
+                      ? "bg-[#F4F0E8] text-[#B89B68] border-[#B89B68]"
                       : "bg-red-50 text-red-700 border-red-300"
                   }`}>
                     {images.length} / 7 Uploaded
@@ -896,7 +896,7 @@ export default function AdminProductsPage() {
                   <label className={`inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-sans font-medium uppercase tracking-wider transition-all cursor-pointer border ${
                     images.length >= 7
                       ? "bg-gray-100 text-gray-400 border-gray-300 cursor-not-allowed"
-                      : "bg-[#151007] text-[#FAF7F2] border-[#151007] hover:bg-[#907553]"
+                      : "bg-[#17212D] text-[#F4F0E8] border-[#17212D] hover:bg-[#B89B68]"
                   }`}>
                     <Upload size={14} />
                     <span>{isUploadingImages ? "Processing..." : "Upload Photos"}</span>
@@ -917,13 +917,13 @@ export default function AdminProductsPage() {
                       onChange={(e) => setNewImageUrl(e.target.value)}
                       placeholder="Or paste image URL (https://...)"
                       disabled={images.length >= 7}
-                      className="flex-1 bg-[#FAF7F2] border border-[#D8C9B6] px-3 py-1.5 text-xs font-sans focus:outline-none focus:border-[#907553]"
+                      className="flex-1 bg-[#F4F0E8] border border-[#D7D0C3] px-3 py-1.5 text-xs font-sans focus:outline-none focus:border-[#B89B68]"
                     />
                     <button
                       type="button"
                       onClick={handleAddImageUrl}
                       disabled={!newImageUrl.trim() || images.length >= 7}
-                      className="px-3 py-1.5 text-xs font-sans bg-[#F7F1E8] border border-[#D8C9B6] text-[#151007] hover:bg-[#D8C9B6] disabled:opacity-50 cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-sans bg-[#F4F0E8] border border-[#D7D0C3] text-[#17212D] hover:bg-[#D7D0C3] disabled:opacity-50 cursor-pointer"
                     >
                       Add URL
                     </button>
@@ -935,10 +935,10 @@ export default function AdminProductsPage() {
                   {images.map((imgUrl, idx) => (
                     <div
                       key={idx}
-                      className={`group relative aspect-[3/4] bg-[#F2EAE0] border overflow-hidden transition-all ${
+                      className={`group relative aspect-[3/4] bg-[#F4F0E8] border overflow-hidden transition-all ${
                         idx === 0
-                          ? "border-[#907553] ring-1 ring-[#907553]"
-                          : "border-[#D8C9B6] hover:border-[#907553]"
+                          ? "border-[#B89B68] ring-1 ring-[#B89B68]"
+                          : "border-[#D7D0C3] hover:border-[#B89B68]"
                       }`}
                     >
                       <Image
@@ -951,7 +951,7 @@ export default function AdminProductsPage() {
 
                       {/* Primary Cover Badge */}
                       {idx === 0 && (
-                        <div className="absolute top-1 left-1 bg-[#907553] text-[#FAF7F2] text-[9px] font-sans font-bold uppercase tracking-wider px-1.5 py-0.5 shadow-sm">
+                        <div className="absolute top-1 left-1 bg-[#B89B68] text-[#F4F0E8] text-[9px] font-sans font-bold uppercase tracking-wider px-1.5 py-0.5 shadow-sm">
                           Cover
                         </div>
                       )}
@@ -964,7 +964,7 @@ export default function AdminProductsPage() {
                               type="button"
                               onClick={() => handleMakeCover(idx)}
                               title="Make Cover Image"
-                              className="p-1 hover:text-[#D8C9B6] bg-black/40 rounded cursor-pointer"
+                              className="p-1 hover:text-[#D7D0C3] bg-black/40 rounded cursor-pointer"
                             >
                               <Star size={12} />
                             </button>
@@ -986,7 +986,7 @@ export default function AdminProductsPage() {
                             type="button"
                             disabled={idx === 0}
                             onClick={() => handleMoveImage(idx, -1)}
-                            className="p-0.5 disabled:opacity-30 hover:text-[#D8C9B6] cursor-pointer"
+                            className="p-0.5 disabled:opacity-30 hover:text-[#D7D0C3] cursor-pointer"
                             title="Move Left"
                           >
                             <ArrowLeft size={11} />
@@ -996,7 +996,7 @@ export default function AdminProductsPage() {
                             type="button"
                             disabled={idx === images.length - 1}
                             onClick={() => handleMoveImage(idx, 1)}
-                            className="p-0.5 disabled:opacity-30 hover:text-[#D8C9B6] cursor-pointer"
+                            className="p-0.5 disabled:opacity-30 hover:text-[#D7D0C3] cursor-pointer"
                             title="Move Right"
                           >
                             <ArrowRight size={11} />
@@ -1010,7 +1010,7 @@ export default function AdminProductsPage() {
                   {Array.from({ length: Math.max(0, 7 - images.length) }).map((_, emptyIdx) => (
                     <div
                       key={`empty-${emptyIdx}`}
-                      className="aspect-[3/4] border border-dashed border-[#D8C9B6] bg-[#FAF7F2]/40 flex flex-col items-center justify-center p-2 text-center text-[#3A2E21]/40"
+                      className="aspect-[3/4] border border-dashed border-[#D7D0C3] bg-[#F4F0E8]/40 flex flex-col items-center justify-center p-2 text-center text-[#344354]/40"
                     >
                       <ImageIcon size={18} className="opacity-40 mb-1" />
                       <span className="text-[10px] font-sans">
@@ -1022,7 +1022,7 @@ export default function AdminProductsPage() {
               </div>
 
               {/* Sale & Custom Discount Percentage */}
-              <div className="space-y-3 p-3.5 bg-[#F7F1E8] border border-[#D8C9B6]">
+              <div className="space-y-3 p-3.5 bg-[#F4F0E8] border border-[#D7D0C3]">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <label className="flex items-center gap-2 cursor-pointer">
@@ -1035,7 +1035,7 @@ export default function AdminProductsPage() {
                           if (!checked) setSaleDiscountPercent(0);
                           else if (saleDiscountPercent === 0) setSaleDiscountPercent(20);
                         }}
-                        className="accent-[#907553] w-4 h-4"
+                        className="accent-[#B89B68] w-4 h-4"
                       />
                       <span className="font-semibold text-xs uppercase tracking-wider text-red-800">
                         Enable Sale / Discount On This Product
@@ -1049,9 +1049,9 @@ export default function AdminProductsPage() {
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#D8C9B6]/60">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#D7D0C3]/60">
                   <div className="space-y-1.5">
-                    <label className="block text-[10px] uppercase tracking-wider text-[#3A2E21] font-medium">
+                    <label className="block text-[10px] uppercase tracking-wider text-[#344354] font-medium">
                       Custom Discount Percentage (% OFF)
                     </label>
                     <div className="flex items-center gap-2">
@@ -1066,9 +1066,9 @@ export default function AdminProductsPage() {
                           setIsOnSale(val > 0);
                         }}
                         placeholder="e.g. 30 or 50"
-                        className="w-24 bg-[#FAF7F2] border border-[#D8C9B6] p-1.5 text-xs text-center font-bold focus:outline-none focus:border-[#907553]"
+                        className="w-24 bg-[#F4F0E8] border border-[#D7D0C3] p-1.5 text-xs text-center font-bold focus:outline-none focus:border-[#B89B68]"
                       />
-                      <span className="text-xs font-sans text-[#3A2E21] font-semibold">% OFF</span>
+                      <span className="text-xs font-sans text-[#344354] font-semibold">% OFF</span>
 
                       <div className="flex items-center gap-1 ml-auto">
                         {[15, 25, 30, 50].map((pct) => (
@@ -1081,8 +1081,8 @@ export default function AdminProductsPage() {
                             }}
                             className={`px-2 py-1 text-[10px] font-sans border cursor-pointer ${
                               saleDiscountPercent === pct
-                                ? "bg-[#907553] text-[#FAF7F2] border-[#907553] font-bold"
-                                : "bg-[#FAF7F2] text-[#3A2E21] border-[#D8C9B6] hover:border-[#907553]"
+                                ? "bg-[#B89B68] text-[#F4F0E8] border-[#B89B68] font-bold"
+                                : "bg-[#F4F0E8] text-[#344354] border-[#D7D0C3] hover:border-[#B89B68]"
                             }`}
                           >
                             {pct}%
@@ -1092,24 +1092,24 @@ export default function AdminProductsPage() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col justify-center text-xs font-sans p-2.5 bg-[#FAF7F2] border border-[#D8C9B6]">
+                  <div className="flex flex-col justify-center text-xs font-sans p-2.5 bg-[#F4F0E8] border border-[#D7D0C3]">
                     {price > 0 && saleDiscountPercent > 0 ? (
                       <div className="space-y-0.5">
-                        <p className="text-[10px] text-[#3A2E21]/70 uppercase tracking-wider">
+                        <p className="text-[10px] text-[#344354]/70 uppercase tracking-wider">
                           Live Price on Client Website:
                         </p>
                         <div className="flex items-baseline gap-2">
-                          <span className="text-base font-bold text-[#151007]">
+                          <span className="text-base font-bold text-[#17212D]">
                             Rs. {Math.round(price * (1 - saleDiscountPercent / 100)).toLocaleString()}
                           </span>
-                          <span className="text-xs line-through text-[#3A2E21]/60">
+                          <span className="text-xs line-through text-[#344354]/60">
                             Rs. {price.toLocaleString()}
                           </span>
                         </div>
                       </div>
                     ) : (
-                      <p className="text-[#3A2E21]/70 text-[11px]">
-                        Regular Price: <strong className="text-[#151007]">Rs. {(price || 0).toLocaleString()}</strong>
+                      <p className="text-[#344354]/70 text-[11px]">
+                        Regular Price: <strong className="text-[#17212D]">Rs. {(price || 0).toLocaleString()}</strong>
                       </p>
                     )}
                   </div>
@@ -1117,13 +1117,13 @@ export default function AdminProductsPage() {
               </div>
 
               {/* Other Badges */}
-              <div className="grid grid-cols-2 gap-3 p-3 bg-[#F7F1E8] border border-[#D8C9B6]">
+              <div className="grid grid-cols-2 gap-3 p-3 bg-[#F4F0E8] border border-[#D7D0C3]">
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isNewArrival}
                     onChange={(e) => setIsNewArrival(e.target.checked)}
-                    className="accent-[#151007]"
+                    className="accent-[#17212D]"
                   />
                   <span>New Arrival Badge</span>
                 </label>
@@ -1133,7 +1133,7 @@ export default function AdminProductsPage() {
                     type="checkbox"
                     checked={isBestSeller}
                     onChange={(e) => setIsBestSeller(e.target.checked)}
-                    className="accent-[#151007]"
+                    className="accent-[#17212D]"
                   />
                   <span>Best Seller Badge</span>
                 </label>
@@ -1143,7 +1143,7 @@ export default function AdminProductsPage() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 border border-[#D8C9B6] text-[#151007] hover:text-[#151007] hover:bg-[#F2EAE0] transition-colors cursor-pointer"
+                  className="px-4 py-2 border border-[#D7D0C3] text-[#17212D] hover:text-[#17212D] hover:bg-[#F4F0E8] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1159,15 +1159,15 @@ export default function AdminProductsPage() {
       {/* Delete Confirmation Modal */}
       {deleteConfirmId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#FAF7F2] max-w-sm w-full p-6 border border-red-300 shadow-2xl space-y-4">
+          <div className="bg-[#F4F0E8] max-w-sm w-full p-6 border border-red-300 shadow-2xl space-y-4">
             <div className="w-10 h-10 rounded-full bg-red-100 text-red-700 mx-auto flex items-center justify-center">
               <AlertTriangle size={20} />
             </div>
             <div className="text-center space-y-1">
-              <h4 className="text-lg font-serif font-medium text-[#151007]">
+              <h4 className="text-lg font-serif font-medium text-[#17212D]">
                 Delete Product?
               </h4>
-              <p className="text-xs font-sans text-[#3A2E21]/80">
+              <p className="text-xs font-sans text-[#344354]/80">
                 This item will be permanently removed from the storefront catalog and Supabase database.
               </p>
             </div>
@@ -1175,7 +1175,7 @@ export default function AdminProductsPage() {
               <button
                 type="button"
                 onClick={() => setDeleteConfirmId(null)}
-                className="px-4 py-2 border border-[#D8C9B6] text-xs font-sans text-[#151007] hover:text-[#151007] hover:bg-[#F2EAE0] transition-colors cursor-pointer"
+                className="px-4 py-2 border border-[#D7D0C3] text-xs font-sans text-[#17212D] hover:text-[#17212D] hover:bg-[#F4F0E8] transition-colors cursor-pointer"
               >
                 Cancel
               </button>

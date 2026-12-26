@@ -261,15 +261,15 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
   };
 
   return (
-    <section id="reviews" className="mt-16 sm:mt-24 pt-10 border-t border-[#D8C9B6] space-y-10">
+    <section id="reviews" className="mt-16 sm:mt-24 pt-10 border-t border-[#D7D0C3] space-y-10">
       {/* Section Title */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D8C9B6]/60 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D7D0C3]/60 pb-6">
         <div>
-          <p className="text-[11px] font-sans font-medium uppercase tracking-[0.22em] text-[#907553] mb-1">
+          <p className="text-[11px] font-sans font-medium uppercase tracking-[0.22em] text-[#B89B68] mb-1">
             VERIFIED EXPERIENCES
           </p>
           <h2
-            className="text-2xl sm:text-3xl text-[#151007] font-normal uppercase tracking-wide"
+            className="text-2xl sm:text-3xl text-[#17212D] font-normal uppercase tracking-wide"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             Client Reflections &amp; Reviews
@@ -279,7 +279,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
         <button
           type="button"
           onClick={() => setShowForm(!showForm)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#151007] text-[#FAF7F2] hover:text-[#FAF7F2] text-xs font-sans uppercase tracking-widest hover:bg-[#3A2E21] transition-all cursor-pointer self-start sm:self-auto shadow-sm"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#17212D] text-[#F4F0E8] hover:text-[#F4F0E8] text-xs font-sans uppercase tracking-widest hover:bg-[#344354] transition-all cursor-pointer self-start sm:self-auto shadow-sm"
         >
           <MessageSquarePlus size={15} />
           <span>{showForm ? "Cancel Review" : "Write a Review"}</span>
@@ -287,32 +287,32 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
       </div>
 
       {/* Ratings Summary Card */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 bg-[#F7F1E8]/70 border border-[#D8C9B6] p-6 sm:p-8">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 bg-[#F4F0E8]/70 border border-[#D7D0C3] p-6 sm:p-8">
         {/* Overall Score */}
-        <div className="md:col-span-4 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-[#D8C9B6]/60 pb-6 md:pb-0 md:pr-6">
+        <div className="md:col-span-4 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-[#D7D0C3]/60 pb-6 md:pb-0 md:pr-6">
           <span
-            className="text-5xl sm:text-6xl font-normal text-[#151007] font-serif"
+            className="text-5xl sm:text-6xl font-normal text-[#17212D] font-serif"
             style={{ fontFamily: "var(--font-cormorant), Georgia, serif" }}
           >
             {averageRating}
           </span>
-          <div className="flex items-center gap-1 my-2 text-[#907553]">
+          <div className="flex items-center gap-1 my-2 text-[#B89B68]">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star
                 key={i}
                 size={18}
                 className={
                   i < Math.round(Number(averageRating))
-                    ? "fill-[#907553] text-[#907553]"
-                    : "text-[#D8C9B6]"
+                    ? "fill-[#B89B68] text-[#B89B68]"
+                    : "text-[#D7D0C3]"
                 }
               />
             ))}
           </div>
-          <p className="text-xs font-sans text-[#3A2E21]/80">
-            Based on <strong className="text-[#151007]">{totalReviews} verified</strong> client reviews
+          <p className="text-xs font-sans text-[#344354]/80">
+            Based on <strong className="text-[#17212D]">{totalReviews} verified</strong> client reviews
           </p>
-          <span className="text-[10px] uppercase font-sans tracking-widest text-[#907553] mt-2 px-2.5 py-0.5 border border-[#907553]/40 bg-[#FAF7F2]">
+          <span className="text-[10px] uppercase font-sans tracking-widest text-[#B89B68] mt-2 px-2.5 py-0.5 border border-[#B89B68]/40 bg-[#F4F0E8]">
             100% Authentic Atelier Feedback
           </span>
         </div>
@@ -324,16 +324,16 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
             const percentage = totalReviews > 0 ? Math.round((count / totalReviews) * 100) : 0;
             return (
               <div key={star} className="flex items-center gap-3 text-xs font-sans">
-                <span className="w-12 text-[#151007] font-medium flex items-center gap-1">
-                  {star} <Star size={11} className="fill-[#907553] text-[#907553]" />
+                <span className="w-12 text-[#17212D] font-medium flex items-center gap-1">
+                  {star} <Star size={11} className="fill-[#B89B68] text-[#B89B68]" />
                 </span>
-                <div className="flex-1 h-2 bg-[#D8C9B6]/40 rounded-full overflow-hidden">
+                <div className="flex-1 h-2 bg-[#D7D0C3]/40 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#907553] transition-all duration-500"
+                    className="h-full bg-[#B89B68] transition-all duration-500"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
-                <span className="w-10 text-right text-[11px] font-mono text-[#3A2E21]/70">
+                <span className="w-10 text-right text-[11px] font-mono text-[#344354]/70">
                   {count}
                 </span>
               </div>
@@ -344,18 +344,18 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
 
       {/* Review Submission Form */}
       {showForm && (
-        <div className="bg-[#FAF7F2] border border-[#D8C9B6] p-6 sm:p-8 space-y-5 animate-fadeIn">
-          <div className="flex items-center justify-between border-b border-[#D8C9B6]/60 pb-3">
+        <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-6 sm:p-8 space-y-5 animate-fadeIn">
+          <div className="flex items-center justify-between border-b border-[#D7D0C3]/60 pb-3">
             <div className="flex items-center gap-2">
-              <Sparkles size={16} className="text-[#907553]" />
-              <h3 className="text-sm font-sans uppercase tracking-widest font-semibold text-[#151007]">
+              <Sparkles size={16} className="text-[#B89B68]" />
+              <h3 className="text-sm font-sans uppercase tracking-widest font-semibold text-[#17212D]">
                 Share Your Atelier Experience for {productName}
               </h3>
             </div>
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="text-[#3A2E21]/60 hover:text-[#151007] cursor-pointer"
+              className="text-[#344354]/60 hover:text-[#17212D] cursor-pointer"
             >
               <X size={16} />
             </button>
@@ -381,7 +381,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
 
               {/* Star Rating Picker */}
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium mb-1.5">
+                <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium mb-1.5">
                   Your Overall Rating *
                 </label>
                 <div className="flex items-center gap-1.5">
@@ -399,13 +399,13 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                         size={22}
                         className={
                           star <= (hoverRating ?? formRating)
-                            ? "fill-[#907553] text-[#907553]"
-                            : "text-[#D8C9B6]"
+                            ? "fill-[#B89B68] text-[#B89B68]"
+                            : "text-[#D7D0C3]"
                         }
                       />
                     </button>
                   ))}
-                  <span className="text-xs font-medium text-[#907553] ml-2">
+                  <span className="text-xs font-medium text-[#B89B68] ml-2">
                     {hoverRating ?? formRating} out of 5 Stars
                   </span>
                 </div>
@@ -414,7 +414,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
               {/* Name & City */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                     Your Full Name *
                   </label>
                   <input
@@ -423,12 +423,12 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                     onChange={(e) => setAuthorName(e.target.value)}
                     placeholder="e.g. Mahnoor Khan"
                     required
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                  <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                     City / Location
                   </label>
                   <input
@@ -436,14 +436,14 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                     value={authorCity}
                     onChange={(e) => setAuthorCity(e.target.value)}
                     placeholder="e.g. Lahore, Karachi, Islamabad"
-                    className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                    className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                   />
                 </div>
               </div>
 
               {/* Review Title */}
               <div className="space-y-1">
-                <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                   Review Headline *
                 </label>
                 <input
@@ -452,13 +452,13 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                   onChange={(e) => setReviewTitle(e.target.value)}
                   placeholder="e.g. Elegant fabric texture and true-to-size fitting"
                   required
-                  className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553]"
+                  className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68]"
                 />
               </div>
 
               {/* Review Comment */}
               <div className="space-y-1">
-                <label className="block text-[11px] uppercase tracking-wider text-[#151007] font-medium">
+                <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-medium">
                   Detailed Experience &amp; Craftsmanship Feedback *
                 </label>
                 <textarea
@@ -467,7 +467,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                   onChange={(e) => setReviewComment(e.target.value)}
                   placeholder="Describe the fabric quality, stitching precision, cut drape, comfort, and delivery experience..."
                   required
-                  className="w-full bg-[#FAF7F2] border border-[#D8C9B6] p-2.5 focus:outline-none focus:border-[#907553] leading-relaxed"
+                  className="w-full bg-[#F4F0E8] border border-[#D7D0C3] p-2.5 focus:outline-none focus:border-[#B89B68] leading-relaxed"
                 />
               </div>
 
@@ -475,14 +475,14 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="px-5 py-2.5 border border-[#D8C9B6] text-[#151007] hover:text-[#151007] hover:bg-[#F2EAE0] transition-colors cursor-pointer"
+                  className="px-5 py-2.5 border border-[#D7D0C3] text-[#17212D] hover:text-[#17212D] hover:bg-[#F4F0E8] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-2.5 bg-[#151007] text-[#FAF7F2] hover:text-[#FAF7F2] text-xs font-sans uppercase tracking-widest hover:bg-[#3A2E21] transition-all cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 bg-[#17212D] text-[#F4F0E8] hover:text-[#F4F0E8] text-xs font-sans uppercase tracking-widest hover:bg-[#344354] transition-all cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? "Submitting Review..." : "Publish Review"}
                 </button>
@@ -497,18 +497,18 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
         {reviews.map((rev) => (
           <div
             key={rev.id}
-            className="bg-[#FAF7F2] border border-[#D8C9B6]/60 p-5 sm:p-6 space-y-3 transition-colors hover:border-[#907553]/60"
+            className="bg-[#F4F0E8] border border-[#D7D0C3]/60 p-5 sm:p-6 space-y-3 transition-colors hover:border-[#B89B68]/60"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[#907553]/15 border border-[#907553]/40 text-[#907553] flex items-center justify-center font-sans font-semibold text-xs shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#B89B68]/15 border border-[#B89B68]/40 text-[#B89B68] flex items-center justify-center font-sans font-semibold text-xs shrink-0">
                   {rev.author.charAt(0).toUpperCase()}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-sm text-[#151007]">{rev.author}</span>
+                    <span className="font-semibold text-sm text-[#17212D]">{rev.author}</span>
                     {rev.city && (
-                      <span className="text-[10px] text-[#3A2E21]/60 font-sans">
+                      <span className="text-[10px] text-[#344354]/60 font-sans">
                         ({rev.city})
                       </span>
                     )}
@@ -522,16 +522,16 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-xs font-sans text-[#3A2E21]/60">
-                <div className="flex text-[#907553]">
+              <div className="flex items-center gap-3 text-xs font-sans text-[#344354]/60">
+                <div className="flex text-[#B89B68]">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
                       size={13}
                       className={
                         i < rev.rating
-                          ? "fill-[#907553] text-[#907553]"
-                          : "text-[#D8C9B6]"
+                          ? "fill-[#B89B68] text-[#B89B68]"
+                          : "text-[#D7D0C3]"
                       }
                     />
                   ))}
@@ -541,10 +541,10 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
             </div>
 
             <div className="space-y-1.5 pt-1">
-              <h4 className="font-sans font-semibold text-sm text-[#151007]">
+              <h4 className="font-sans font-semibold text-sm text-[#17212D]">
                 {rev.title}
               </h4>
-              <p className="text-xs sm:text-[13px] font-sans font-light leading-relaxed text-[#3A2E21]">
+              <p className="text-xs sm:text-[13px] font-sans font-light leading-relaxed text-[#344354]">
                 {rev.comment}
               </p>
             </div>
@@ -556,11 +556,11 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                 onClick={() => handleLikeReview(rev.id)}
                 className={`inline-flex items-center gap-1.5 text-[11px] font-sans transition-colors cursor-pointer ${
                   likedReviews[rev.id]
-                    ? "text-[#907553] font-medium"
-                    : "text-[#3A2E21]/60 hover:text-[#151007]"
+                    ? "text-[#B89B68] font-medium"
+                    : "text-[#344354]/60 hover:text-[#17212D]"
                 }`}
               >
-                <ThumbsUp size={12} className={likedReviews[rev.id] ? "fill-[#907553]" : ""} />
+                <ThumbsUp size={12} className={likedReviews[rev.id] ? "fill-[#B89B68]" : ""} />
                 <span>Helpful ({rev.helpfulCount || 0})</span>
               </button>
             </div>
