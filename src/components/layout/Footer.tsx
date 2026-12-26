@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
     help: [
       { name: "Contact & Assistance", href: "/contact" },
       { name: "Track Order", href: "/track-order" },
-      { name: "Returns & Exchange (72 Hours)", href: "/contact" },
+      { name: "Returns & Exchange Policy", href: "/contact#return-policy" },
       { name: "Shipping & Delivery Policy", href: "/contact" },
       { name: "FAQs", href: "/products#faqs" },
     ],
