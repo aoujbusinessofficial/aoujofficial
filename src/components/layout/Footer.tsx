@@ -204,14 +204,14 @@ export const Footer: React.FC = () => {
           <p>© 2026 Aouj. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link
-              href="#privacy"
+              href="/privacy-policy"
               className="hover:text-[#B89B68] transition-colors"
             >
               Privacy Policy
             </Link>
             <span className="text-[#D7D0C3]">•</span>
             <Link
-              href="#terms"
+              href="/terms-and-conditions"
               className="hover:text-[#B89B68] transition-colors"
             >
               Terms & Conditions
