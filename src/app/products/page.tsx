@@ -340,7 +340,7 @@ function ProductsContent() {
               ].map((faq, idx) => (
                 <details
                   key={idx}
-                  className="group bg-[#FFFFFF] border border-[#D7D0C3] px-5 py-4 transition-colors open:border-[#B89B68]"
+                  className="group bg-[#F4F0E8] border border-[#D7D0C3] px-5 py-4 transition-colors open:border-[#B89B68]"
                 >
                   <summary className="flex items-center justify-between cursor-pointer list-none text-xs sm:text-sm font-sans font-medium text-[#17212D] group-open:text-[#B89B68] transition-colors">
                     <span>{faq.q}</span>
