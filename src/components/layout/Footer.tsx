@@ -48,11 +48,6 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#F4F0E8] border-t border-[#D7D0C3] text-[#17212D] pt-14 pb-8 sm:pt-16 sm:pb-12">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-        {/* Atelier 100% Original Fabric & Handcrafted Artisan Guarantee Strip */}
-        <div className="mb-12 pb-8 border-b border-[#D7D0C3]/60">
-          <FabricGuaranteeBadge />
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-[#D7D0C3]/60">
           {/* Brand Info */}
           <div className="md:col-span-4 flex flex-col items-start space-y-4">
