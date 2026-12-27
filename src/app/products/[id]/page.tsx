@@ -633,7 +633,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               <div className="space-y-3 pt-2 border-t border-[#D7D0C3]/50">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-sans uppercase tracking-[0.18em] text-[#17212D] font-semibold flex items-center gap-1.5">
-                    <Sparkles size={14} className="text-[#B89B68]" />
                     Select Girl&apos;s Size (New Born to Extra Large):
                   </span>
 
@@ -688,7 +687,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               <div className="space-y-3 pt-2 border-t border-[#D7D0C3]/50">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-sans uppercase tracking-[0.18em] text-[#17212D] font-semibold flex items-center gap-1.5">
-                    <Sparkles size={14} className="text-[#B89B68]" />
                     Select Woman&apos;s Size (Small to Extra Large):
                   </span>
 
@@ -744,7 +742,6 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             {isCustomSelected && (
               <div className="p-4 bg-[#F4F0E8] border border-[#B89B68]/40 space-y-3 animate-fadeIn">
                 <div className="flex items-center gap-1.5 text-xs font-sans font-medium text-[#17212D]">
-                  <Sparkles size={14} className="text-[#B89B68]" />
                   <span>Bespoke / Customized Sizing Details</span>
                 </div>
                 <p className="text-[11px] font-sans text-[#344354]/80">

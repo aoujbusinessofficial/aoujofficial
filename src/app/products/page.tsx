@@ -243,9 +243,6 @@ function ProductsContent() {
           </div>
         ) : products.length === 0 ? (
           <div className="py-24 text-center max-w-xl mx-auto px-4 space-y-6 bg-[#F4F0E8]/70 border border-[#D7D0C3] my-8">
-            <div className="w-16 h-16 mx-auto rounded-full bg-[#F4F0E8] border border-[#B89B68] flex items-center justify-center text-[#B89B68]">
-              <Sparkles size={28} />
-            </div>
             <div className="space-y-2">
               <p className="text-[11px] uppercase tracking-[0.25em] text-[#B89B68] font-semibold">
                 CURATING NEW ATELIER COLLECTIONS
@@ -257,17 +254,8 @@ function ProductsContent() {
                 No Products Published Yet
               </h2>
               <p className="text-xs sm:text-sm font-sans text-[#344354]/80 max-w-md mx-auto leading-relaxed">
-                All mock listings have been removed from the client catalog. Products added and published from the Admin Portal will be displayed here live.
+                New collections are currently being curated and will be published here shortly.
               </p>
-            </div>
-            <div className="pt-2">
-              <Link
-                href="/admin/products?action=add"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#17212D] text-[#F4F0E8] text-xs uppercase tracking-widest font-sans font-medium hover:bg-[#B89B68] transition-colors shadow-sm"
-              >
-                <PlusCircle size={14} />
-                <span>Add First Product in Admin</span>
-              </Link>
             </div>
           </div>
         ) : filteredProducts.length === 0 ? (

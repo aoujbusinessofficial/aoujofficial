@@ -126,7 +126,6 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) =
                 <div className="mt-2 bg-[#F4F0E8] border border-[#D7D0C3] p-2 max-h-60 overflow-y-auto">
                   <div className="flex items-center justify-between pb-1.5 border-b border-[#D7D0C3]/60 mb-1.5">
                     <span className="text-[10px] font-sans uppercase tracking-wider text-[#B89B68] font-semibold flex items-center gap-1">
-                      <Sparkles size={11} />
                       {isSearching ? "Searching..." : "Suggestions"}
                     </span>
                     <span className="text-[10px] text-[#344354]/60">{searchResults.length} found</span>

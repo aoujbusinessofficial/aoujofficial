@@ -90,7 +90,6 @@ export default function SignupPage() {
           <div className="mb-8 p-4 sm:p-5 bg-[#F4F0E8] border border-[#D7D0C3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-[#B89B68]/15 text-[#B89B68] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-                <Sparkles size={16} />
               </div>
               <div>
                 <p className="text-xs font-sans font-medium uppercase tracking-[0.16em] text-[#17212D]">
@@ -369,7 +368,6 @@ export default function SignupPage() {
                     <span>Save your favorite seasonal picks to a personalized wishlist</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Sparkles size={14} className="text-[#B89B68] shrink-0" />
                     <span>Store bespoke bust, waist, and length measurements for easy reorders</span>
                   </div>
                   <div className="flex items-center gap-2">

@@ -388,7 +388,6 @@ export default function CartPage() {
                         {/* ================================================= */}
                         <div className="p-3 bg-[#F4F0E8] border border-[#D7D0C3] rounded-none space-y-1.5 my-2 max-w-md">
                           <div className="flex items-center gap-1.5 text-xs font-sans font-semibold text-[#17212D]">
-                            <Sparkles size={13} className="text-[#B89B68]" />
                             <span>Selected Size Configuration:</span>
                           </div>
 

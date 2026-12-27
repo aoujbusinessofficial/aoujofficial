@@ -33,7 +33,6 @@ export const OrderInvoiceModal: React.FC<OrderInvoiceModalProps> = ({
         {/* Actions Bar (Hidden when printing) */}
         <div className="print:hidden flex items-center justify-between p-4 bg-[#17212D] text-[#F4F0E8] border-b border-[#D7D0C3]">
           <div className="flex items-center gap-2 text-xs font-sans uppercase tracking-widest text-[#D7D0C3]">
-            <Sparkles size={14} className="text-[#B89B68]" />
             <span>AOUJ ATELIER • OFFICIAL INVOICE &amp; RECEIPT</span>
           </div>
 

@@ -231,7 +231,6 @@ export default function AccountPage() {
               </div>
 
               <div className="p-4 bg-[#F4F0E8] border border-[#D7D0C3]/60 text-xs font-sans text-[#344354]/90 flex items-center justify-center gap-2">
-                <Sparkles size={15} className="text-[#B89B68] shrink-0" />
                 <span>Account creation is 100% optional. Guest checkout is always available.</span>
               </div>
 

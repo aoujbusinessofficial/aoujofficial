@@ -347,7 +347,6 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
         <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-6 sm:p-8 space-y-5 animate-fadeIn">
           <div className="flex items-center justify-between border-b border-[#D7D0C3]/60 pb-3">
             <div className="flex items-center gap-2">
-              <Sparkles size={16} className="text-[#B89B68]" />
               <h3 className="text-sm font-sans uppercase tracking-widest font-semibold text-[#17212D]">
                 Share Your Atelier Experience for {productName}
               </h3>

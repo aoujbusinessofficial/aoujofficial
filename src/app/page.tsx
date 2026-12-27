@@ -44,8 +44,7 @@ export default async function Home() {
         ) : (
           <section className="py-16 px-4 sm:px-8 border-y border-[#D7D0C3]/40 bg-[#F4F0E8]/50 text-center">
             <div className="max-w-xl mx-auto space-y-4">
-              <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#B89B68] font-semibold flex items-center justify-center gap-1.5">
-                <Sparkles size={13} /> ATELIER ARCHIVE PREVIEW
+              <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#B89B68] font-semibold flex items-center justify-center gap-1.5"> ATELIER ARCHIVE PREVIEW
               </span>
               <h3
                 className="text-2xl sm:text-3xl font-serif text-[#17212D]"

@@ -140,7 +140,6 @@ export default function AboutPage() {
               {/* Left Text Block */}
               <div className="lg:col-span-7 space-y-6">
                 <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#F4F0E8] border border-[#D7D0C3] text-[11px] font-sans uppercase tracking-[0.22em] text-[#B89B68]">
-                  <Sparkles size={12} />
                   <span>The Story of AOUJ</span>
                 </div>
 

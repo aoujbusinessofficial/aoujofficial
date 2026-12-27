@@ -165,7 +165,6 @@ export const Header: React.FC = () => {
                 <div className="absolute top-full right-0 mt-2 w-80 sm:w-96 bg-[#F4F0E8]/90 backdrop-blur-xl border border-[#D7D0C3]/50 shadow-2xl z-50 p-3 rounded-none animate-fadeIn">
                   <div className="flex items-center justify-between pb-2 border-b border-[#D7D0C3]/60 mb-2">
                     <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#B89B68] font-semibold flex items-center gap-1.5">
-                      <Sparkles size={12} />
                       {isSearching ? "Searching Atelier..." : "Matching Creations"}
                     </span>
                     <span className="text-[10px] font-mono text-[#344354]/60">

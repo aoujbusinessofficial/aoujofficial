@@ -32,7 +32,6 @@ export default function WishlistPage() {
         <div className="border-b border-[#D7D0C3]/60 pb-6 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-sans font-medium uppercase tracking-[0.24em] text-[#B89B68] mb-1.5 flex items-center gap-2">
-              <Sparkles size={13} />
               CURATED FAVORITES
             </p>
             <h1
