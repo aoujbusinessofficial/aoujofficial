@@ -72,7 +72,7 @@ export const OrderInvoiceModal: React.FC<OrderInvoiceModalProps> = ({
               <p className="text-xs font-sans text-[#344354]/70 mt-2 leading-relaxed">
                 Gujrat, Punjab, Pakistan
                 <br />
-                Concierge: +92 342-6300002 | aoujbusinessofficial@gmail.com
+                Concierge: +92 322 6224786 | aoujbusinessofficial@gmail.com
               </p>
             </div>
 

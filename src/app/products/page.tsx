@@ -323,7 +323,7 @@ function ProductsContent() {
                 },
                 {
                   q: "How can I contact AOUJ Customer Care?",
-                  a: "Reach our Customer Service team via WhatsApp at +92 342-6300002 (Adnan) or email us at aoujbusinessofficial@gmail.com.",
+                  a: "Reach our Customer Service team via WhatsApp at +92 322 6224786 (Customer Care Team) or email us at aoujbusinessofficial@gmail.com.",
                 },
               ].map((faq, idx) => (
                 <details

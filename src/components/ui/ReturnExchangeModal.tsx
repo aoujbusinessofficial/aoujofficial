@@ -123,7 +123,7 @@ export function ReturnExchangeModal() {
                   <strong>Step 3:</strong> After shipping the package, request the &ldquo;TRACKING NUMBER&rdquo; of the shipment from your Courier company. Remember to inform our Customer Service Representative via WhatsApp helpline that you&rsquo;ve shipped the package, and provide them with the &ldquo;TRACKING NUMBER&rdquo;.
                 </p>
                 <p>
-                  <strong>Our WhatsApp Support:</strong> +92 342-6300002 (Adnan)
+                  <strong>Our WhatsApp Support:</strong> +92 322 6224786 (Customer Care Team)
                 </p>
               </div>
 
@@ -181,7 +181,7 @@ export function ReturnExchangeModal() {
                 </h4>
                 <p>Sure, no problem! Just contact our friendly Customer Services at:</p>
                 <p><strong>Email:</strong> aoujbusinessofficial@gmail.com</p>
-                <p><strong>Customercare:</strong> +92 342-6300002 (Adnan)</p>
+                <p><strong>Customercare:</strong> +92 322 6224786 (Customer Care Team)</p>
               </div>
 
               {/* 10. I have a comment/suggestion regarding your product/service */}
@@ -193,7 +193,7 @@ export function ReturnExchangeModal() {
                   We highly value any and all feedback from our customers and fans! Please don&rsquo;t hesitate in contacting our friendly Customer Service with your comments and suggestions at:
                 </p>
                 <p><strong>Email:</strong> aoujbusinessofficial@gmail.com</p>
-                <p><strong>WhatsApp:</strong> +92 342-6300002 (Adnan)</p>
+                <p><strong>WhatsApp:</strong> +92 322 6224786 (Customer Care Team)</p>
               </div>
             </div>
 

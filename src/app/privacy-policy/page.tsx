@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p>For any privacy-related questions, please contact our Customer Care team:</p>
             <p><strong>Email:</strong> aoujbusinessofficial@gmail.com</p>
-            <p><strong>WhatsApp:</strong> +92 342-6300002 (Adnan)</p>
+            <p><strong>WhatsApp:</strong> +92 322 6224786 (Customer Care Team)</p>
           </section>
         </div>
       </main>

@@ -64,14 +64,14 @@ export function FloatingWhatsAppWidget() {
 
   if (!isClient) return null;
 
-  const officialNumber = "923426300002";
-  const advisorName = "Adnan";
+  const officialNumber = "923226224786";
+  const advisorName = "Customer Care Team";
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
     const finalMsg =
       message.trim() ||
-      "Assalam o Alaikum Adnan Bhai, mujhe AOUJ collection ke mutalliq information chahiye.";
+      "Hello, I would like more information about the AOUJ collection.";
     const encoded = encodeURIComponent(finalMsg);
     window.open(`https://wa.me/${officialNumber}?text=${encoded}`, "_blank");
     setMessage("");
@@ -108,7 +108,7 @@ export function FloatingWhatsAppWidget() {
                   AOUJ Couture Concierge
                 </h4>
                 <p className="text-[10px] text-emerald-400 font-sans flex items-center gap-1">
-                  <span>●</span> Online | {advisorName} (Official Advisor)
+                  <span>●</span> Online | {advisorName}
                 </p>
               </div>
             </div>
@@ -125,10 +125,10 @@ export function FloatingWhatsAppWidget() {
           <div className="p-4 bg-[#F5EFE6]/60 space-y-3 max-h-[300px] overflow-y-auto text-xs font-sans">
             <div className="bg-white p-3 rounded-tr-md rounded-br-md rounded-bl-md border border-[#D7D0C3]/60 shadow-xs text-[#17212D] space-y-1.5">
               <p className="font-medium text-[#B89B68] text-[11px]">
-                Assalam o Alaikum! ✨
+                Welcome to AOUJ!
               </p>
               <p className="text-[11.5px] leading-relaxed text-[#344354]">
-                Main <strong>{advisorName}</strong> hoon. Fabric composition, custom size measurements, ya order verification ke mutalliq kuch poochna ho to foran rabta karein.
+                You are speaking with our <strong>{advisorName}</strong>. Please feel free to reach out for fabric composition, custom size measurements, or order verification.
               </p>
               <span className="text-[9.5px] text-[#344354]/50 block text-right">
                 AOUJ Atelier
@@ -144,7 +144,7 @@ export function FloatingWhatsAppWidget() {
                 type="button"
                 onClick={() =>
                   handleQuickQuestion(
-                    "Assalam o Alaikum Adnan Bhai, mujhe fabric quality aur delivery time ke baare mein poochna hai."
+                    "Hello AOUJ Customer Care Team, I would like to inquire about fabric quality and delivery time."
                   )
                 }
                 className="w-full text-left p-2 bg-white hover:bg-[#F4F0E8] border border-[#D7D0C3] text-[11px] text-[#17212D] transition-colors cursor-pointer"
@@ -155,7 +155,7 @@ export function FloatingWhatsAppWidget() {
                 type="button"
                 onClick={() =>
                   handleQuickQuestion(
-                    "Assalam o Alaikum Adnan Bhai, maine order place kiya hai aur payment receipt share karni hai."
+                    "Hello AOUJ Customer Care Team, I have placed an order and would like to share my payment receipt."
                   )
                 }
                 className="w-full text-left p-2 bg-white hover:bg-[#F4F0E8] border border-[#D7D0C3] text-[11px] text-[#17212D] transition-colors cursor-pointer"
@@ -166,7 +166,7 @@ export function FloatingWhatsAppWidget() {
                 type="button"
                 onClick={() =>
                   handleQuickQuestion(
-                    "Assalam o Alaikum Adnan Bhai, kya custom size ya unstitched option available hai?"
+                    "Hello AOUJ Customer Care Team, is custom sizing or an unstitched option available?"
                   )
                 }
                 className="w-full text-left p-2 bg-white hover:bg-[#F4F0E8] border border-[#D7D0C3] text-[11px] text-[#17212D] transition-colors cursor-pointer"

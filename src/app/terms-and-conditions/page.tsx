@@ -77,7 +77,7 @@ export default function TermsAndConditionsPage() {
             </h2>
             <p>For questions regarding these Terms &amp; Conditions, please reach out to us:</p>
             <p><strong>Email:</strong> aoujbusinessofficial@gmail.com</p>
-            <p><strong>WhatsApp:</strong> +92 342-6300002 (Adnan)</p>
+            <p><strong>WhatsApp:</strong> +92 322 6224786 (Customer Care Team)</p>
           </section>
         </div>
       </main>

@@ -32,8 +32,8 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
 
   const officialEmail = "aoujbusinessofficial@gmail.com";
-  const officialPhone = "+92 342-6300002";
-  const advisorName = "Adnan";
+  const officialPhone = "+92 322 6224786";
+  const advisorName = "Customer Care Team";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -187,7 +187,7 @@ export default function ContactPage() {
 
               <div className="flex flex-col sm:flex-row gap-3 items-center">
                 <a
-                  href={`https://wa.me/923426300002?text=${encodeURIComponent("Assalam o Alaikum Adnan Bhai, mujhe AOUJ Atelier ke mutalliq assistance chahiye.")}`}
+                  href={`https://wa.me/923226224786?text=${encodeURIComponent("Assalam o Alaikum Customer Care Team Bhai, mujhe AOUJ Atelier ke mutalliq assistance chahiye.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto flex-1 py-3 px-4 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-sans font-semibold tracking-wider uppercase transition-colors flex items-center justify-center gap-2"
@@ -466,7 +466,7 @@ export default function ContactPage() {
                 <p>
                   <strong>Step 3:</strong> After shipping the package, request the &ldquo;TRACKING NUMBER&rdquo; of the shipment from your Courier company. Remember to inform our Customer Service Representative via WhatsApp helpline that you&rsquo;ve shipped the package, and provide them with the &ldquo;TRACKING NUMBER&rdquo;.
                 </p>
-                <p><strong>Our WhatsApp Support:</strong> +92 342-6300002 (Adnan)</p>
+                <p><strong>Our WhatsApp Support:</strong> +92 322 6224786 (Customer Care Team)</p>
               </div>
 
               <div className="space-y-1.5 border-t border-[#D7D0C3]/60 pt-4">
@@ -519,7 +519,7 @@ export default function ContactPage() {
                 </h3>
                 <p>Sure, no problem! Just contact our friendly Customer Services at:</p>
                 <p><strong>Email:</strong> aoujbusinessofficial@gmail.com</p>
-                <p><strong>Customercare:</strong> +92 342-6300002 (Adnan)</p>
+                <p><strong>Customercare:</strong> +92 322 6224786 (Customer Care Team)</p>
               </div>
 
               <div className="space-y-1 border-t border-[#D7D0C3]/60 pt-4">
@@ -530,7 +530,7 @@ export default function ContactPage() {
                   We highly value any and all feedback from our customers and fans! Please don&rsquo;t hesitate in contacting our friendly Customer Service with your comments and suggestions at:
                 </p>
                 <p><strong>Email:</strong> aoujbusinessofficial@gmail.com</p>
-                <p><strong>WhatsApp:</strong> +92 342-6300002 (Adnan)</p>
+                <p><strong>WhatsApp:</strong> +92 322 6224786 (Customer Care Team)</p>
               </div>
             </div>
           </div>

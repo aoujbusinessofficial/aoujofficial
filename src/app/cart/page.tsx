@@ -196,10 +196,10 @@ export default function CartPage() {
       const formattedRemaining = `Rs. ${remaining.toLocaleString()}`;
 
       const whatsappMsg = paymentMethod === "Cash on Delivery (COD)"
-        ? `Assalam o Alaikum Adnan Bhai (AOUJ Atelier),\nMaine Cash on Delivery par order place kiya hai.\nOrder Reference: ${res.orderNumber}\nClient Name: ${customerName.trim()}\nTotal Order Amount: ${formattedTotal}\n50% Advance Paid Amount: ${formattedAdvance} (Receipt Attached)\nRemaining Payment on Delivery: ${formattedRemaining}\n\nMain apni 50% advance payment ki receipt attach kar raha/rahi hoon. Baraye meherbani order confirm karein.`
-        : `Assalam o Alaikum Adnan Bhai (AOUJ Atelier),\nMaine Direct Bank Transfer se order place kiya hai.\nOrder Reference: ${res.orderNumber}\nClient Name: ${customerName.trim()}\nTotal Payable: ${formattedTotal}\nPayment Method: Direct Bank Transfer (Meezan Bank)\n\nMain apni full payment ki receipt attach kar raha/rahi hoon. Baraye meherbani order verify karein.`;
+        ? `Assalam o Alaikum Customer Care Team Bhai (AOUJ Atelier),\nMaine Cash on Delivery par order place kiya hai.\nOrder Reference: ${res.orderNumber}\nClient Name: ${customerName.trim()}\nTotal Order Amount: ${formattedTotal}\n50% Advance Paid Amount: ${formattedAdvance} (Receipt Attached)\nRemaining Payment on Delivery: ${formattedRemaining}\n\nMain apni 50% advance payment ki receipt attach kar raha/rahi hoon. Baraye meherbani order confirm karein.`
+        : `Assalam o Alaikum Customer Care Team Bhai (AOUJ Atelier),\nMaine Direct Bank Transfer se order place kiya hai.\nOrder Reference: ${res.orderNumber}\nClient Name: ${customerName.trim()}\nTotal Payable: ${formattedTotal}\nPayment Method: Direct Bank Transfer (Meezan Bank)\n\nMain apni full payment ki receipt attach kar raha/rahi hoon. Baraye meherbani order verify karein.`;
 
-      setWhatsappUrl(`https://wa.me/923426300002?text=${encodeURIComponent(whatsappMsg)}`);
+      setWhatsappUrl(`https://wa.me/923226224786?text=${encodeURIComponent(whatsappMsg)}`);
       setConfirmedPayable(orderPayableAmount);
       setConfirmedOrderNumber(res.orderNumber);
 
@@ -688,10 +688,10 @@ export default function CartPage() {
                   <a
                     href={
                       whatsappUrl ||
-                      `https://wa.me/923426300002?text=${encodeURIComponent(
+                      `https://wa.me/923226224786?text=${encodeURIComponent(
                         paymentMethod === "Cash on Delivery (COD)"
-                          ? `Assalam o Alaikum Adnan Bhai (AOUJ Atelier),\nMaine Cash on Delivery par order place kiya hai.\nOrder Reference: ${confirmedOrderNumber}\nClient Name: ${customerName}\nTotal Order Amount: ${formatPrice(orderSummaryAmounts.total || displayPayable)}\n50% Advance Paid Amount: ${formatPrice(orderSummaryAmounts.advance || advancePaidAmount)} (Receipt Attached)\nRemaining Payment on Delivery: ${formatPrice(orderSummaryAmounts.remaining || remainingPayable)}\n\nMain apni 50% advance payment ki receipt attach kar raha/rahi hoon. Baraye meherbani order confirm karein.`
-                          : `Assalam o Alaikum Adnan Bhai (AOUJ Atelier),\nMaine Direct Bank Transfer se order place kiya hai.\nOrder Reference: ${confirmedOrderNumber}\nClient Name: ${customerName}\nTotal Payable: ${formatPrice(orderSummaryAmounts.total || displayPayable)}\nPayment Method: Direct Bank Transfer (Meezan Bank)\n\nMain apni full payment ki receipt attach kar raha/rahi hoon. Baraye meherbani order verify karein.`
+                          ? `Assalam o Alaikum Customer Care Team Bhai (AOUJ Atelier),\nMaine Cash on Delivery par order place kiya hai.\nOrder Reference: ${confirmedOrderNumber}\nClient Name: ${customerName}\nTotal Order Amount: ${formatPrice(orderSummaryAmounts.total || displayPayable)}\n50% Advance Paid Amount: ${formatPrice(orderSummaryAmounts.advance || advancePaidAmount)} (Receipt Attached)\nRemaining Payment on Delivery: ${formatPrice(orderSummaryAmounts.remaining || remainingPayable)}\n\nMain apni 50% advance payment ki receipt attach kar raha/rahi hoon. Baraye meherbani order confirm karein.`
+                          : `Assalam o Alaikum Customer Care Team Bhai (AOUJ Atelier),\nMaine Direct Bank Transfer se order place kiya hai.\nOrder Reference: ${confirmedOrderNumber}\nClient Name: ${customerName}\nTotal Payable: ${formatPrice(orderSummaryAmounts.total || displayPayable)}\nPayment Method: Direct Bank Transfer (Meezan Bank)\n\nMain apni full payment ki receipt attach kar raha/rahi hoon. Baraye meherbani order verify karein.`
                       )}`
                     }
                     target="_blank"
@@ -701,8 +701,8 @@ export default function CartPage() {
                     <MessageCircle size={14} />
                     <span>
                       {paymentMethod === "Cash on Delivery (COD)"
-                        ? "Share 50% Advance Receipt (+92 342-6300002)"
-                        : "Share Bank Transfer Receipt (+92 342-6300002)"}
+                        ? "Share 50% Advance Receipt (+92 322 6224786)"
+                        : "Share Bank Transfer Receipt (+92 322 6224786)"}
                     </span>
                   </a>
                 </div>
@@ -979,14 +979,14 @@ export default function CartPage() {
                               <span>{copiedKey === "cod_meezan" ? "Copied" : "Copy"}</span>
                             </button>
                           </div>
-                          <p className="text-[#344354]">Account Title: <strong>Muhammad Adnan Choudhry</strong></p>
+                          <p className="text-[#344354]">Account Title: <strong>Muhammad Customer Care Team Choudhry</strong></p>
                           <p className="text-[#344354] font-mono">Account Number: <strong>40010107788132</strong></p>
                           <p className="text-[10px] text-[#B89B68] pt-0.5">
                             💡 You can transfer the 50% advance via any Mobile Banking App, EasyPaisa, or JazzCash by selecting &quot;Bank Transfer &gt; Meezan Bank&quot;.
                           </p>
                           <div className="pt-2 border-t border-[#D7D0C3]/60 flex items-center gap-1 text-[11px] text-emerald-900 font-medium">
                             <MessageCircle size={13} className="text-emerald-700 shrink-0" />
-                            <span>Share Payment Receipt on WhatsApp: <strong>+92 342-6300002 (Adnan)</strong></span>
+                            <span>Share Payment Receipt on WhatsApp: <strong>+92 322 6224786 (Customer Care Team)</strong></span>
                           </div>
                         </div>
                       </div>
@@ -1019,7 +1019,7 @@ export default function CartPage() {
                             </button>
                           </div>
                           <p className="text-[#344354]">
-                            Account Title: <strong className="text-sm text-[#17212D]">Muhammad Adnan Choudhry</strong>
+                            Account Title: <strong className="text-sm text-[#17212D]">Muhammad Customer Care Team Choudhry</strong>
                           </p>
                           <p className="text-[#344354] font-mono text-xs">
                             Account Number: <strong className="text-sm text-[#17212D]">40010107788132</strong>
@@ -1035,7 +1035,7 @@ export default function CartPage() {
                         <div className="p-2.5 bg-[#E7F6DF] border border-emerald-300 text-[11px] text-emerald-950 flex items-start gap-2">
                           <MessageCircle size={15} className="shrink-0 text-emerald-700 mt-0.5" />
                           <p className="leading-snug">
-                            After transferring the payment, please share a screenshot or transfer receipt along with your Order Reference to our official WhatsApp Concierge at <strong>+92 342-6300002 (Adnan)</strong> for immediate verification and expedited dispatch.
+                            After transferring the payment, please share a screenshot or transfer receipt along with your Order Reference to our official WhatsApp Concierge at <strong>+92 322 6224786 (Customer Care Team)</strong> for immediate verification and expedited dispatch.
                           </p>
                         </div>
                       </div>

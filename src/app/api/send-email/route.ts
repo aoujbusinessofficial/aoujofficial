@@ -45,7 +45,7 @@ export async function POST(req: Request) {
           </p>
 
           <div style="border-top: 1px solid #D8C9B6; margin-top: 30px; padding-top: 16px; text-align: center; font-size: 11px; color: #907553; text-transform: uppercase; letter-spacing: 1px;">
-            AOUJ Atelier Concierge • +92 342-6300002 • Gujrat, Punjab, Pakistan
+            AOUJ Atelier Concierge • +92 322 6224786 • Gujrat, Punjab, Pakistan
           </div>
         </div>
       `;
@@ -82,7 +82,7 @@ export async function POST(req: Request) {
           </div>
 
           <div style="border-top: 1px solid #D8C9B6; margin-top: 26px; padding-top: 14px; text-align: center; font-size: 10.5px; color: #907553; text-transform: uppercase; letter-spacing: 1px;">
-            AOUJ Atelier Concierge • +92 342-6300002 • Gujrat, Punjab, Pakistan
+            AOUJ Atelier Concierge • +92 322 6224786 • Gujrat, Punjab, Pakistan
           </div>
         </div>
       `;
@@ -153,7 +153,7 @@ export async function POST(req: Request) {
           </div>
 
           <div style="border-top: 1px solid #D8C9B6; margin-top: 30px; padding-top: 16px; text-align: center; font-size: 11px; color: #907553; text-transform: uppercase; letter-spacing: 1px;">
-            AOUJ Atelier Concierge • +92 342-6300002 • Gujrat, Punjab, Pakistan
+            AOUJ Atelier Concierge • +92 322 6224786 • Gujrat, Punjab, Pakistan
           </div>
         </div>
       `;
@@ -173,7 +173,7 @@ export async function POST(req: Request) {
 
       // Plain text fallback prevents spam filters from flagging HTML-only emails
       const plainTextFallback = type === "ORDER_CONFIRMATION"
-        ? `Dear ${data?.customerName || "Valued Patron"},\n\nThank you for ordering with AOUJ Atelier. Your consignment has been registered under reference ${data?.orderNumber}.\n\nTotal Payable: PKR ${(data?.grandTotal || 0).toLocaleString()}\nPayment Method: ${data?.paymentMethod || "Cash on Delivery"}\nDelivery Address: ${data?.shippingAddress || ""}, ${data?.city || ""}\n\nAOUJ Atelier Concierge: +92 342-6300002`
+        ? `Dear ${data?.customerName || "Valued Patron"},\n\nThank you for ordering with AOUJ Atelier. Your consignment has been registered under reference ${data?.orderNumber}.\n\nTotal Payable: PKR ${(data?.grandTotal || 0).toLocaleString()}\nPayment Method: ${data?.paymentMethod || "Cash on Delivery"}\nDelivery Address: ${data?.shippingAddress || ""}, ${data?.city || ""}\n\nAOUJ Atelier Concierge: +92 322 6224786`
         : type === "CUSTOM"
         ? `New Client Inquiry Received:\n\nCustomer: ${data?.name}\nEmail: ${data?.email}\nPhone: ${data?.phone}\nOrder Reference: ${data?.orderNumber || "N/A"}\nSubject: ${data?.subject}\n\nMessage:\n${data?.message}\n\nAOUJ Atelier Concierge`
         : `Your verification code is: ${data?.otp || "000000"}`;
