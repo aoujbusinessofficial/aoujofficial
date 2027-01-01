@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 interface HeroSlide {
@@ -70,24 +69,23 @@ export const Hero: React.FC = () => {
 
   const activeSlide = slides[currentSlideIndex];
 
-  const handlePrev = () => {
-    setCurrentSlideIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setCurrentSlideIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-  };
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlideIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <section className="relative w-full bg-[#EFE9DF] overflow-hidden min-h-[580px] sm:min-h-[640px] lg:h-[78vh] max-h-[860px] flex items-center">
-      {/* Background Image Carousel with subtle scale & fade */}
-      <AnimatePresence mode="wait">
+      {/* Background Image Carousel scrolling right to left */}
+      <AnimatePresence initial={false} mode="popLayout">
         <motion.div
           key={activeSlide.id}
-          initial={{ opacity: 0, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ x: "100%", opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: "-100%", opacity: 0 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           className="absolute inset-0 w-full h-full"
         >
           <Image
@@ -159,60 +157,6 @@ export const Hero: React.FC = () => {
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
-      </div>
-
-      {/* Bottom Hero Controls */}
-      <div className="absolute bottom-6 sm:bottom-8 left-0 right-0 z-20 px-6 sm:px-10 lg:px-16 pointer-events-none">
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between">
-          {/* Slide Indicators: -- 01 02 03 */}
-          <div className="flex items-center gap-3 pointer-events-auto">
-            {slides.map((slide, index) => {
-              const isActive = currentSlideIndex === index;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => setCurrentSlideIndex(index)}
-                  aria-label={`Go to slide ${index + 1}`}
-                  className="flex items-center gap-2 group cursor-pointer focus:outline-none py-1"
-                >
-                  <span
-                    className={`h-[1.5px] transition-all duration-300 ${
-                      isActive ? "w-7 sm:w-9 bg-[#17212D]" : "w-3 sm:w-4 bg-[#344354]/30 group-hover:bg-[#344354]/60"
-                    }`}
-                  />
-                  <span
-                    className={`text-[10px] sm:text-[11px] font-sans font-medium transition-colors ${
-                      isActive ? "text-[#17212D]" : "text-[#344354]/50 group-hover:text-[#17212D]"
-                    }`}
-                  >
-                    0{index + 1}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Prev / Next Circular Controls */}
-          <div className="flex items-center gap-2 sm:gap-2.5 pointer-events-auto">
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous Hero slide"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#17212D] text-[#F4F0E8] border border-[#344354] flex items-center justify-center hover:bg-[#344354] hover:border-[#B89B68] active:scale-95 transition-all shadow-sm cursor-pointer"
-            >
-              <ChevronLeft size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next Hero slide"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#17212D] text-[#F4F0E8] border border-[#344354] flex items-center justify-center hover:bg-[#344354] hover:border-[#B89B68] active:scale-95 transition-all shadow-sm cursor-pointer"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
         </div>
       </div>
     </section>
