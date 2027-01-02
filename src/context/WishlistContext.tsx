@@ -52,10 +52,50 @@ export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (prev.some((p) => p.id === product.id)) return prev;
       return [product, ...prev];
     });
+    try {
+      const userRaw = localStorage.getItem("aouj_user_session");
+      if (userRaw) {
+        const user = JSON.parse(userRaw);
+        if (user?.email) {
+          fetch("/api/reminders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "sync-wishlist",
+              email: user.email,
+              productId: product.id,
+              productName: product.name,
+              price: product.price,
+            }),
+          }).catch(() => {});
+        }
+      }
+    } catch {
+      // ignore sync error
+    }
   };
 
   const removeFromWishlist = (productId: string) => {
     setWishlist((prev) => prev.filter((p) => p.id !== productId));
+    try {
+      const userRaw = localStorage.getItem("aouj_user_session");
+      if (userRaw) {
+        const user = JSON.parse(userRaw);
+        if (user?.email) {
+          fetch("/api/reminders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "remove-wishlist",
+              email: user.email,
+              productId,
+            }),
+          }).catch(() => {});
+        }
+      }
+    } catch {
+      // ignore sync error
+    }
   };
 
   const toggleWishlist = (product: Product): boolean => {

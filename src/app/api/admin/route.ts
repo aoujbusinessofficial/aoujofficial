@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { getServerSession } from "@/lib/auth/session";
 
@@ -191,6 +192,80 @@ export async function POST(req: NextRequest) {
         }));
 
         await supabase.from("product_images").insert(imgRows);
+      }
+
+      // Trigger automatic Back-in-Stock & Wishlist Price-Drop alerts if SMTP is configured
+      try {
+        const smtpHost = process.env.SMTP_HOST;
+        const smtpUser = process.env.SMTP_USER;
+        const smtpPass = process.env.SMTP_PASS;
+        if (smtpHost && smtpUser && smtpPass && productId) {
+          const smtpPort = process.env.SMTP_PORT ? Number(process.env.SMTP_PORT) : 587;
+          const smtpFrom = process.env.SMTP_FROM || `"AOUJ Haute Couture" <no-reply@aouj.atelier>`;
+          const transporter = nodemailer.createTransport({
+            host: smtpHost,
+            port: smtpPort,
+            secure: smtpPort === 465,
+            auth: { user: smtpUser, pass: smtpPass },
+          });
+
+          // 1. Back in stock alerts
+          if (Number(input.stock || 0) > 0) {
+            const { data: stockAlerts } = await supabase
+              .from("stock_alerts")
+              .select("*")
+              .eq("product_id", String(productId));
+
+            if (stockAlerts && stockAlerts.length > 0) {
+              for (const alert of stockAlerts) {
+                await transporter.sendMail({
+                  from: smtpFrom,
+                  to: alert.email,
+                  subject: `Back in Stock: ${input.name} | AOUJ Official`,
+                  html: `
+                    <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; background: #F4F0E8; border: 1px solid #D7D0C3; padding: 30px; color: #17212D;">
+                      <h2 style="margin: 0 0 12px 0; font-weight: normal; letter-spacing: 3px;">AOUJ</h2>
+                      <p style="font-size: 14px; color: #344354;">Good news! <strong>${input.name}</strong>${alert.size ? ` (${alert.size})` : ""} is now back in stock.</p>
+                      <a href="https://www.aoujofficial.com/products/${productId}" style="display: inline-block; margin-top: 14px; background: #17212D; color: #F4F0E8; padding: 10px 22px; text-decoration: none; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;">Shop Now</a>
+                    </div>
+                  `,
+                });
+              }
+              await supabase.from("stock_alerts").delete().eq("product_id", String(productId));
+            }
+          }
+
+          // 2. Wishlist price drop / sale alerts
+          const { data: wishAlerts } = await supabase
+            .from("wishlist_alerts")
+            .select("*")
+            .eq("product_id", String(productId));
+
+          if (wishAlerts && wishAlerts.length > 0) {
+            for (const w of wishAlerts) {
+              if (Number(input.price) < Number(w.saved_price)) {
+                await transporter.sendMail({
+                  from: smtpFrom,
+                  to: w.user_email,
+                  subject: `Price Drop on your Wishlist: ${input.name} | AOUJ Official`,
+                  html: `
+                    <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; background: #F4F0E8; border: 1px solid #D7D0C3; padding: 30px; color: #17212D;">
+                      <h2 style="margin: 0 0 12px 0; font-weight: normal; letter-spacing: 3px;">AOUJ</h2>
+                      <p style="font-size: 14px; color: #344354;">Your wishlisted piece <strong>${input.name}</strong> is now available at a reduced price of <strong>Rs. ${Number(input.price).toLocaleString()}</strong>.</p>
+                      <a href="https://www.aoujofficial.com/products/${productId}" style="display: inline-block; margin-top: 14px; background: #B89B68; color: #F4F0E8; padding: 10px 22px; text-decoration: none; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;">View Piece</a>
+                    </div>
+                  `,
+                });
+                await supabase
+                  .from("wishlist_alerts")
+                  .update({ saved_price: Number(input.price) })
+                  .eq("id", w.id);
+              }
+            }
+          }
+        }
+      } catch {
+        // Non-blocking alert dispatch
       }
 
       return NextResponse.json({ success: true });

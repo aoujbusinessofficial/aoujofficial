@@ -61,7 +61,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsLoaded(true);
   }, []);
 
-  // Save to localStorage whenever items change
+  // Save to localStorage whenever items change & sync abandoned cart for logged-in users
   useEffect(() => {
     if (isLoaded) {
       try {
@@ -69,6 +69,36 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } catch (e) {
         console.error("Failed to save cart to localStorage", e);
       }
+
+      const timer = setTimeout(() => {
+        try {
+          const userRaw = localStorage.getItem("aouj_user_session");
+          if (userRaw) {
+            const user = JSON.parse(userRaw);
+            if (user?.email) {
+              const currentSubtotal = items.reduce(
+                (acc, item) => acc + item.price * item.quantity,
+                0
+              );
+              fetch("/api/reminders", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: items.length > 0 ? "sync-cart" : "clear-cart",
+                  email: user.email,
+                  name: user.name,
+                  items,
+                  subtotal: currentSubtotal,
+                }),
+              }).catch(() => {});
+            }
+          }
+        } catch {
+          // ignore sync error
+        }
+      }, 1500);
+
+      return () => clearTimeout(timer);
     }
   }, [items, isLoaded]);
 
