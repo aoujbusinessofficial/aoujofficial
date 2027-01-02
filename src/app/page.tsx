@@ -8,12 +8,34 @@ import { InstagramSection } from "@/components/home/InstagramSection";
 import { Newsletter } from "@/components/home/Newsletter";
 import { Footer } from "@/components/layout/Footer";
 import { fetchCustomerProducts } from "@/services/catalogService";
+import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { Sparkles, ArrowRight } from "lucide-react";
 
 export const revalidate = 0;
 
+async function getSiteSections(): Promise<Record<string, string>> {
+  try {
+    const supabase = createAdminSupabaseClient();
+    if (!supabase) return {};
+    const { data, error } = await supabase
+      .from("site_sections")
+      .select("section_key, image_url");
+    if (error || !data) return {};
+    const map: Record<string, string> = {};
+    for (const row of data) {
+      map[row.section_key] = row.image_url;
+    }
+    return map;
+  } catch {
+    return {};
+  }
+}
+
 export default async function Home() {
-  const products = await fetchCustomerProducts();
+  const [products, sections] = await Promise.all([
+    fetchCustomerProducts(),
+    getSiteSections(),
+  ]);
   const newArrivals = products.filter((p) => p.badge === "NEW");
 
   const displayNew = newArrivals.length > 0 ? newArrivals : products.slice(0, 8);
@@ -25,10 +47,10 @@ export default async function Home() {
 
       <main className="flex-1 w-full">
         {/* 1. Hero Section */}
-        <Hero />
+        <Hero initialSections={sections} />
 
         {/* 2. Shop By Category (Women, Girls, Family) */}
-        <CategorySection />
+        <CategorySection initialSections={sections} />
 
         {/* 3. New Arrivals (Only from database) */}
         {displayNew.length > 0 ? (

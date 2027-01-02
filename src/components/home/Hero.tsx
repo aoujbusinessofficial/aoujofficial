@@ -64,9 +64,15 @@ const slides: HeroSlide[] = [
   },
 ];
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  initialSections?: Record<string, string>;
+}
+
+export const Hero: React.FC<HeroProps> = ({ initialSections }) => {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
-  const [customImages, setCustomImages] = useState<Record<string, string>>({});
+  const [customImages, setCustomImages] = useState<Record<string, string>>(
+    initialSections || {}
+  );
 
   const rawSlide = slides[currentSlideIndex];
   const activeSlide = {

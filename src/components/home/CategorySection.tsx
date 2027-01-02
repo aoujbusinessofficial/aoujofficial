@@ -8,7 +8,11 @@ import { motion } from "framer-motion";
 import { categoriesData } from "@/data/categories";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-export const CategorySection: React.FC = () => {
+interface CategorySectionProps {
+  initialSections?: Record<string, string>;
+}
+
+export const CategorySection: React.FC<CategorySectionProps> = ({ initialSections }) => {
   return (
     <section className="py-14 sm:py-20 bg-[#F4F0E8]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
@@ -37,9 +41,10 @@ export const CategorySection: React.FC = () => {
               >
                 {/* Background Image */}
                 <Image
-                  src={cat.image}
+                  src={initialSections?.[`category-${cat.id}`] || cat.image}
                   alt={`AOUJ ${cat.title} collection`}
                   fill
+                  unoptimized
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
