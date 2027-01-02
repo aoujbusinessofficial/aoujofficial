@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { X, Send } from "lucide-react";
 
 export function FloatingWhatsAppWidget() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [isClient, setIsClient] = useState(false);
@@ -62,7 +64,7 @@ export function FloatingWhatsAppWidget() {
     }
   };
 
-  if (!isClient) return null;
+  if (!isClient || pathname?.startsWith("/admin")) return null;
 
   const officialNumber = "923226224786";
   const advisorName = "Customer Care Team";
