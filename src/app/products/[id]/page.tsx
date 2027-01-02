@@ -11,6 +11,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductReviews } from "@/components/product/ProductReviews";
 import { WishlistButton } from "@/components/product/WishlistButton";
+import { NotifyMeBox } from "@/components/product/NotifyMeBox";
 import { RecentlyViewed, recordProductView } from "@/components/product/RecentlyViewed";
 import { FabricGuaranteeBadge } from "@/components/ui/FabricGuaranteeBadge";
 import { ReturnExchangeModal } from "@/components/ui/ReturnExchangeModal";
@@ -896,6 +897,15 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="p-2.5 bg-red-50 border border-red-200 text-red-700 text-xs font-sans flex items-center gap-2">
                   <span>Selected size is currently <strong>Out of Stock</strong>. Please select another available size or choose <em>Customized Size</em>.</span>
                 </div>
+              )}
+
+              {/* Back-in-Stock Notify Me Automation */}
+              {isSoldOut && (
+                <NotifyMeBox
+                  productId={product.id}
+                  productName={product.name}
+                  size={isSelectedSizeOutOfStock ? selectedSizeDescription : undefined}
+                />
               )}
 
               {/* Added to Bag confirmation banner */}
