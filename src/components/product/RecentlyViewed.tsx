@@ -4,7 +4,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Product } from "@/data/products";
-import { Clock, Eye, ArrowRight } from "lucide-react";
+import { fetchCustomerProducts } from "@/services/catalogService";
+import { Clock, Eye } from "lucide-react";
 
 interface RecentlyViewedProps {
   currentProductId?: string;
@@ -14,17 +15,41 @@ export function RecentlyViewed({ currentProductId }: RecentlyViewedProps) {
   const [recentProducts, setRecentProducts] = useState<Product[]>([]);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem("aouj_recently_viewed");
-      if (stored) {
+    let isMounted = true;
+
+    const loadRecentProducts = async () => {
+      try {
+        const stored = localStorage.getItem("aouj_recently_viewed");
+        if (!stored) return;
         const parsed: Product[] = JSON.parse(stored);
-        // Exclude the current product being viewed
-        const filtered = parsed.filter((item) => item.id !== currentProductId);
-        setRecentProducts(filtered.slice(0, 6));
+        if (!Array.isArray(parsed) || parsed.length === 0) return;
+
+        // Verify against live customer-visible products (excludes hidden or deleted products)
+        const liveProducts = await fetchCustomerProducts();
+        const liveMap = new Map(liveProducts.map((p) => [p.id, p]));
+
+        const validRecent = parsed
+          .filter((item) => liveMap.has(item.id))
+          .map((item) => liveMap.get(item.id)!);
+
+        // Prune hidden/deleted items from localStorage
+        if (validRecent.length !== parsed.length) {
+          localStorage.setItem("aouj_recently_viewed", JSON.stringify(validRecent));
+        }
+
+        const filtered = validRecent.filter((item) => item.id !== currentProductId);
+        if (isMounted) {
+          setRecentProducts(filtered.slice(0, 6));
+        }
+      } catch {
+        // Local storage or network error
       }
-    } catch {
-      // Local storage disabled or error
-    }
+    };
+
+    loadRecentProducts();
+    return () => {
+      isMounted = false;
+    };
   }, [currentProductId]);
 
   if (recentProducts.length === 0) return null;
