@@ -135,28 +135,28 @@ export const Hero: React.FC = () => {
               <p className="text-sm sm:text-base md:text-lg font-sans font-light text-[#344354] max-w-md leading-relaxed">
                 {activeSlide.subtitle}
               </p>
-
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2 sm:pt-4">
-                <Button
-                  variant="primary"
-                  size="md"
-                  href={activeSlide.primaryCtaHref}
-                  withArrow
-                >
-                  {activeSlide.primaryCtaText}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="md"
-                  href={activeSlide.secondaryCtaHref}
-                  withArrow
-                >
-                  {activeSlide.secondaryCtaText}
-                </Button>
-              </div>
             </motion.div>
           </AnimatePresence>
+
+          {/* Fixed CTAs */}
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-5 sm:pt-7">
+            <Button
+              variant="primary"
+              size="md"
+              href="/products?category=girls"
+              withArrow
+            >
+              SHOP GIRLS
+            </Button>
+            <Button
+              variant="outline"
+              size="md"
+              href="/products?category=family"
+              withArrow
+            >
+              SHOP FAMILY
+            </Button>
+          </div>
         </div>
       </div>
     </section>
