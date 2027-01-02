@@ -18,6 +18,7 @@ export interface AdminProductInput {
   isNewArrival?: boolean;
   isBestSeller?: boolean;
   isOnSale?: boolean;
+  isHidden?: boolean;
   saleDiscountPercent?: number;
   sizeInventory?: Record<string, number>;
   images: string[];
@@ -255,6 +256,19 @@ export const deleteProduct = async (productId: string): Promise<boolean> => {
     return Boolean(res.success);
   } catch {
     return false;
+  }
+};
+
+export const toggleProductVisibility = async (
+  productId: string,
+  isHidden: boolean
+): Promise<{ success: boolean; error?: string }> => {
+  if (!isSupabaseConfigured) return { success: false, error: "Database not connected" };
+  try {
+    const res = await callAdminApi("toggle-product-visibility", { productId, isHidden });
+    return { success: Boolean(res.success), error: res.error };
+  } catch (err: any) {
+    return { success: false, error: err.message };
   }
 };
 

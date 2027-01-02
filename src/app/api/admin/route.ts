@@ -124,6 +124,7 @@ export async function POST(req: NextRequest) {
         sizeInventory: p.size_inventory || {},
         isNewArrival: p.is_new_arrival,
         isBestSeller: p.is_best_seller,
+        isHidden: Boolean(p.is_hidden),
         images: (p.product_images || [])
           .sort((a: any, b: any) => a.display_order - b.display_order)
           .map((img: any) => img.url),
@@ -160,6 +161,7 @@ export async function POST(req: NextRequest) {
         is_new_arrival: Boolean(input.isNewArrival),
         is_best_seller: Boolean(input.isBestSeller),
         is_on_sale: Boolean(input.isOnSale),
+        is_hidden: Boolean(input.isHidden),
         sale_discount_percent: Number(input.saleDiscountPercent) || 0,
         size_inventory: input.sizeInventory || {},
       };
@@ -274,6 +276,15 @@ export async function POST(req: NextRequest) {
     if (action === "delete-product") {
       const { productId } = body;
       const { error } = await supabase.from("products").delete().eq("id", productId);
+      return NextResponse.json({ success: !error, error: error?.message });
+    }
+
+    if (action === "toggle-product-visibility") {
+      const { productId, isHidden } = body;
+      const { error } = await supabase
+        .from("products")
+        .update({ is_hidden: Boolean(isHidden) })
+        .eq("id", productId);
       return NextResponse.json({ success: !error, error: error?.message });
     }
 

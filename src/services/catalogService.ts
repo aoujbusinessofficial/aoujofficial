@@ -129,7 +129,9 @@ export async function fetchCustomerProducts(): Promise<Product[]> {
       return [];
     }
 
-    return (data || []).map(mapDbProductToProduct);
+    return (data || [])
+      .filter((p: any) => p.is_hidden !== true)
+      .map(mapDbProductToProduct);
   } catch (err) {
     console.error("fetchCustomerProducts exception:", err);
     return [];
@@ -171,11 +173,15 @@ export async function fetchProductByIdOrSlug(idOrSlug: string): Promise<Product 
           .eq("id", idOrSlug)
           .single();
 
-        if (secondTry) return mapDbProductToProduct(secondTry);
+        if (secondTry) {
+          if (secondTry.is_hidden === true) return null;
+          return mapDbProductToProduct(secondTry);
+        }
       }
       return null;
     }
 
+    if (data.is_hidden === true) return null;
     return mapDbProductToProduct(data);
   } catch (e) {
     console.error("fetchProductByIdOrSlug exception:", e);
@@ -206,10 +212,12 @@ export async function searchProducts(query: string): Promise<Product[]> {
           .limit(8);
 
         if (!error && data && data.length > 0) {
-          data.forEach((item: any) => {
-            const mapped = mapDbProductToProduct(item);
-            resultsMap.set(mapped.id, mapped);
-          });
+          data
+            .filter((item: any) => item.is_hidden !== true)
+            .forEach((item: any) => {
+              const mapped = mapDbProductToProduct(item);
+              resultsMap.set(mapped.id, mapped);
+            });
         }
       } catch (e) {
         console.error("searchProducts Supabase exception:", e);

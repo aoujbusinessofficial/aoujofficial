@@ -7,6 +7,7 @@ import {
   fetchAllAdminProducts,
   createOrUpdateProduct,
   deleteProduct,
+  toggleProductVisibility,
   AdminProductInput,
 } from "@/services/adminService";
 import {
@@ -26,6 +27,8 @@ import {
   ArrowRight,
   Star,
   Image as ImageIcon,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
@@ -58,6 +61,7 @@ export default function AdminProductsPage() {
   const [isNewArrival, setIsNewArrival] = useState(true);
   const [isBestSeller, setIsBestSeller] = useState(false);
   const [isOnSale, setIsOnSale] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const [saleDiscountPercent, setSaleDiscountPercent] = useState<number>(0);
   const [sizeInventory, setSizeInventory] = useState<Record<string, number>>({});
   
@@ -127,6 +131,7 @@ export default function AdminProductsPage() {
     setIsNewArrival(true);
     setIsBestSeller(false);
     setIsOnSale(false);
+    setIsHidden(false);
     setSaleDiscountPercent(0);
     setSizeInventory({
       "Small (S)": 5,
@@ -158,6 +163,7 @@ export default function AdminProductsPage() {
     setIsNewArrival(Boolean(p.isNewArrival));
     setIsBestSeller(Boolean(p.isBestSeller));
     setIsOnSale(Boolean(p.isOnSale));
+    setIsHidden(Boolean(p.isHidden));
     setSaleDiscountPercent(p.saleDiscountPercent || p.sale_discount_percent || 0);
     
     // Load size inventory or seed default
@@ -285,6 +291,7 @@ export default function AdminProductsPage() {
       isNewArrival,
       isBestSeller,
       isOnSale,
+      isHidden,
       saleDiscountPercent: Number(saleDiscountPercent) || 0,
       sizeInventory,
       images,
@@ -332,6 +339,21 @@ export default function AdminProductsPage() {
     if (ok) {
       setProducts((prev) => prev.filter((p) => p.id !== productId));
       setDeleteConfirmId(null);
+    }
+  };
+
+  const handleToggleVisibility = async (product: any) => {
+    const nextHidden = !product.isHidden;
+    setProducts((prev) =>
+      prev.map((p) => (p.id === product.id ? { ...p, isHidden: nextHidden } : p))
+    );
+    const res = await toggleProductVisibility(product.id, nextHidden);
+    if (!res.success) {
+      // Revert if failed
+      setProducts((prev) =>
+        prev.map((p) => (p.id === product.id ? { ...p, isHidden: !nextHidden } : p))
+      );
+      alert(res.error || "Could not update product visibility.");
     }
   };
 
@@ -563,11 +585,28 @@ export default function AdminProductsPage() {
                             BEST
                           </span>
                         )}
+                        {p.isHidden && (
+                          <span className="px-1.5 py-0.5 bg-[#17212D] text-[#F4F0E8] text-[9px] uppercase tracking-wider font-medium">
+                            HIDDEN
+                          </span>
+                        )}
                       </div>
                     </td>
 
                     <td className="py-3 px-4 text-right">
                       <div className="flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleVisibility(p)}
+                          className={`p-1.5 border cursor-pointer transition-colors ${
+                            p.isHidden
+                              ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D] hover:bg-[#344354]"
+                              : "text-[#17212D] hover:text-[#B89B68] hover:bg-[#F4F0E8] border-[#D7D0C3]"
+                          }`}
+                          title={p.isHidden ? "Unhide from Customers" : "Hide from Customers"}
+                        >
+                          {p.isHidden ? <EyeOff size={13} /> : <Eye size={13} />}
+                        </button>
                         <button
                           type="button"
                           onClick={() => openEditModal(p)}
@@ -1136,6 +1175,16 @@ export default function AdminProductsPage() {
                     className="accent-[#17212D]"
                   />
                   <span>Best Seller Badge</span>
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer col-span-2 pt-1 border-t border-[#D7D0C3]/60">
+                  <input
+                    type="checkbox"
+                    checked={isHidden}
+                    onChange={(e) => setIsHidden(e.target.checked)}
+                    className="accent-[#17212D]"
+                  />
+                  <span>Hide Product from Customers (Admin Only)</span>
                 </label>
               </div>
 
