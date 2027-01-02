@@ -196,7 +196,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Legal / Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-sans text-[#1E293B]">
-          <p>© 2026 Aouj. All rights reserved.</p>
+          <p>© 2027 Aouj. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
