@@ -66,8 +66,22 @@ const slides: HeroSlide[] = [
 
 export const Hero: React.FC = () => {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [customImages, setCustomImages] = useState<Record<string, string>>({});
 
-  const activeSlide = slides[currentSlideIndex];
+  const rawSlide = slides[currentSlideIndex];
+  const activeSlide = {
+    ...rawSlide,
+    image: customImages[`hero-${rawSlide.id}`] || rawSlide.image,
+  };
+
+  useEffect(() => {
+    fetch("/api/sections")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.sections) setCustomImages(data.sections);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {

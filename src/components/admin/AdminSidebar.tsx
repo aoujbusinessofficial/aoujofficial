@@ -16,6 +16,7 @@ import {
   X,
   ShieldCheck,
   User,
+  Image as ImageIcon,
 } from "lucide-react";
 
 export const AdminSidebar: React.FC = () => {
@@ -29,6 +30,7 @@ export const AdminSidebar: React.FC = () => {
     { label: "Products", href: "/admin/products", icon: <Package size={18} /> },
     { label: "Clients", href: "/admin/users", icon: <Users size={18} /> },
     { label: "Promos & Sale", href: "/admin/promos", icon: <Tag size={18} /> },
+    { label: "Section Images", href: "/admin/sections", icon: <ImageIcon size={18} /> },
     { label: "My Profile", href: "/admin/profile", icon: <User size={18} /> },
   ];
 
