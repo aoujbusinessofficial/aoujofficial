@@ -54,6 +54,25 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         } else {
           const parsed: AdminUser = JSON.parse(stored);
           if (parsed.role === "ADMIN") {
+            // Sync avatarUrl/fullName/phone from customer session if updated there
+            try {
+              const userStored = localStorage.getItem("aouj_user_session");
+              if (userStored) {
+                const userParsed = JSON.parse(userStored);
+                if (userParsed?.email === parsed.email) {
+                  if (userParsed.avatarUrl && !parsed.avatarUrl) {
+                    parsed.avatarUrl = userParsed.avatarUrl;
+                  } else if (userParsed.avatarUrl && userParsed.avatarUrl !== parsed.avatarUrl) {
+                    parsed.avatarUrl = userParsed.avatarUrl;
+                  }
+                  if (userParsed.name) parsed.fullName = userParsed.name;
+                  if (userParsed.phone !== undefined) parsed.phone = userParsed.phone;
+                  localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(parsed));
+                }
+              }
+            } catch {
+              // ignore storage sync error
+            }
             setAdmin(parsed);
           } else {
             localStorage.removeItem(ADMIN_STORAGE_KEY);
@@ -119,6 +138,25 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       };
       setAdmin(updated);
       localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(updated));
+      try {
+        const userStored = localStorage.getItem("aouj_user_session");
+        if (userStored) {
+          const userParsed = JSON.parse(userStored);
+          if (userParsed?.email === updated.email) {
+            localStorage.setItem(
+              "aouj_user_session",
+              JSON.stringify({
+                ...userParsed,
+                name: updated.fullName,
+                phone: updated.phone,
+                avatarUrl: updated.avatarUrl,
+              })
+            );
+          }
+        }
+      } catch {
+        // ignore storage sync error
+      }
       return { success: true };
     }
 
