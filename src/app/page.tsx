@@ -52,7 +52,7 @@ export default async function Home() {
               >
                 Couture Capsules in Curation
               </h3>
-              <p className="text-xs sm:text-sm font-sans text-[#344354]/80 leading-relaxed">
+              <p className="text-xs sm:text-sm font-sans text-[#1E293B] leading-relaxed">
                 Our artisans are tailoring bespoke heirlooms and seasonal pret. New pieces published in the Atelier Portal will appear here live.
               </p>
               <div className="pt-2">

@@ -68,7 +68,7 @@ export default function AdminUsersPage() {
           </h1>
         </div>
 
-        <div className="text-xs font-sans text-[#344354]/80">
+        <div className="text-xs font-sans text-[#1E293B]">
           Total Registered: <strong className="text-[#17212D]">{users.length}</strong>
         </div>
       </div>
@@ -78,7 +78,7 @@ export default function AdminUsersPage() {
         <Info size={18} className="text-[#B89B68] shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p className="font-semibold text-[#17212D]">Admin Access Management:</p>
-          <p className="text-[11px] leading-relaxed text-[#344354]/80">
+          <p className="text-[11px] leading-relaxed text-[#1E293B]">
             By default, all clients who register on the storefront receive the <span className="font-mono font-semibold">CUSTOMER</span> role. You can promote any trusted account to <span className="font-mono font-semibold text-[#B89B68]">ADMIN</span> below or directly inside your Supabase <span className="font-mono">profiles</span> table. Only accounts with the ADMIN role can access this atelier portal.
           </p>
         </div>
@@ -94,7 +94,7 @@ export default function AdminUsersPage() {
       {/* Search Bar */}
       <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-4 flex items-center justify-between">
         <div className="relative w-full max-w-sm">
-          <Search size={14} className="absolute left-3 top-3 text-[#344354]/50" />
+          <Search size={14} className="absolute left-3 top-3 text-[#1E293B]" />
           <input
             type="text"
             value={searchQuery}
@@ -108,14 +108,14 @@ export default function AdminUsersPage() {
       {/* Users Table */}
       <div className="bg-[#F4F0E8] border border-[#D7D0C3] overflow-hidden">
         {isLoading ? (
-          <div className="py-16 text-center text-xs font-sans text-[#344354]/70">
+          <div className="py-16 text-center text-xs font-sans text-[#1E293B]">
             Loading clients from Supabase...
           </div>
         ) : filteredUsers.length === 0 ? (
           <div className="py-16 text-center space-y-2">
             <Users size={32} className="mx-auto text-[#B89B68]" strokeWidth={1.5} />
             <p className="text-sm font-sans font-medium text-[#17212D]">No Clients Found</p>
-            <p className="text-xs font-sans text-[#344354]/70">
+            <p className="text-xs font-sans text-[#1E293B]">
               When customers sign up on the storefront, their accounts will appear here.
             </p>
           </div>
@@ -142,14 +142,14 @@ export default function AdminUsersPage() {
                         </div>
                         <div>
                           <p className="font-semibold text-[#17212D]">{user.fullName}</p>
-                          <p className="text-[10px] text-[#344354]/60 font-mono">{user.id.slice(0, 8)}...</p>
+                          <p className="text-[10px] text-[#1E293B] font-mono">{user.id.slice(0, 8)}...</p>
                         </div>
                       </div>
                     </td>
 
                     <td className="py-3 px-4">
                       <p className="text-[#17212D]">{user.email}</p>
-                      <p className="text-[11px] text-[#344354]/70">{user.phone || "No phone provided"}</p>
+                      <p className="text-[11px] text-[#1E293B]">{user.phone || "No phone provided"}</p>
                     </td>
 
                     <td className="py-3 px-4">
@@ -163,11 +163,11 @@ export default function AdminUsersPage() {
                           <span>L: {user.measurements.shirtLength || "-"}&quot;</span>
                         </div>
                       ) : (
-                        <span className="text-[10px] text-[#344354]/50 italic">None saved</span>
+                        <span className="text-[10px] text-[#1E293B] italic">None saved</span>
                       )}
                     </td>
 
-                    <td className="py-3 px-4 text-[#344354]/80">
+                    <td className="py-3 px-4 text-[#1E293B]">
                       {new Date(user.createdAt).toLocaleDateString("en-PK", {
                         year: "numeric",
                         month: "short",

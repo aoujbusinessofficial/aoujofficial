@@ -49,7 +49,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({
                       <li key={subItem.name}>
                         <Link
                           href={subItem.href}
-                          className="group inline-flex items-center gap-2 text-[13px] font-sans text-[#17212D]/80 hover:text-[#17212D] hover:translate-x-0.5 transition-all duration-200"
+                          className="group inline-flex items-center gap-2 text-[13px] font-sans text-[#17212D] hover:text-[#17212D] hover:translate-x-0.5 transition-all duration-200"
                         >
                           <span className="group-hover:text-[#B89B68] transition-colors">
                             {subItem.name}

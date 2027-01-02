@@ -111,7 +111,7 @@ export default function AdminDashboardPage() {
         {/* Metric 1: Revenue */}
         <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-5 sm:p-6 space-y-2">
           <div className="flex items-center justify-between text-[#B89B68]">
-            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#344354]/70">
+            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#1E293B]">
               TOTAL REVENUE
             </span>
             <DollarSign size={18} />
@@ -130,7 +130,7 @@ export default function AdminDashboardPage() {
         {/* Metric 2: Total Orders */}
         <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-5 sm:p-6 space-y-2">
           <div className="flex items-center justify-between text-[#B89B68]">
-            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#344354]/70">
+            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#1E293B]">
               ORDERS RECEIVED
             </span>
             <ShoppingBag size={18} />
@@ -149,7 +149,7 @@ export default function AdminDashboardPage() {
         {/* Metric 3: Active Products */}
         <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-5 sm:p-6 space-y-2">
           <div className="flex items-center justify-between text-[#B89B68]">
-            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#344354]/70">
+            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#1E293B]">
               CATALOG PRODUCTS
             </span>
             <Package size={18} />
@@ -171,7 +171,7 @@ export default function AdminDashboardPage() {
         {/* Metric 4: Registered Clients */}
         <div className="bg-[#F4F0E8] border border-[#D7D0C3] p-5 sm:p-6 space-y-2">
           <div className="flex items-center justify-between text-[#B89B68]">
-            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#344354]/70">
+            <span className="text-[10px] font-sans font-medium uppercase tracking-[0.2em] text-[#1E293B]">
               REGISTERED CLIENTS
             </span>
             <Users size={18} />
@@ -201,7 +201,7 @@ export default function AdminDashboardPage() {
             >
               Recent Customer Orders
             </h2>
-            <p className="text-xs font-sans text-[#344354]/70 mt-0.5">
+            <p className="text-xs font-sans text-[#1E293B] mt-0.5">
               Real-time feed of placed orders from storefront
             </p>
           </div>
@@ -215,14 +215,14 @@ export default function AdminDashboardPage() {
         </div>
 
         {isLoading ? (
-          <div className="py-12 text-center text-xs font-sans text-[#344354]/60">
+          <div className="py-12 text-center text-xs font-sans text-[#1E293B]">
             Loading recent orders from Supabase...
           </div>
         ) : orders.length === 0 ? (
           <div className="py-12 text-center space-y-2">
             <ShoppingBag size={28} className="mx-auto text-[#B89B68]" />
             <p className="text-sm font-sans font-medium text-[#17212D]">No Orders Yet</p>
-            <p className="text-xs font-sans text-[#344354]/70">
+            <p className="text-xs font-sans text-[#1E293B]">
               As soon as a client or guest places an order, it will appear here instantly.
             </p>
           </div>
@@ -248,7 +248,7 @@ export default function AdminDashboardPage() {
                     </td>
                     <td className="py-3 px-4">
                       <p className="font-medium text-[#17212D]">{order.customerName}</p>
-                      <p className="text-[11px] text-[#344354]/70">{order.customerPhone}</p>
+                      <p className="text-[11px] text-[#1E293B]">{order.customerPhone}</p>
                     </td>
                     <td className="py-3 px-4">{order.city}</td>
                     <td className="py-3 px-4">

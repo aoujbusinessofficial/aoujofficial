@@ -254,7 +254,7 @@ export default function CartPage() {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-6"
+          className="flex items-center gap-2 text-xs font-sans text-[#1E293B] mb-6"
         >
           <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
@@ -280,7 +280,7 @@ export default function CartPage() {
               Shopping Bag
             </h1>
           </div>
-          <div className="text-xs font-sans text-[#344354]/80">
+          <div className="text-xs font-sans text-[#1E293B]">
             Total Items: <span className="font-semibold text-[#17212D]">{totalCount}</span>
           </div>
         </div>
@@ -298,7 +298,7 @@ export default function CartPage() {
               >
                 Your Shopping Bag is Empty
               </h2>
-              <p className="text-xs font-sans text-[#344354]/80 mt-2 leading-relaxed">
+              <p className="text-xs font-sans text-[#1E293B] mt-2 leading-relaxed">
                 You haven&apos;t added any luxury pieces to your bag yet. Explore our curated collections for women, girls (New Born to XL), and matching family coordinates.
               </p>
             </div>
@@ -372,7 +372,7 @@ export default function CartPage() {
                         </Link>
 
                         {/* Color */}
-                        <div className="flex items-center gap-2 text-xs font-sans text-[#344354]/80">
+                        <div className="flex items-center gap-2 text-xs font-sans text-[#1E293B]">
                           <span>Color:</span>
                           <span className="font-medium text-[#17212D]">{item.color}</span>
                           {item.colorHex && (
@@ -455,7 +455,7 @@ export default function CartPage() {
                         </div>
 
                         {/* Price per item */}
-                        <div className="text-xs font-sans text-[#344354]/80">
+                        <div className="text-xs font-sans text-[#1E293B]">
                           Unit Price: <span className="font-medium text-[#17212D]">{formatPrice(item.price)}</span>
                         </div>
                       </div>
@@ -517,7 +517,7 @@ export default function CartPage() {
                 <button
                   type="button"
                   onClick={clearCart}
-                  className="text-xs font-sans text-[#344354]/70 hover:text-[#9E5B4B] cursor-pointer"
+                  className="text-xs font-sans text-[#1E293B] hover:text-[#9E5B4B] cursor-pointer"
                 >
                   Clear Bag
                 </button>
@@ -560,7 +560,7 @@ export default function CartPage() {
                   <span>Estimated Total</span>
                   <span>{formatPrice(finalPayable)}</span>
                 </div>
-                <p className="text-[10px] text-[#344354]/70 italic leading-normal">
+                <p className="text-[10px] text-[#1E293B] italic leading-normal">
                   Handcrafted pieces are fulfilled within 20-30 working days. Cash on delivery available across Pakistan.
                 </p>
               </div>
@@ -622,7 +622,7 @@ export default function CartPage() {
               </button>
 
               {/* Trust Badges */}
-              <div className="space-y-2.5 pt-2 border-t border-[#D7D0C3]/60 text-[11px] font-sans text-[#344354]/80">
+              <div className="space-y-2.5 pt-2 border-t border-[#D7D0C3]/60 text-[11px] font-sans text-[#1E293B]">
                 <div className="flex items-start gap-2">
                   <Truck size={14} className="text-[#B89B68] shrink-0 mt-0.5" />
                   <span><strong>Delivery:</strong> Handcrafted &amp; fulfilled in <strong>20-30 working days</strong> (Mon-Fri)</span>
@@ -660,7 +660,7 @@ export default function CartPage() {
                 >
                   Order Placed Successfully!
                 </h3>
-                <p className="text-xs sm:text-sm font-sans text-[#344354]/80 max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm font-sans text-[#1E293B] max-w-md mx-auto leading-relaxed">
                   Thank you, <strong>{customerName}</strong>! Your order for AOUJ heirloom pieces has been saved directly to our database. A confirmation receipt has been dispatched to <strong>{customerEmail}</strong>.
                 </p>
                 {confirmedOrderNumber && (
@@ -737,7 +737,7 @@ export default function CartPage() {
                       setWhatsappUrl("");
                       setOrderSummaryAmounts({ total: 0, advance: 0, remaining: 0 });
                     }}
-                    className="text-xs font-sans text-[#344354]/70 underline hover:text-[#17212D]"
+                    className="text-xs font-sans text-[#1E293B] underline hover:text-[#17212D]"
                   >
                     Return to Homepage
                   </Link>
@@ -757,7 +757,7 @@ export default function CartPage() {
                     >
                       Customer &amp; Shipping Details
                     </h3>
-                    <p className="text-[10px] text-[#344354]/70 font-sans mt-0.5">
+                    <p className="text-[10px] text-[#1E293B] font-sans mt-0.5">
                       {isAuthenticated
                         ? `Logged in as ${user?.name}`
                         : "Guest Checkout • 100% Secure database record"}
@@ -914,7 +914,7 @@ export default function CartPage() {
                               Advance Required
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#344354]/80 mt-1 leading-relaxed">
+                          <p className="text-[11px] text-[#1E293B] mt-1 leading-relaxed">
                             Pay the remaining amount to courier rider at your doorstep upon delivery.
                           </p>
                         </div>
@@ -945,7 +945,7 @@ export default function CartPage() {
                               Instant Priority
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#344354]/80 mt-1 leading-relaxed">
+                          <p className="text-[11px] text-[#1E293B] mt-1 leading-relaxed">
                             Transfer directly from any Banking App, EasyPaisa, or JazzCash to our Meezan Bank account and share the receipt on WhatsApp.
                           </p>
                         </div>
@@ -1000,7 +1000,7 @@ export default function CartPage() {
                             <Building2 size={13} />
                             Official Atelier Bank Account
                           </span>
-                          <span className="text-[10px] text-[#344354]/70 font-sans">
+                          <span className="text-[10px] text-[#1E293B] font-sans">
                             Instant Verification
                           </span>
                         </div>
@@ -1051,7 +1051,7 @@ export default function CartPage() {
                       {formatPrice(finalPayable)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] font-sans text-[#344354]/80">
+                  <div className="flex items-center justify-between text-[11px] font-sans text-[#1E293B]">
                     <span className="flex items-center gap-1">
                       <ShieldCheck size={13} className="text-[#B89B68]" /> 72-Hours Exchange Protection
                     </span>

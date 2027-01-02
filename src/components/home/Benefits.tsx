@@ -42,7 +42,7 @@ export const Benefits: React.FC = () => {
               <h4 className="text-[11px] sm:text-xs font-sans font-medium uppercase tracking-[0.2em] text-[#17212D]">
                 {benefit.title}
               </h4>
-              <p className="text-xs font-sans font-light text-[#344354]/70 mt-1 max-w-[200px]">
+              <p className="text-xs font-sans font-normal text-[#1E293B] mt-1 max-w-[200px]">
                 {benefit.description}
               </p>
             </motion.div>

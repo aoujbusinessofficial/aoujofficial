@@ -19,7 +19,7 @@ export default function WishlistPage() {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-6"
+          className="flex items-center gap-2 text-xs font-sans text-[#1E293B] mb-6"
         >
           <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
@@ -69,7 +69,7 @@ export default function WishlistPage() {
               >
                 Your Wishlist is Empty
               </h2>
-              <p className="text-xs font-sans text-[#344354]/80 leading-relaxed">
+              <p className="text-xs font-sans text-[#1E293B] leading-relaxed">
                 Explore our pret, festive lawn, and matching family collections to save your favorite heirloom pieces.
               </p>
             </div>

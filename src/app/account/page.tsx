@@ -198,7 +198,7 @@ export default function AccountPage() {
       <main className="flex-1 w-full py-10 sm:py-16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-8">
+          <div className="flex items-center gap-2 text-xs font-sans text-[#1E293B] mb-8">
             <Link href="/" className="hover:text-[#B89B68] transition-colors">
               Home
             </Link>
@@ -225,7 +225,7 @@ export default function AccountPage() {
                 >
                   Account Access
                 </h1>
-                <p className="text-xs sm:text-sm font-sans font-light text-[#344354]/80 max-w-md mx-auto mt-2 leading-relaxed">
+                <p className="text-xs sm:text-sm font-sans font-normal text-[#1E293B] max-w-md mx-auto mt-2 leading-relaxed">
                   Sign in or create an account to view your saved bespoke measurements, or feel free to continue shopping as a guest anytime.
                 </p>
               </div>
@@ -299,7 +299,7 @@ export default function AccountPage() {
                         {user?.role === "ADMIN" ? "Master Admin" : "Client Member"}
                       </span>
                     </div>
-                    <p className="text-xs font-sans text-[#344354]/70 mt-0.5">{user?.email}</p>
+                    <p className="text-xs font-sans text-[#1E293B] mt-0.5">{user?.email}</p>
                     {avatarMessage && (
                       <p
                         className={`text-[11px] font-sans mt-1 ${
@@ -337,7 +337,7 @@ export default function AccountPage() {
                   className={`pb-3 text-xs sm:text-[13px] font-sans uppercase tracking-[0.18em] transition-colors cursor-pointer border-b-2 flex items-center gap-2 whitespace-nowrap ${
                     activeTab === "profile"
                       ? "border-[#17212D] text-[#17212D] font-medium"
-                      : "border-transparent text-[#344354]/60 hover:text-[#17212D]"
+                      : "border-transparent text-[#1E293B] hover:text-[#17212D]"
                   }`}
                 >
                   <User size={15} />
@@ -350,7 +350,7 @@ export default function AccountPage() {
                   className={`pb-3 text-xs sm:text-[13px] font-sans uppercase tracking-[0.18em] transition-colors cursor-pointer border-b-2 flex items-center gap-2 whitespace-nowrap ${
                     activeTab === "measurements"
                       ? "border-[#17212D] text-[#17212D] font-medium"
-                      : "border-transparent text-[#344354]/60 hover:text-[#17212D]"
+                      : "border-transparent text-[#1E293B] hover:text-[#17212D]"
                   }`}
                 >
                   <Ruler size={15} />
@@ -363,7 +363,7 @@ export default function AccountPage() {
                   className={`pb-3 text-xs sm:text-[13px] font-sans uppercase tracking-[0.18em] transition-colors cursor-pointer border-b-2 flex items-center gap-2 whitespace-nowrap ${
                     activeTab === "orders"
                       ? "border-[#17212D] text-[#17212D] font-medium"
-                      : "border-transparent text-[#344354]/60 hover:text-[#17212D]"
+                      : "border-transparent text-[#1E293B] hover:text-[#17212D]"
                   }`}
                 >
                   <Package size={15} />
@@ -399,7 +399,7 @@ export default function AccountPage() {
                         <p className="text-xs font-sans font-medium uppercase tracking-wider text-[#17212D]">
                           Profile Picture / Avatar
                         </p>
-                        <p className="text-[11px] font-sans text-[#344354]/70 mt-0.5">
+                        <p className="text-[11px] font-sans text-[#1E293B] mt-0.5">
                           Stored securely in your Supabase database profile.
                         </p>
                       </div>
@@ -463,7 +463,7 @@ export default function AccountPage() {
                           Full Name *
                         </label>
                         <div className="relative flex items-center">
-                          <User size={15} className="absolute left-3 text-[#344354]/50" />
+                          <User size={15} className="absolute left-3 text-[#1E293B]" />
                           <input
                             id="client-fullname"
                             type="text"
@@ -492,7 +492,7 @@ export default function AccountPage() {
                           type="email"
                           value={user?.email || ""}
                           disabled
-                          className="w-full bg-[#F4F0E8] border border-[#D7D0C3]/60 py-2.5 px-3 text-xs font-sans text-[#344354]/60 cursor-not-allowed"
+                          className="w-full bg-[#F4F0E8] border border-[#D7D0C3]/60 py-2.5 px-3 text-xs font-sans text-[#1E293B] cursor-not-allowed"
                         />
                       </div>
 
@@ -590,7 +590,7 @@ export default function AccountPage() {
                             <button
                               type="button"
                               onClick={() => setShowCurrentPass(!showCurrentPass)}
-                              className="absolute right-2.5 text-[#344354]/60 hover:text-[#17212D]"
+                              className="absolute right-2.5 text-[#1E293B] hover:text-[#17212D]"
                             >
                               {showCurrentPass ? <EyeOff size={14} /> : <Eye size={14} />}
                             </button>
@@ -618,7 +618,7 @@ export default function AccountPage() {
                             <button
                               type="button"
                               onClick={() => setShowNewPass(!showNewPass)}
-                              className="absolute right-2.5 text-[#344354]/60 hover:text-[#17212D]"
+                              className="absolute right-2.5 text-[#1E293B] hover:text-[#17212D]"
                             >
                               {showNewPass ? <EyeOff size={14} /> : <Eye size={14} />}
                             </button>
@@ -676,7 +676,7 @@ export default function AccountPage() {
                     >
                       Bespoke Tailoring Profile
                     </h2>
-                    <p className="text-xs font-sans text-[#344354]/80 mt-1">
+                    <p className="text-xs font-sans text-[#1E293B] mt-1">
                       Save your exact measurements here. When choosing the &ldquo;Custom Size&rdquo; option on any outfit, our master tailors will craft the garment to these exact dimensions.
                     </p>
                   </div>
@@ -767,7 +767,7 @@ export default function AccountPage() {
                     <p className="text-xs font-sans font-medium uppercase tracking-widest text-[#17212D]">
                       No Orders Placed Yet
                     </p>
-                    <p className="text-xs font-sans text-[#344354]/70 max-w-sm mx-auto">
+                    <p className="text-xs font-sans text-[#1E293B] max-w-sm mx-auto">
                       Your purchase archive will appear here once you place your first order.
                     </p>
                     <div className="pt-2">

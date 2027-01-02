@@ -134,7 +134,7 @@ export const Header: React.FC = () => {
               <form onSubmit={handleSearchSubmit} className="w-full relative">
                 <Search
                   size={14}
-                  className="absolute left-2.5 top-2.5 text-[#344354]/50 pointer-events-none"
+                  className="absolute left-2.5 top-2.5 text-[#1E293B] pointer-events-none"
                 />
                 <input
                   type="text"
@@ -144,7 +144,7 @@ export const Header: React.FC = () => {
                   }}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search pret, lawn, suits..."
-                  className="w-full bg-transparent border-b border-[#D7D0C3]/70 text-[11px] font-sans py-1.5 pl-7 pr-7 text-[#17212D] placeholder:text-[#344354]/50 focus:outline-none focus:border-[#B89B68] transition-colors"
+                  className="w-full bg-transparent border-b border-[#D7D0C3]/70 text-[11px] font-sans py-1.5 pl-7 pr-7 text-[#17212D] placeholder:text-[#1E293B] focus:outline-none focus:border-[#B89B68] transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -153,7 +153,7 @@ export const Header: React.FC = () => {
                       setSearchQuery("");
                       setShowSuggestions(false);
                     }}
-                    className="absolute right-1.5 top-2 text-[#344354]/50 hover:text-[#17212D] cursor-pointer"
+                    className="absolute right-1.5 top-2 text-[#1E293B] hover:text-[#17212D] cursor-pointer"
                   >
                     <X size={13} />
                   </button>
@@ -167,13 +167,13 @@ export const Header: React.FC = () => {
                     <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#B89B68] font-semibold flex items-center gap-1.5">
                       {isSearching ? "Searching Atelier..." : "Matching Creations"}
                     </span>
-                    <span className="text-[10px] font-mono text-[#344354]/60">
+                    <span className="text-[10px] font-mono text-[#1E293B]">
                       {searchResults.length} found
                     </span>
                   </div>
 
                   {isSearching ? (
-                    <div className="py-6 text-center text-xs font-sans text-[#344354]/60">
+                    <div className="py-6 text-center text-xs font-sans text-[#1E293B]">
                       <div className="w-5 h-5 border-2 border-[#B89B68] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                       Searching luxury collection...
                     </div>
@@ -221,7 +221,7 @@ export const Header: React.FC = () => {
                       ))}
                     </div>
                   ) : (
-                    <div className="py-6 text-center text-xs font-sans text-[#344354]/70 space-y-1">
+                    <div className="py-6 text-center text-xs font-sans text-[#1E293B] space-y-1">
                       <p>No creations match &ldquo;{searchQuery}&rdquo;</p>
                       <p className="text-[10px] text-[#B89B68]">
                         Try searching for &quot;Silk&quot;, &quot;Lawn&quot;, or &quot;Embroidered&quot;

@@ -95,7 +95,7 @@ export default function ContactPage() {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-8"
+          className="flex items-center gap-2 text-xs font-sans text-[#1E293B] mb-8"
         >
           <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
@@ -115,7 +115,7 @@ export default function ContactPage() {
           >
             Contact &amp; Assistance
           </h1>
-          <p className="mt-3 text-xs sm:text-sm font-sans text-[#344354]/80 max-w-2xl leading-relaxed">
+          <p className="mt-3 text-xs sm:text-sm font-sans text-[#1E293B] max-w-2xl leading-relaxed">
             At AOUJ Atelier, every stitch and silhouette is crafted with unwavering dedication. If you have inquiries regarding your bespoke orders, sizing adjustments, payment verifications, or complaints, our dedicated concierge team is at your immediate service.
           </p>
         </div>
@@ -240,7 +240,7 @@ export default function ContactPage() {
               >
                 Send Us A Direct Query
               </h2>
-              <p className="text-xs font-sans text-[#344354]/70 mt-1">
+              <p className="text-xs font-sans text-[#1E293B] mt-1">
                 Fill out the form below. Your message will be routed directly to our priority support inbox at <span className="font-semibold text-[#17212D]">{officialEmail}</span>.
               </p>
             </div>
@@ -256,7 +256,7 @@ export default function ContactPage() {
                 >
                   Inquiry Dispatched Successfully
                 </h3>
-                <p className="text-xs sm:text-sm font-sans text-[#344354]/80 max-w-md mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm font-sans text-[#1E293B] max-w-md mx-auto leading-relaxed">
                   Thank you, <strong>{name}</strong>. Your query has been routed to our concierge team. You will receive an official response on your email (<strong>{email}</strong>) within 24 business hours.
                 </p>
                 <div className="pt-4 flex justify-center gap-4">
@@ -378,7 +378,7 @@ export default function ContactPage() {
                   </button>
                 </div>
 
-                <p className="text-[10px] text-[#344354]/60 text-center font-sans">
+                <p className="text-[10px] text-[#1E293B] text-center font-sans">
                   🔒 Your information is confidential and strictly handled under AOUJ Atelier privacy standards.
                 </p>
               </form>

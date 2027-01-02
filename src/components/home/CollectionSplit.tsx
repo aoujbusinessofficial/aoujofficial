@@ -38,7 +38,7 @@ export const CollectionSplit: React.FC = () => {
                 <br />
                 COLLECTION
               </h3>
-              <p className="text-xs sm:text-sm font-sans font-light text-[#344354] leading-relaxed">
+              <p className="text-xs sm:text-sm font-sans font-normal text-[#344354] leading-relaxed">
                 Modern elegance for the modern woman.
               </p>
               <div className="pt-2">
@@ -83,7 +83,7 @@ export const CollectionSplit: React.FC = () => {
                 <br />
                 COLLECTION
               </h3>
-              <p className="text-xs sm:text-sm font-sans font-light text-[#344354] leading-relaxed">
+              <p className="text-xs sm:text-sm font-sans font-normal text-[#344354] leading-relaxed">
                 Little styles for cherished memories &amp; matching family moments.
               </p>
               <div className="pt-2">

@@ -69,7 +69,7 @@ export const OrderInvoiceModal: React.FC<OrderInvoiceModalProps> = ({
               <p className="text-[10px] uppercase font-sans tracking-[0.3em] text-[#B89B68] font-semibold mt-0.5">
                 HAUTE COUTURE &amp; HEIRLOOM ATELIER
               </p>
-              <p className="text-xs font-sans text-[#344354]/70 mt-2 leading-relaxed">
+              <p className="text-xs font-sans text-[#1E293B] mt-2 leading-relaxed">
                 Gujrat, Punjab, Pakistan
                 <br />
                 Concierge: +92 322 6224786 | aoujbusinessofficial@gmail.com
@@ -83,11 +83,11 @@ export const OrderInvoiceModal: React.FC<OrderInvoiceModalProps> = ({
               <p className="font-mono text-sm font-semibold text-[#17212D] pt-1">
                 {order.orderNumber}
               </p>
-              <p className="text-xs font-sans text-[#344354]/70">Date: {invoiceDate}</p>
-              <p className="text-xs font-sans text-[#344354]/70">
+              <p className="text-xs font-sans text-[#1E293B]">Date: {invoiceDate}</p>
+              <p className="text-xs font-sans text-[#1E293B]">
                 Payment: <strong className="text-[#17212D]">{order.paymentMethod}</strong>
               </p>
-              <p className="text-xs font-sans text-[#344354]/70">
+              <p className="text-xs font-sans text-[#1E293B]">
                 Status: <strong className="text-emerald-700">{order.orderStatus}</strong>
               </p>
             </div>
@@ -104,7 +104,7 @@ export const OrderInvoiceModal: React.FC<OrderInvoiceModalProps> = ({
               {order.customerEmail && (
                 <p className="text-[#344354]">Email: {order.customerEmail}</p>
               )}
-              <p className="text-[11px] text-[#344354]/60 mt-1">
+              <p className="text-[11px] text-[#1E293B] mt-1">
                 Type: {order.isGuest ? "Guest Client" : "Registered Member"}
               </p>
             </div>
@@ -157,7 +157,7 @@ export const OrderInvoiceModal: React.FC<OrderInvoiceModalProps> = ({
                 <tbody className="divide-y divide-[#D7D0C3]/60">
                   {order.items.map((item, index) => (
                     <tr key={index} className="hover:bg-[#F4F0E8]">
-                      <td className="p-3 text-[#344354]/60 font-mono text-[11px]">
+                      <td className="p-3 text-[#1E293B] font-mono text-[11px]">
                         {index + 1}
                       </td>
                       <td className="p-3 font-semibold text-[#17212D]">
@@ -214,7 +214,7 @@ export const OrderInvoiceModal: React.FC<OrderInvoiceModalProps> = ({
               <p className="text-[#344354] leading-relaxed">
                 All AOUJ garments are inspected by our master tailors before sealed dispatch. Please keep cash ready for the courier agent upon arrival.
               </p>
-              <p className="text-[11px] text-[#344354]/70">
+              <p className="text-[11px] text-[#1E293B]">
                 Tracking Link: https://aouj.atelier/track-order?order={order.orderNumber}
               </p>
             </div>
@@ -244,7 +244,7 @@ export const OrderInvoiceModal: React.FC<OrderInvoiceModalProps> = ({
           </div>
 
           {/* Footer Monogram & Sign */}
-          <div className="text-center pt-6 border-t border-[#D7D0C3]/60 text-xs font-sans text-[#344354]/60">
+          <div className="text-center pt-6 border-t border-[#D7D0C3]/60 text-xs font-sans text-[#1E293B]">
             <p className="tracking-widest uppercase text-[10px] text-[#B89B68] font-medium">
               Thank you for trusting AOUJ Atelier
             </p>

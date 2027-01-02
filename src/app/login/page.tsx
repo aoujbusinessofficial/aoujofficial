@@ -200,7 +200,7 @@ export default function LoginPage() {
                 <p className="text-xs font-sans font-medium uppercase tracking-[0.16em] text-[#17212D]">
                   Account Creation is Entirely Optional
                 </p>
-                <p className="text-xs font-sans text-[#344354]/80 mt-0.5">
+                <p className="text-xs font-sans text-[#1E293B] mt-0.5">
                   You do not need an account to browse, select sizes, or checkout. Guest orders are always welcome.
                 </p>
               </div>
@@ -230,7 +230,7 @@ export default function LoginPage() {
                   >
                     Sign In
                   </h1>
-                  <p className="text-xs sm:text-sm font-sans font-light text-[#344354]/80 mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm font-sans font-normal text-[#1E293B] mt-2 leading-relaxed">
                     Enter your email and password to access your account. Administrators will be automatically routed to the Atelier Admin Suite.
                   </p>
                 </div>
@@ -297,7 +297,7 @@ export default function LoginPage() {
                       Email Address
                     </label>
                     <div className="relative flex items-center">
-                      <Mail size={15} className="absolute left-3 text-[#344354]/50" />
+                      <Mail size={15} className="absolute left-3 text-[#1E293B]" />
                       <input
                         id="email"
                         type="email"
@@ -332,7 +332,7 @@ export default function LoginPage() {
                       </button>
                     </div>
                     <div className="relative flex items-center">
-                      <Lock size={15} className="absolute left-3 text-[#344354]/50" />
+                      <Lock size={15} className="absolute left-3 text-[#1E293B]" />
                       <input
                         id="password"
                         type={showPassword ? "text" : "password"}
@@ -346,7 +346,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 text-[#344354]/60 hover:text-[#17212D] cursor-pointer"
+                        className="absolute right-3 text-[#1E293B] hover:text-[#17212D] cursor-pointer"
                         aria-label={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -363,7 +363,7 @@ export default function LoginPage() {
                       onChange={(e) => setRememberMe(e.target.checked)}
                       className="w-4 h-4 rounded border-[#D7D0C3] text-[#B89B68] focus:ring-[#B89B68] accent-[#B89B68]"
                     />
-                    <label htmlFor="rememberMe" className="text-xs font-sans text-[#344354]/80 select-none cursor-pointer">
+                    <label htmlFor="rememberMe" className="text-xs font-sans text-[#1E293B] select-none cursor-pointer">
                       Keep me signed in on this device
                     </label>
                   </div>
@@ -383,7 +383,7 @@ export default function LoginPage() {
 
                 <div className="relative flex items-center justify-center my-6">
                   <div className="border-t border-[#D7D0C3] w-full" />
-                  <span className="bg-[#F4F0E8] px-3 text-[10px] uppercase tracking-[0.2em] font-sans text-[#344354]/60 absolute">
+                  <span className="bg-[#F4F0E8] px-3 text-[10px] uppercase tracking-[0.2em] font-sans text-[#1E293B] absolute">
                     OR
                   </span>
                 </div>
@@ -402,7 +402,7 @@ export default function LoginPage() {
 
                 {/* Register Link */}
                 <div className="text-center pt-2">
-                  <p className="text-xs font-sans text-[#344354]/80">
+                  <p className="text-xs font-sans text-[#1E293B]">
                     New to AOUJ?{" "}
                     <Link
                       href="/signup"
@@ -448,7 +448,7 @@ export default function LoginPage() {
                     <ShieldCheck size={16} className="text-[#B89B68] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium text-[#17212D]">Encrypted Password Protection</p>
-                      <p className="text-[11px] text-[#344354]/75">
+                      <p className="text-[11px] text-[#1E293B]">
                         SHA-256 cryptographic security with automatic 3-attempt lockout.
                       </p>
                     </div>
@@ -458,7 +458,7 @@ export default function LoginPage() {
                     <KeyRound size={16} className="text-[#B89B68] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium text-[#17212D]">Instant 6-Digit Email OTP Reset</p>
-                      <p className="text-[11px] text-[#344354]/75">
+                      <p className="text-[11px] text-[#1E293B]">
                         Regain immediate access by verifying your email with a one-time passcode.
                       </p>
                     </div>
@@ -468,7 +468,7 @@ export default function LoginPage() {
                     <UserCheck size={16} className="text-[#B89B68] shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium text-[#17212D]">Role-Based Atelier Access</p>
-                      <p className="text-[11px] text-[#344354]/75">
+                      <p className="text-[11px] text-[#1E293B]">
                         Administrators automatically access the executive suite upon sign in.
                       </p>
                     </div>
@@ -476,7 +476,7 @@ export default function LoginPage() {
                 </div>
 
                 <div className="pt-4 border-t border-[#D7D0C3]/60">
-                  <p className="text-[11px] font-sans italic text-[#344354]/70">
+                  <p className="text-[11px] font-sans italic text-[#1E293B]">
                     Guest checkout remains 100% available at any time without creating an account.
                   </p>
                 </div>
@@ -532,7 +532,7 @@ export default function LoginPage() {
                 <div className="p-2 bg-[#F4F0E8] border border-[#D7D0C3] text-center font-mono text-base font-bold tracking-widest text-[#17212D]">
                   {generatedOTP}
                 </div>
-                <p className="text-[10px] text-[#344354]/70 italic text-center">
+                <p className="text-[10px] text-[#1E293B] italic text-center">
                   Enter this code below to authorize your new password. (Valid for 15 minutes)
                 </p>
               </div>
@@ -548,7 +548,7 @@ export default function LoginPage() {
             {forgotStep === "request" ? (
               /* Step 1: Request Email OTP Form */
               <form onSubmit={handleRequestOTP} className="space-y-4 text-xs font-sans">
-                <p className="text-[#344354]/80 leading-relaxed">
+                <p className="text-[#1E293B] leading-relaxed">
                   Enter your registered account email address. We will generate and send a secure 6-digit OTP code to verify your identity.
                 </p>
 

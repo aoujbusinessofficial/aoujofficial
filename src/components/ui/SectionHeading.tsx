@@ -50,7 +50,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           {title}
         </h2>
         {subtitle && (
-          <p className="text-sm sm:text-base font-sans font-light text-[#344354]/80 mt-1.5">
+          <p className="text-sm sm:text-base font-sans font-normal text-[#1E293B] mt-1.5">
             {subtitle}
           </p>
         )}

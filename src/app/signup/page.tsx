@@ -95,7 +95,7 @@ export default function SignupPage() {
                 <p className="text-xs font-sans font-medium uppercase tracking-[0.16em] text-[#17212D]">
                   Account Creation is Optional
                 </p>
-                <p className="text-xs font-sans text-[#344354]/80 mt-0.5">
+                <p className="text-xs font-sans text-[#1E293B] mt-0.5">
                   You can purchase any outfit, select custom sizes, and complete your order without making an account.
                 </p>
               </div>
@@ -125,7 +125,7 @@ export default function SignupPage() {
                   >
                     Create an Account
                   </h1>
-                  <p className="text-xs sm:text-sm font-sans font-light text-[#344354]/80 mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm font-sans font-normal text-[#1E293B] mt-2 leading-relaxed">
                     Enjoy faster checkouts, saved custom measurements, and tailored private previews. (Always optional)
                   </p>
                 </div>
@@ -153,7 +153,7 @@ export default function SignupPage() {
                       Full Name *
                     </label>
                     <div className="relative flex items-center">
-                      <User size={15} className="absolute left-3 text-[#344354]/50" />
+                      <User size={15} className="absolute left-3 text-[#1E293B]" />
                       <input
                         id="fullname"
                         type="text"
@@ -175,7 +175,7 @@ export default function SignupPage() {
                       Email Address *
                     </label>
                     <div className="relative flex items-center">
-                      <Mail size={15} className="absolute left-3 text-[#344354]/50" />
+                      <Mail size={15} className="absolute left-3 text-[#1E293B]" />
                       <input
                         id="email"
                         type="email"
@@ -197,10 +197,10 @@ export default function SignupPage() {
                       >
                         Mobile / WhatsApp (Optional)
                       </label>
-                      <span className="text-[10px] text-[#344354]/60 font-sans">For delivery updates</span>
+                      <span className="text-[10px] text-[#1E293B] font-sans">For delivery updates</span>
                     </div>
                     <div className="relative flex items-center">
-                      <Phone size={15} className="absolute left-3 text-[#344354]/50" />
+                      <Phone size={15} className="absolute left-3 text-[#1E293B]" />
                       <input
                         id="phone"
                         type="tel"
@@ -221,7 +221,7 @@ export default function SignupPage() {
                       Create Password *
                     </label>
                     <div className="relative flex items-center">
-                      <Lock size={15} className="absolute left-3 text-[#344354]/50" />
+                      <Lock size={15} className="absolute left-3 text-[#1E293B]" />
                       <input
                         id="password"
                         type={showPassword ? "text" : "password"}
@@ -234,7 +234,7 @@ export default function SignupPage() {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 text-[#344354]/60 hover:text-[#17212D] cursor-pointer"
+                        className="absolute right-3 text-[#1E293B] hover:text-[#17212D] cursor-pointer"
                         aria-label={showPassword ? "Hide password" : "Show password"}
                       >
                         {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -278,7 +278,7 @@ export default function SignupPage() {
                       onChange={(e) => setAgreeTerms(e.target.checked)}
                       className="w-4 h-4 mt-0.5 rounded border-[#D7D0C3] text-[#B89B68] focus:ring-[#B89B68] accent-[#B89B68]"
                     />
-                    <label htmlFor="agreeTerms" className="text-[11px] font-sans text-[#344354]/80 select-none cursor-pointer leading-tight">
+                    <label htmlFor="agreeTerms" className="text-[11px] font-sans text-[#1E293B] select-none cursor-pointer leading-tight">
                       Receive occasional invitations to preview limited festive collections.
                     </label>
                   </div>
@@ -298,7 +298,7 @@ export default function SignupPage() {
 
                 <div className="relative flex items-center justify-center my-6">
                   <div className="border-t border-[#D7D0C3] w-full" />
-                  <span className="bg-[#F4F0E8] px-3 text-[10px] uppercase tracking-[0.2em] font-sans text-[#344354]/60 absolute">
+                  <span className="bg-[#F4F0E8] px-3 text-[10px] uppercase tracking-[0.2em] font-sans text-[#1E293B] absolute">
                     OR
                   </span>
                 </div>
@@ -317,7 +317,7 @@ export default function SignupPage() {
 
                 {/* Login Link */}
                 <div className="text-center pt-2">
-                  <p className="text-xs font-sans text-[#344354]/80">
+                  <p className="text-xs font-sans text-[#1E293B]">
                     Already have an account?{" "}
                     <Link
                       href="/login"
@@ -358,7 +358,7 @@ export default function SignupPage() {
                 <p className="text-xs uppercase tracking-[0.22em] font-sans font-medium text-[#B89B68]">
                   WHY CREATE AN ACCOUNT?
                 </p>
-                <p className="text-xs font-sans font-light text-[#344354] leading-relaxed">
+                <p className="text-xs font-sans font-normal text-[#344354] leading-relaxed">
                   While guest shopping is always available, having an account simplifies tailored orders:
                 </p>
 
@@ -377,7 +377,7 @@ export default function SignupPage() {
                 </div>
 
                 <div className="pt-4 border-t border-[#D7D0C3]/60">
-                  <p className="text-[11px] font-sans text-[#344354]/70 italic">
+                  <p className="text-[11px] font-sans text-[#1E293B] italic">
                     Prefer not to register? No problem at all—you can proceed to checkout directly as a guest anytime!
                   </p>
                 </div>

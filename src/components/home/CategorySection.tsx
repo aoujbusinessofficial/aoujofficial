@@ -60,7 +60,7 @@ export const CategorySection: React.FC = () => {
                   </h3>
 
                   {cat.description && (
-                    <p className="text-xs font-sans font-light text-[#F4F0E8]/80 line-clamp-2 mt-1 mb-2">
+                    <p className="text-xs font-sans font-normal text-[#F4F0E8]/80 line-clamp-2 mt-1 mb-2">
                       {cat.description}
                     </p>
                   )}

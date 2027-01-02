@@ -132,7 +132,7 @@ export const Hero: React.FC = () => {
               </h1>
 
               {/* Supporting Copy */}
-              <p className="text-sm sm:text-base md:text-lg font-sans font-light text-[#344354] max-w-md leading-relaxed">
+              <p className="text-sm sm:text-base md:text-lg font-sans font-normal text-[#344354] max-w-md leading-relaxed">
                 {activeSlide.subtitle}
               </p>
             </motion.div>

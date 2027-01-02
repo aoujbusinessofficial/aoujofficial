@@ -20,7 +20,7 @@ export default function TermsAndConditionsPage() {
           >
             Terms &amp; Conditions
           </h1>
-          <p className="text-xs font-sans text-[#344354]/80">
+          <p className="text-xs font-sans text-[#1E293B]">
             Last Updated: December 2026
           </p>
         </div>

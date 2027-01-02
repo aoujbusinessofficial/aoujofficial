@@ -404,7 +404,7 @@ export default function AdminProductsPage() {
 
         {/* Search */}
         <div className="relative min-w-[240px]">
-          <Search size={14} className="absolute left-3 top-3 text-[#344354]/50" />
+          <Search size={14} className="absolute left-3 top-3 text-[#1E293B]" />
           <input
             type="text"
             value={searchQuery}
@@ -418,14 +418,14 @@ export default function AdminProductsPage() {
       {/* Products Grid / Table */}
       <div className="bg-[#F4F0E8] border border-[#D7D0C3] overflow-hidden">
         {isLoading ? (
-          <div className="py-16 text-center text-xs font-sans text-[#344354]/70">
+          <div className="py-16 text-center text-xs font-sans text-[#1E293B]">
             Loading products from database...
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="py-16 text-center space-y-2">
             <Package size={32} className="mx-auto text-[#B89B68]" strokeWidth={1.5} />
             <p className="text-sm font-sans font-medium text-[#17212D]">No Products Found</p>
-            <p className="text-xs font-sans text-[#344354]/70">
+            <p className="text-xs font-sans text-[#1E293B]">
               Click &quot;Add New Product&quot; to publish your first design.
             </p>
           </div>
@@ -484,7 +484,7 @@ export default function AdminProductsPage() {
                               {p.saleDiscountPercent}% OFF
                             </span>
                           </div>
-                          <p className="text-[10px] text-[#344354]/60 line-through">
+                          <p className="text-[10px] text-[#1E293B] line-through">
                             {formatPrice(p.price)}
                           </p>
                         </div>
@@ -492,7 +492,7 @@ export default function AdminProductsPage() {
                         <div>
                           <p className="font-semibold text-[#17212D]">{formatPrice(p.price)}</p>
                           {p.compareAtPrice && (
-                            <p className="text-[10px] text-[#344354]/60 line-through">
+                            <p className="text-[10px] text-[#1E293B] line-through">
                               {formatPrice(p.compareAtPrice)}
                             </p>
                           )}
@@ -542,7 +542,7 @@ export default function AdminProductsPage() {
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold border transition-all cursor-pointer ${
                           p.isOnSale
                             ? "bg-red-50 text-red-700 border-red-300"
-                            : "bg-[#F4F0E8] text-[#344354]/70 border-[#D7D0C3]"
+                            : "bg-[#F4F0E8] text-[#1E293B] border-[#D7D0C3]"
                         }`}
                         title="Click to toggle sale on/off"
                       >
@@ -755,7 +755,7 @@ export default function AdminProductsPage() {
                     <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-semibold">
                       Size-Wise Stock Quantity &amp; Availability
                     </label>
-                    <p className="text-[11px] text-[#344354]/70">
+                    <p className="text-[11px] text-[#1E293B]">
                       Specify stock per size. Setting quantity to 0 will mark that size as &quot;OUT OF STOCK&quot; on the website.
                     </p>
                   </div>
@@ -878,7 +878,7 @@ export default function AdminProductsPage() {
                     <label className="block text-[11px] uppercase tracking-wider text-[#17212D] font-semibold">
                       Product Images (Max 7 Photos) *
                     </label>
-                    <p className="text-[11px] text-[#344354]/70">
+                    <p className="text-[11px] text-[#1E293B]">
                       First image is the primary cover. Upload up to 7 photos showcasing fabric, cuts, &amp; details.
                     </p>
                   </div>
@@ -1010,7 +1010,7 @@ export default function AdminProductsPage() {
                   {Array.from({ length: Math.max(0, 7 - images.length) }).map((_, emptyIdx) => (
                     <div
                       key={`empty-${emptyIdx}`}
-                      className="aspect-[3/4] border border-dashed border-[#D7D0C3] bg-[#F4F0E8]/40 flex flex-col items-center justify-center p-2 text-center text-[#344354]/40"
+                      className="aspect-[3/4] border border-dashed border-[#D7D0C3] bg-[#F4F0E8]/40 flex flex-col items-center justify-center p-2 text-center text-[#1E293B]"
                     >
                       <ImageIcon size={18} className="opacity-40 mb-1" />
                       <span className="text-[10px] font-sans">
@@ -1095,20 +1095,20 @@ export default function AdminProductsPage() {
                   <div className="flex flex-col justify-center text-xs font-sans p-2.5 bg-[#F4F0E8] border border-[#D7D0C3]">
                     {price > 0 && saleDiscountPercent > 0 ? (
                       <div className="space-y-0.5">
-                        <p className="text-[10px] text-[#344354]/70 uppercase tracking-wider">
+                        <p className="text-[10px] text-[#1E293B] uppercase tracking-wider">
                           Live Price on Client Website:
                         </p>
                         <div className="flex items-baseline gap-2">
                           <span className="text-base font-bold text-[#17212D]">
                             Rs. {Math.round(price * (1 - saleDiscountPercent / 100)).toLocaleString()}
                           </span>
-                          <span className="text-xs line-through text-[#344354]/60">
+                          <span className="text-xs line-through text-[#1E293B]">
                             Rs. {price.toLocaleString()}
                           </span>
                         </div>
                       </div>
                     ) : (
-                      <p className="text-[#344354]/70 text-[11px]">
+                      <p className="text-[#1E293B] text-[11px]">
                         Regular Price: <strong className="text-[#17212D]">Rs. {(price || 0).toLocaleString()}</strong>
                       </p>
                     )}
@@ -1167,7 +1167,7 @@ export default function AdminProductsPage() {
               <h4 className="text-lg font-serif font-medium text-[#17212D]">
                 Delete Product?
               </h4>
-              <p className="text-xs font-sans text-[#344354]/80">
+              <p className="text-xs font-sans text-[#1E293B]">
                 This item will be permanently removed from the storefront catalog and Supabase database.
               </p>
             </div>

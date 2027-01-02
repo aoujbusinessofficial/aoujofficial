@@ -203,7 +203,7 @@ export default function AdminPromosPage() {
             >
               Generate New Privilege Code
             </h3>
-            <p className="text-xs font-sans text-[#344354]/70 mt-1">
+            <p className="text-xs font-sans text-[#1E293B] mt-1">
               Create discount coupons that clients can apply in their shopping bag.
             </p>
           </div>
@@ -276,7 +276,7 @@ export default function AdminPromosPage() {
           </h3>
 
           {isLoading ? (
-            <div className="py-12 text-center text-xs font-sans text-[#344354]/60">
+            <div className="py-12 text-center text-xs font-sans text-[#1E293B]">
               Loading promo codes...
             </div>
           ) : promos.length === 0 ? (
@@ -297,7 +297,7 @@ export default function AdminPromosPage() {
                     </div>
                     <div>
                       <p className="font-mono font-bold text-sm text-[#17212D]">{p.code}</p>
-                      <p className="text-[11px] text-[#344354]/70">
+                      <p className="text-[11px] text-[#1E293B]">
                         {p.discount_percent}% Discount on orders above PKR {p.min_order_amount}
                       </p>
                     </div>

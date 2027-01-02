@@ -64,7 +64,7 @@ export const Newsletter: React.FC = () => {
             >
               Join Our Community
             </h2>
-            <p className="text-xs sm:text-sm font-sans font-light text-[#D7D0C3]/80 max-w-md pt-1">
+            <p className="text-xs sm:text-sm font-sans font-normal text-[#D7D0C3]/80 max-w-md pt-1">
               Be the first to know about new collections, exclusive offers and more.
             </p>
           </div>
@@ -87,7 +87,7 @@ export const Newsletter: React.FC = () => {
                   placeholder="enter your email address"
                   required
                   aria-label="Email address for newsletter"
-                  className="flex-1 bg-[#F4F0E8] text-[#17212D] text-xs sm:text-[13px] font-sans px-4 py-3.5 placeholder:text-[#344354]/50 placeholder:font-light focus:outline-none border border-[#F4F0E8] focus:border-[#B89B68]"
+                  className="flex-1 bg-[#F4F0E8] text-[#17212D] text-xs sm:text-[13px] font-sans px-4 py-3.5 placeholder:text-[#1E293B] placeholder:font-light focus:outline-none border border-[#F4F0E8] focus:border-[#B89B68]"
                 />
                 <button
                   type="submit"

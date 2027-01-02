@@ -176,7 +176,7 @@ function TrackOrderContent() {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70"
+          className="flex items-center gap-2 text-xs font-sans text-[#1E293B]"
         >
           <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
@@ -196,7 +196,7 @@ function TrackOrderContent() {
           >
             Track Your Order
           </h1>
-          <p className="text-xs sm:text-sm font-sans text-[#344354]/80 leading-relaxed">
+          <p className="text-xs sm:text-sm font-sans text-[#1E293B] leading-relaxed">
             Enter your order reference code and phone number to view live crafting and courier status.
           </p>
         </div>
@@ -264,7 +264,7 @@ function TrackOrderContent() {
                 >
                   Order #{order.orderNumber}
                 </h3>
-                <p className="text-xs font-sans text-[#344354]/70 mt-1">
+                <p className="text-xs font-sans text-[#1E293B] mt-1">
                   Placed on {new Date(order.createdAt).toLocaleDateString("en-PK", {
                     year: "numeric",
                     month: "long",
@@ -325,7 +325,7 @@ function TrackOrderContent() {
                               ? "bg-[#B89B68] text-[#F4F0E8] border-[#17212D] ring-4 ring-[#B89B68]/20 scale-110"
                               : isPassed
                               ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D]"
-                              : "bg-[#F4F0E8] text-[#344354]/40 border-[#D7D0C3]"
+                              : "bg-[#F4F0E8] text-[#1E293B] border-[#D7D0C3]"
                           }`}
                         >
                           {isPassed ? <CheckCircle2 size={18} /> : idx + 1}
@@ -337,12 +337,12 @@ function TrackOrderContent() {
                                 ? "text-[#B89B68]"
                                 : isPassed
                                 ? "text-[#17212D]"
-                                : "text-[#344354]/50"
+                                : "text-[#1E293B]"
                             }`}
                           >
                             {step.label}
                           </p>
-                          <p className="text-[11px] font-sans text-[#344354]/70">
+                          <p className="text-[11px] font-sans text-[#1E293B]">
                             {step.desc}
                           </p>
                         </div>
@@ -413,7 +413,7 @@ function TrackOrderContent() {
                         </p>
                       </div>
 
-                      <p className="text-[#344354]/80">
+                      <p className="text-[#1E293B]">
                         Qty: {item.quantity} × {formatPrice(item.unitPrice)}
                       </p>
 

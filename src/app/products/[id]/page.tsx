@@ -162,7 +162,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           >
             Product Not Found
           </h2>
-          <p className="text-xs sm:text-sm font-sans text-[#344354]/80 leading-relaxed">
+          <p className="text-xs sm:text-sm font-sans text-[#1E293B] leading-relaxed">
             The requested design may have been archived or is no longer in the active catalog.
           </p>
           <Link
@@ -313,7 +313,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-8 overflow-x-auto whitespace-nowrap"
+          className="flex items-center gap-2 text-xs font-sans text-[#1E293B] mb-8 overflow-x-auto whitespace-nowrap"
         >
           <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
@@ -451,7 +451,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     ))}
                   </div>
                   <span className="font-semibold text-[#17212D]">4.9</span>
-                  <span className="text-[#344354]/60 underline underline-offset-2 group-hover:text-[#B89B68]">
+                  <span className="text-[#1E293B] underline underline-offset-2 group-hover:text-[#B89B68]">
                     (Client Reflections)
                   </span>
                 </a>
@@ -464,7 +464,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 </span>
                 {hasDiscount ? (
                   <>
-                    <span className="text-sm font-sans text-[#344354]/60 line-through">
+                    <span className="text-sm font-sans text-[#1E293B] line-through">
                       Rs. {basePrice.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                     </span>
                     <span className="text-xs font-sans font-bold px-2 py-0.5 bg-red-100 text-red-800 border border-red-300">
@@ -472,7 +472,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     </span>
                   </>
                 ) : product.originalPrice ? (
-                  <span className="text-sm font-sans text-[#344354]/60 line-through">
+                  <span className="text-sm font-sans text-[#1E293B] line-through">
                     Rs. {product.originalPrice.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                   </span>
                 ) : null}
@@ -514,7 +514,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                     <label className="text-xs font-sans font-medium text-[#17212D] uppercase tracking-wider">
                       1. Woman&apos;s Size: <span className="text-[#B89B68]">{selectedWomanSize}</span>
                     </label>
-                    <span className="text-[10px] text-[#344354]/70 font-sans">Small to Extra Large</span>
+                    <span className="text-[10px] text-[#1E293B] font-sans">Small to Extra Large</span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -531,7 +531,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                           onClick={() => !isOos && setSelectedWomanSize(sz)}
                           className={`py-2 px-2.5 text-xs font-sans text-center transition-all border ${
                             isOos
-                              ? "bg-[#F4F0E8]/50 text-[#344354]/40 border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
+                              ? "bg-[#F4F0E8]/50 text-[#1E293B] border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
                               : isSelected
                               ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D] font-medium cursor-pointer"
                               : isCustom
@@ -585,7 +585,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
                   {includeGirlPiece ? (
                     <>
-                      <p className="text-[11px] font-sans text-[#344354]/70">
+                      <p className="text-[11px] font-sans text-[#1E293B]">
                         Available from <strong>New Born (0-3 Months)</strong> up to <strong>Extra Large (Teen)</strong>:
                       </p>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-56 overflow-y-auto pr-1">
@@ -602,7 +602,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                               onClick={() => !isOos && setSelectedGirlSize(sz)}
                               className={`py-2 px-2 text-xs font-sans text-center transition-all border ${
                                 isOos
-                                  ? "bg-[#F4F0E8]/50 text-[#344354]/40 border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
+                                  ? "bg-[#F4F0E8]/50 text-[#1E293B] border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
                                   : isSelected
                                   ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D] font-medium cursor-pointer"
                                   : isCustom
@@ -663,7 +663,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         onClick={() => !isOos && setSelectedSingleSize(sz)}
                         className={`py-2 px-2 text-xs font-sans text-center transition-all duration-200 border ${
                           isOos
-                            ? "bg-[#F4F0E8]/50 text-[#344354]/40 border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
+                            ? "bg-[#F4F0E8]/50 text-[#1E293B] border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
                             : isSelected
                             ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D] font-medium shadow-sm cursor-pointer"
                             : isCustom
@@ -717,7 +717,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                         onClick={() => !isOos && setSelectedSingleSize(sz)}
                         className={`py-2.5 px-3 text-xs font-sans text-center transition-all duration-200 border ${
                           isOos
-                            ? "bg-[#F4F0E8]/50 text-[#344354]/40 border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
+                            ? "bg-[#F4F0E8]/50 text-[#1E293B] border-dashed border-[#D7D0C3] cursor-not-allowed opacity-60"
                             : isSelected
                             ? "bg-[#17212D] text-[#F4F0E8] border-[#17212D] font-medium shadow-sm cursor-pointer"
                             : isCustom
@@ -744,7 +744,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <div className="flex items-center gap-1.5 text-xs font-sans font-medium text-[#17212D]">
                   <span>Bespoke / Customized Sizing Details</span>
                 </div>
-                <p className="text-[11px] font-sans text-[#344354]/80">
+                <p className="text-[11px] font-sans text-[#1E293B]">
                   Please provide body measurements or age details in inches. Our master atelier will hand-tailor your order with generous comfort margins.
                 </p>
 
@@ -849,7 +849,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   onClick={handleAddToBag}
                   className={`sm:col-span-5 py-3.5 px-5 text-xs font-sans font-medium uppercase tracking-[0.2em] transition-all duration-200 flex items-center justify-center gap-2 ${
                     isSoldOut
-                      ? "bg-[#D7D0C3]/50 text-[#344354]/50 border border-[#D7D0C3] cursor-not-allowed"
+                      ? "bg-[#D7D0C3]/50 text-[#1E293B] border border-[#D7D0C3] cursor-not-allowed"
                       : "bg-[#17212D] text-[#F4F0E8] hover:text-[#F4F0E8] hover:bg-[#344354] cursor-pointer"
                   }`}
                 >
@@ -869,7 +869,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   onClick={handleBuyNow}
                   className={`sm:col-span-5 py-3.5 px-5 text-xs font-sans font-medium uppercase tracking-[0.2em] transition-all duration-200 flex items-center justify-center gap-2 ${
                     isSoldOut
-                      ? "bg-[#D7D0C3]/30 text-[#344354]/40 border border-[#D7D0C3]/50 cursor-not-allowed"
+                      ? "bg-[#D7D0C3]/30 text-[#1E293B] border border-[#D7D0C3]/50 cursor-not-allowed"
                       : "bg-[#B89B68] text-[#F4F0E8] hover:text-[#F4F0E8] hover:bg-[#7D6444] cursor-pointer"
                   }`}
                 >
@@ -918,7 +918,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             {/* Service & Delivery Notes */}
-            <div className="border-t border-[#D7D0C3]/60 pt-4 space-y-3 text-xs font-sans text-[#344354]/80">
+            <div className="border-t border-[#D7D0C3]/60 pt-4 space-y-3 text-xs font-sans text-[#1E293B]">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-[#17212D]">
                   <Truck size={16} className="text-[#B89B68] shrink-0" />
@@ -960,7 +960,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   Fabric &amp; Craftsmanship
                 </h3>
                 {product.description && (
-                  <p className="text-xs font-sans font-light leading-relaxed text-[#344354]">
+                  <p className="text-xs font-sans font-normal leading-relaxed text-[#344354]">
                     {product.description}
                   </p>
                 )}
@@ -976,7 +976,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   <h4 className="text-[11px] font-sans font-medium uppercase tracking-[0.16em] text-[#17212D] mb-1.5">
                     Package Details:
                   </h4>
-                  <ul className="list-disc list-inside text-xs font-sans space-y-1 text-[#344354]/80">
+                  <ul className="list-disc list-inside text-xs font-sans space-y-1 text-[#1E293B]">
                     {product.details.map((d, i) => (
                       <li key={i}>{d}</li>
                     ))}
@@ -1072,7 +1072,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
             {sizeModalTab === "girls" ? (
               <div className="space-y-4 text-xs font-sans text-[#17212D]">
-                <p className="text-[#344354]/80">
+                <p className="text-[#1E293B]">
                   Measurements in inches. Children&apos;s pieces are tailored with gentle comfort linings and growth seam margins.
                 </p>
 
@@ -1177,7 +1177,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               </div>
             ) : (
               <div className="space-y-4 text-xs font-sans text-[#17212D]">
-                <p className="text-[#344354]/80">
+                <p className="text-[#1E293B]">
                   Standard women sizing in inches. Custom tailored orders available on request.
                 </p>
                 <table className="w-full border-collapse border border-[#D7D0C3] text-center text-xs">

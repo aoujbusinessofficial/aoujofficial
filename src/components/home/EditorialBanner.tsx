@@ -28,7 +28,7 @@ export const EditorialBanner: React.FC = () => {
               </h2>
             </div>
 
-            <p className="text-sm sm:text-base font-sans font-light text-[#344354] leading-relaxed">
+            <p className="text-sm sm:text-base font-sans font-normal text-[#344354] leading-relaxed">
               Effortless silhouettes, timeless designs and versatile pieces for every moment.
             </p>
 

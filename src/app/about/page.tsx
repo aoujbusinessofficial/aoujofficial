@@ -122,7 +122,7 @@ export default function AboutPage() {
       <main className="flex-1 w-full">
         {/* Breadcrumb Navigation */}
         <section className="bg-[#F4F0E8] border-b border-[#D7D0C3]/40 py-3.5">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center gap-2 text-xs font-sans text-[#344354]/70">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center gap-2 text-xs font-sans text-[#1E293B]">
             <Link href="/" className="hover:text-[#B89B68] transition-colors">
               Home
             </Link>
@@ -151,7 +151,7 @@ export default function AboutPage() {
                   <span className="italic font-light text-[#B89B68]">Own Way</span>
                 </h1>
 
-                <p className="text-base sm:text-lg font-sans font-light text-[#344354] leading-relaxed max-w-xl">
+                <p className="text-base sm:text-lg font-sans font-normal text-[#344354] leading-relaxed max-w-xl">
                   AOUJ (<span className="font-serif italic font-normal">اوج</span>) represents the highest pinnacle—the zenith of grace, individuality, and achievement. We craft garments that don’t ask you to fit in, but empower you to ascend on your own terms.
                 </p>
 
@@ -216,7 +216,7 @@ export default function AboutPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
-              <div className="space-y-6 text-[#344354] font-sans font-light text-sm sm:text-base leading-relaxed">
+              <div className="space-y-6 text-[#344354] font-sans font-normal text-sm sm:text-base leading-relaxed">
                 <p>
                   In the poetic traditions of Urdu and Arabic, the word <strong className="font-serif text-[#17212D] font-normal italic text-lg">Aouj</strong> denotes the highest point in celestial heavens—the zenith, the apex of grace, and the absolute peak of refinement.
                 </p>
@@ -254,7 +254,7 @@ export default function AboutPage() {
               >
                 The Three Pillars of AOUJ
               </h2>
-              <p className="text-xs sm:text-sm font-sans text-[#344354]/80 max-w-lg mx-auto">
+              <p className="text-xs sm:text-sm font-sans text-[#1E293B] max-w-lg mx-auto">
                 Thoughtfully curated to accompany every stage of life and familial celebration.
               </p>
             </div>
@@ -289,7 +289,7 @@ export default function AboutPage() {
                       >
                         {pillar.title}
                       </h3>
-                      <p className="text-xs sm:text-[13px] font-sans font-light text-[#344354]/80 leading-relaxed">
+                      <p className="text-xs sm:text-[13px] font-sans font-normal text-[#1E293B] leading-relaxed">
                         {pillar.description}
                       </p>
                     </div>
@@ -323,7 +323,7 @@ export default function AboutPage() {
                 >
                   Artisanal Integrity in Every Thread
                 </h2>
-                <p className="text-sm font-sans font-light text-[#344354] leading-relaxed">
+                <p className="text-sm font-sans font-normal text-[#344354] leading-relaxed">
                   Fast fashion discards craft. At AOUJ, we collaborate directly with master craftsmen (<span className="italic font-serif">ustad karigars</span>) whose families have dedicated generations to perfecting traditional needlework, tilla, and fine finishings.
                 </p>
 
@@ -336,7 +336,7 @@ export default function AboutPage() {
                       <h4 className="text-xs font-sans font-medium uppercase tracking-[0.16em] text-[#17212D]">
                         {item.title}
                       </h4>
-                      <p className="text-xs font-sans text-[#344354]/75 leading-relaxed">
+                      <p className="text-xs font-sans text-[#1E293B] leading-relaxed">
                         {item.description}
                       </p>
                     </div>
@@ -418,7 +418,7 @@ export default function AboutPage() {
             >
               Step Into the World of AOUJ
             </h3>
-            <p className="text-xs sm:text-sm font-sans font-light text-[#344354] max-w-md mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm font-sans font-normal text-[#344354] max-w-md mx-auto leading-relaxed">
               Explore our latest pret, curated kids’ festive ensembles, and heirloom matching family coordinates.
             </p>
             <div className="pt-2 flex flex-wrap justify-center items-center gap-3 sm:gap-4">

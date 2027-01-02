@@ -309,7 +309,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
               />
             ))}
           </div>
-          <p className="text-xs font-sans text-[#344354]/80">
+          <p className="text-xs font-sans text-[#1E293B]">
             Based on <strong className="text-[#17212D]">{totalReviews} verified</strong> client reviews
           </p>
           <span className="text-[10px] uppercase font-sans tracking-widest text-[#B89B68] mt-2 px-2.5 py-0.5 border border-[#B89B68]/40 bg-[#F4F0E8]">
@@ -333,7 +333,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
-                <span className="w-10 text-right text-[11px] font-mono text-[#344354]/70">
+                <span className="w-10 text-right text-[11px] font-mono text-[#1E293B]">
                   {count}
                 </span>
               </div>
@@ -354,7 +354,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="text-[#344354]/60 hover:text-[#17212D] cursor-pointer"
+              className="text-[#1E293B] hover:text-[#17212D] cursor-pointer"
             >
               <X size={16} />
             </button>
@@ -507,7 +507,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-sm text-[#17212D]">{rev.author}</span>
                     {rev.city && (
-                      <span className="text-[10px] text-[#344354]/60 font-sans">
+                      <span className="text-[10px] text-[#1E293B] font-sans">
                         ({rev.city})
                       </span>
                     )}
@@ -521,7 +521,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-xs font-sans text-[#344354]/60">
+              <div className="flex items-center gap-3 text-xs font-sans text-[#1E293B]">
                 <div className="flex text-[#B89B68]">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
@@ -543,7 +543,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
               <h4 className="font-sans font-semibold text-sm text-[#17212D]">
                 {rev.title}
               </h4>
-              <p className="text-xs sm:text-[13px] font-sans font-light leading-relaxed text-[#344354]">
+              <p className="text-xs sm:text-[13px] font-sans font-normal leading-relaxed text-[#344354]">
                 {rev.comment}
               </p>
             </div>
@@ -556,7 +556,7 @@ export const ProductReviews: React.FC<ProductReviewsProps> = ({ productId, produ
                 className={`inline-flex items-center gap-1.5 text-[11px] font-sans transition-colors cursor-pointer ${
                   likedReviews[rev.id]
                     ? "text-[#B89B68] font-medium"
-                    : "text-[#344354]/60 hover:text-[#17212D]"
+                    : "text-[#1E293B] hover:text-[#17212D]"
                 }`}
               >
                 <ThumbsUp size={12} className={likedReviews[rev.id] ? "fill-[#B89B68]" : ""} />

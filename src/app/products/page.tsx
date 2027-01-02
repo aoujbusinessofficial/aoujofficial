@@ -138,7 +138,7 @@ function ProductsContent() {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs font-sans text-[#344354]/70 mb-6"
+          className="flex items-center gap-2 text-xs font-sans text-[#1E293B] mb-6"
         >
           <Link href="/" className="hover:text-[#B89B68] transition-colors">
             Home
@@ -173,7 +173,7 @@ function ProductsContent() {
                 ? "Family & Coordinated Edits"
                 : "All Collections"}
             </h1>
-            <p className="text-xs sm:text-sm font-sans font-light text-[#344354]/80 mt-2 max-w-xl">
+            <p className="text-xs sm:text-sm font-sans font-normal text-[#1E293B] mt-2 max-w-xl">
               {activeCategory === "women"
                 ? "Elegant silhouettes tailored from Small (S) to Extra Large (XL) with bespoke measurements."
                 : activeCategory === "girls"
@@ -184,7 +184,7 @@ function ProductsContent() {
             </p>
           </div>
 
-          <div className="text-xs font-sans text-[#344354]/70 self-center sm:self-end">
+          <div className="text-xs font-sans text-[#1E293B] self-center sm:self-end">
             Showing <span className="font-semibold text-[#17212D]">{filteredProducts.length}</span> pieces
           </div>
         </div>
@@ -215,7 +215,7 @@ function ProductsContent() {
 
           {/* Sort Dropdown */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-sans text-[#344354]/70 uppercase tracking-wider">
+            <span className="text-xs font-sans text-[#1E293B] uppercase tracking-wider">
               Sort By:
             </span>
             <select
@@ -253,7 +253,7 @@ function ProductsContent() {
               >
                 No Products Published Yet
               </h2>
-              <p className="text-xs sm:text-sm font-sans text-[#344354]/80 max-w-md mx-auto leading-relaxed">
+              <p className="text-xs sm:text-sm font-sans text-[#1E293B] max-w-md mx-auto leading-relaxed">
                 New collections are currently being curated and will be published here shortly.
               </p>
             </div>
@@ -294,7 +294,7 @@ function ProductsContent() {
               >
                 Frequently Asked Questions
               </h2>
-              <p className="text-xs sm:text-sm font-sans text-[#344354]/80">
+              <p className="text-xs sm:text-sm font-sans text-[#1E293B]">
                 Everything you need to know about ordering, sizing, delivery, and returns at AOUJ.
               </p>
             </div>

@@ -130,7 +130,7 @@ export function FloatingWhatsAppWidget() {
               <p className="text-[11.5px] leading-relaxed text-[#344354]">
                 You are speaking with our <strong>{advisorName}</strong>. Please feel free to reach out for fabric composition, custom size measurements, or order verification.
               </p>
-              <span className="text-[9.5px] text-[#344354]/50 block text-right">
+              <span className="text-[9.5px] text-[#1E293B] block text-right">
                 AOUJ Atelier
               </span>
             </div>

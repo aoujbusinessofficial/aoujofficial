@@ -124,7 +124,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className = "
           <span className="text-[10px] uppercase font-sans tracking-[0.16em] text-[#B89B68] font-medium">
             {product.category}
           </span>
-          <span className="text-[10px] font-sans text-[#344354]/60">
+          <span className="text-[10px] font-sans text-[#1E293B]">
             {product.sizes[0]} {product.sizes.length > 1 ? `+${product.sizes.length - 1} sizes` : ""}
           </span>
         </div>
@@ -141,14 +141,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, className = "
             {formattedPrice}
           </span>
           {formattedOriginalPrice && (
-            <span className="text-[11px] sm:text-xs font-sans text-[#344354]/60 line-through">
+            <span className="text-[11px] sm:text-xs font-sans text-[#1E293B] line-through">
               {formattedOriginalPrice}
             </span>
           )}
         </div>
 
         {/* Size Guide summary */}
-        <p className="text-[10px] font-sans text-[#344354]/70 tracking-wide truncate">
+        <p className="text-[10px] font-sans text-[#1E293B] tracking-wide truncate">
           {sizeSummary}
         </p>
 

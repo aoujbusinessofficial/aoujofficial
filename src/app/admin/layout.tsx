@@ -51,7 +51,7 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
         <header className="bg-[#F4F0E8] border-b border-[#D7D0C3] px-6 sm:px-8 py-3.5 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[11px] font-sans text-[#344354]/80">
+            <span className="text-[11px] font-sans text-[#1E293B]">
               Database: <strong className="text-[#17212D]">Supabase Live</strong>
             </span>
           </div>

@@ -52,7 +52,7 @@ export const Footer: React.FC = () => {
           {/* Brand Info */}
           <div className="md:col-span-4 flex flex-col items-start space-y-4">
             <Logo size="md" />
-            <p className="text-xs sm:text-[13px] font-sans text-[#344354]/80 max-w-sm leading-relaxed mt-2">
+            <p className="text-xs sm:text-[13px] font-sans text-[#1E293B] max-w-sm leading-relaxed mt-2">
               Poetic silhouettes and modern heirloom craftsmanship. Celebrating
               the enduring spirit of Eastern elegance for modern women and children.
             </p>
@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
               />
             </button>
             <ul
-              className={`space-y-2.5 text-xs font-sans text-[#344354]/80 ${
+              className={`space-y-2.5 text-xs font-sans text-[#1E293B] ${
                 openSections.shop ? "block" : "hidden md:block"
               }`}
             >
@@ -107,7 +107,7 @@ export const Footer: React.FC = () => {
               />
             </button>
             <ul
-              className={`space-y-2.5 text-xs font-sans text-[#344354]/80 ${
+              className={`space-y-2.5 text-xs font-sans text-[#1E293B] ${
                 openSections.help ? "block" : "hidden md:block"
               }`}
             >
@@ -140,7 +140,7 @@ export const Footer: React.FC = () => {
               />
             </button>
             <ul
-              className={`space-y-2.5 text-xs font-sans text-[#344354]/80 ${
+              className={`space-y-2.5 text-xs font-sans text-[#1E293B] ${
                 openSections.about ? "block" : "hidden md:block"
               }`}
             >
@@ -195,7 +195,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Legal / Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-sans text-[#344354]/70">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-sans text-[#1E293B]">
           <p>© 2026 Aouj. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link

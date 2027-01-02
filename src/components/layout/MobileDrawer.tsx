@@ -102,19 +102,19 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) =
             {/* Search Input in Mobile Drawer with Live Auto-Suggestions */}
             <div className="p-4 border-b border-[#D7D0C3]/40 bg-[#F4F0E8]/60 relative">
               <div className="relative flex items-center">
-                <Search size={16} className="absolute left-3 text-[#344354]/60" />
+                <Search size={16} className="absolute left-3 text-[#1E293B]" />
                 <input
                   type="text"
                   value={mobileQuery}
                   onChange={(e) => setMobileQuery(e.target.value)}
                   placeholder="Search for lawn, pret, kids..."
-                  className="w-full bg-[#F4F0E8] border border-[#D7D0C3] text-xs py-2.5 pl-9 pr-8 text-[#17212D] placeholder:text-[#344354]/50 focus:outline-none focus:border-[#B89B68]"
+                  className="w-full bg-[#F4F0E8] border border-[#D7D0C3] text-xs py-2.5 pl-9 pr-8 text-[#17212D] placeholder:text-[#1E293B] focus:outline-none focus:border-[#B89B68]"
                 />
                 {mobileQuery && (
                   <button
                     type="button"
                     onClick={() => setMobileQuery("")}
-                    className="absolute right-2.5 text-[#344354]/50 hover:text-[#17212D]"
+                    className="absolute right-2.5 text-[#1E293B] hover:text-[#17212D]"
                   >
                     <X size={14} />
                   </button>
@@ -128,11 +128,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) =
                     <span className="text-[10px] font-sans uppercase tracking-wider text-[#B89B68] font-semibold flex items-center gap-1">
                       {isSearching ? "Searching..." : "Suggestions"}
                     </span>
-                    <span className="text-[10px] text-[#344354]/60">{searchResults.length} found</span>
+                    <span className="text-[10px] text-[#1E293B]">{searchResults.length} found</span>
                   </div>
 
                   {isSearching ? (
-                    <div className="py-4 text-center text-xs text-[#344354]/60">Searching...</div>
+                    <div className="py-4 text-center text-xs text-[#1E293B]">Searching...</div>
                   ) : searchResults.length > 0 ? (
                     <div className="divide-y divide-[#D7D0C3]/40">
                       {searchResults.map((product) => (
@@ -166,7 +166,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) =
                       ))}
                     </div>
                   ) : (
-                    <p className="py-3 text-center text-xs text-[#344354]/60">
+                    <p className="py-3 text-center text-xs text-[#1E293B]">
                       No products found for &quot;{mobileQuery}&quot;
                     </p>
                   )}
@@ -218,7 +218,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) =
                                         key={sub.name}
                                         href={sub.href}
                                         onClick={onClose}
-                                        className="text-xs text-[#17212D]/80 hover:text-[#17212D] py-0.5"
+                                        className="text-xs text-[#17212D] hover:text-[#17212D] py-0.5"
                                       >
                                         {sub.name}
                                       </Link>
@@ -276,7 +276,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) =
               </div>
 
               <div className="text-center pt-2">
-                <p className="text-[10px] tracking-[0.2em] uppercase text-[#344354]/70 font-sans">
+                <p className="text-[10px] tracking-[0.2em] uppercase text-[#1E293B] font-sans">
                   Rise In Your Own Way
                 </p>
               </div>

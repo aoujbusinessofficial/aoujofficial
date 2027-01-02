@@ -120,7 +120,7 @@ export default function AdminOrdersPage() {
           </h1>
         </div>
 
-        <div className="text-xs font-sans text-[#344354]/80">
+        <div className="text-xs font-sans text-[#1E293B]">
           Total: <strong className="text-[#17212D]">{orders.length}</strong> orders
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function AdminOrdersPage() {
 
         {/* Search Field */}
         <div className="relative min-w-[240px]">
-          <Search size={14} className="absolute left-3 top-3 text-[#344354]/50" />
+          <Search size={14} className="absolute left-3 top-3 text-[#1E293B]" />
           <input
             type="text"
             value={searchQuery}
@@ -169,14 +169,14 @@ export default function AdminOrdersPage() {
       {/* Orders Table */}
       <div className="bg-[#F4F0E8] border border-[#D7D0C3] overflow-hidden">
         {isLoading ? (
-          <div className="py-16 text-center text-xs font-sans text-[#344354]/70">
+          <div className="py-16 text-center text-xs font-sans text-[#1E293B]">
             Loading orders from Supabase...
           </div>
         ) : filteredOrders.length === 0 ? (
           <div className="py-16 text-center space-y-2">
             <ShoppingBag size={32} className="mx-auto text-[#B89B68]" strokeWidth={1.5} />
             <p className="text-sm font-sans font-medium text-[#17212D]">No Orders Found</p>
-            <p className="text-xs font-sans text-[#344354]/70">
+            <p className="text-xs font-sans text-[#1E293B]">
               Try adjusting your filter or search criteria.
             </p>
           </div>
@@ -199,7 +199,7 @@ export default function AdminOrdersPage() {
                   <tr key={order.id} className="hover:bg-[#F4F0E8]/50 transition-colors">
                     <td className="py-3.5 px-4 font-mono font-medium text-[#17212D]">
                       {order.orderNumber}
-                      <p className="text-[10px] text-[#344354]/60 font-sans">
+                      <p className="text-[10px] text-[#1E293B] font-sans">
                         {new Date(order.createdAt).toLocaleDateString("en-PK", {
                           month: "short",
                           day: "numeric",
@@ -211,7 +211,7 @@ export default function AdminOrdersPage() {
 
                     <td className="py-3.5 px-4">
                       <p className="font-semibold text-[#17212D]">{order.customerName}</p>
-                      <p className="text-[11px] text-[#344354]/80 flex items-center gap-1">
+                      <p className="text-[11px] text-[#1E293B] flex items-center gap-1">
                         <Phone size={11} className="text-[#B89B68]" /> {order.customerPhone}
                       </p>
                       {order.isGuest && (
@@ -223,7 +223,7 @@ export default function AdminOrdersPage() {
 
                     <td className="py-3.5 px-4">
                       <p className="font-medium text-[#17212D]">{order.city}</p>
-                      <p className="text-[11px] text-[#344354]/70 truncate max-w-[180px]">
+                      <p className="text-[11px] text-[#1E293B] truncate max-w-[180px]">
                         {order.shippingAddress}
                       </p>
                     </td>
@@ -330,7 +330,7 @@ export default function AdminOrdersPage() {
                 {selectedOrder.customerEmail && (
                   <p className="text-[#344354]">Email: {selectedOrder.customerEmail}</p>
                 )}
-                <p className="text-[11px] text-[#344354]/70">
+                <p className="text-[11px] text-[#1E293B]">
                   Account Type: {selectedOrder.isGuest ? "Guest Client" : "Registered Member"}
                 </p>
               </div>
@@ -375,7 +375,7 @@ export default function AdminOrdersPage() {
                         </p>
                       </div>
 
-                      <p className="text-[#344354]/80">
+                      <p className="text-[#1E293B]">
                         Qty: <strong>{item.quantity}</strong> × {formatPrice(item.unitPrice)}
                       </p>
 
@@ -481,7 +481,7 @@ export default function AdminOrdersPage() {
               <h4 className="text-lg font-serif font-medium text-[#17212D]">
                 Permanently Delete Order?
               </h4>
-              <p className="text-xs font-sans text-[#344354]/80">
+              <p className="text-xs font-sans text-[#1E293B]">
                 This will remove the order and all its items from the database permanently.
               </p>
             </div>
