@@ -86,42 +86,44 @@ export const Header: React.FC = () => {
     <header
       className={`sticky top-0 z-40 backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 ${
         isScrolled
-          ? "bg-[#F4F0E8]/75 border-b border-[#D7D0C3]/30 shadow-[0_8px_32px_rgba(33,26,18,0.06)] rounded-b-[5px] py-2"
-          : "bg-[#F4F0E8]/55 border-b border-transparent py-3 sm:py-4"
+          ? "bg-[#F4F0E8]/75 border-b border-[#D7D0C3]/30 shadow-[0_8px_32px_rgba(33,26,18,0.06)] rounded-b-[5px] py-1"
+          : "bg-[#F4F0E8]/55 border-b border-transparent py-1.5 sm:py-2"
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between h-14 sm:h-16 md:h-20">
-          {/* Mobile Menu Button */}
-          <div className="flex items-center lg:hidden">
-            <button
-              type="button"
-              onClick={() => setIsMobileDrawerOpen(true)}
-              aria-label="Open navigation menu"
-              className="p-2 -ml-2 text-[#17212D] hover:text-[#B89B68] cursor-pointer"
-            >
-              <Menu size={22} strokeWidth={1.75} />
-            </button>
+        <div className="flex items-center justify-between h-12 sm:h-14 md:h-16">
+          {/* Left: Mobile Menu Button & Desktop Navigation */}
+          <div className="flex items-center flex-1">
+            <div className="flex items-center lg:hidden">
+              <button
+                type="button"
+                onClick={() => setIsMobileDrawerOpen(true)}
+                aria-label="Open navigation menu"
+                className="p-2 -ml-2 text-[#17212D] hover:text-[#B89B68] cursor-pointer"
+              >
+                <Menu size={20} strokeWidth={1.75} />
+              </button>
+            </div>
+
+            {/* Left Navigation (Desktop) - Direct Clean Links */}
+            <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
+              {navigationData.map((item) => (
+                <div key={item.label} className="relative py-2">
+                  <Link
+                    href={item.href}
+                    className="text-[12px] xl:text-[13px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D] hover:text-[#B89B68] transition-colors duration-200 relative pb-1 group"
+                  >
+                    {item.label}
+                    <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#B89B68] transition-all duration-300 group-hover:w-full" />
+                  </Link>
+                </div>
+              ))}
+            </nav>
           </div>
 
-          {/* Left Navigation (Desktop) - Direct Clean Links */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-8 flex-1">
-            {navigationData.map((item) => (
-              <div key={item.label} className="relative py-2">
-                <Link
-                  href={item.href}
-                  className="text-[12px] xl:text-[13px] font-sans font-medium uppercase tracking-[0.18em] text-[#17212D] hover:text-[#B89B68] transition-colors duration-200 relative pb-1 group"
-                >
-                  {item.label}
-                  <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#B89B68] transition-all duration-300 group-hover:w-full" />
-                </Link>
-              </div>
-            ))}
-          </nav>
-
           {/* Center Brand Logo */}
-          <div className="flex items-center justify-center shrink-0 px-4">
-            <Logo size="md" />
+          <div className="flex items-center justify-center shrink-0 px-2 sm:px-4">
+            <Logo size="sm" />
           </div>
 
           {/* Right Actions (Search + Icons) */}
