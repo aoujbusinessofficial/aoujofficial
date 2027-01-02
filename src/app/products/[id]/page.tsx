@@ -257,6 +257,31 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
     setTimeout(() => setAddedToBag(false), 5000);
   };
 
+  const handleOrderOnWhatsApp = () => {
+    const productUrl = typeof window !== "undefined" ? window.location.href : "";
+    const lines = [
+      "Hello AOUJ Customer Care Team! I would like to order this product:",
+      "",
+      `*Product:* ${product.name}`,
+      `*Product ID:* ${product.id}`,
+      `*Category:* ${product.category.toUpperCase()}`,
+      `*Price:* Rs. ${currentPrice.toLocaleString()}`,
+      `*Color:* ${selectedColor}`,
+      `*Size:* ${selectedSizeDescription}`,
+      isCustomSelected
+        ? `*Custom Measurements:* Age/Height: ${customAge || "-"}, Chest: ${customChest || "-"}, Shirt Length: ${customLength || "-"}, Waist/Trouser: ${customWaist || "-"}${customNotes ? `, Notes: ${customNotes}` : ""}`
+        : null,
+      `*Quantity:* ${quantity}`,
+      `*Total:* Rs. ${(currentPrice * quantity).toLocaleString()}`,
+      productUrl ? `*Product Link:* ${productUrl}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const encoded = encodeURIComponent(lines);
+    window.open(`https://wa.me/923226224786?text=${encoded}`, "_blank");
+  };
+
   const handleBuyNow = () => {
     addToCart({
       productId: product.id,
@@ -891,6 +916,22 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                   />
                 </div>
               </div>
+
+              {/* Order via WhatsApp Button */}
+              <button
+                type="button"
+                onClick={handleOrderOnWhatsApp}
+                className="w-full py-3 px-5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-sans font-semibold uppercase tracking-[0.18em] transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer shadow-xs"
+              >
+                <svg
+                  viewBox="0 0 32 32"
+                  className="w-4 h-4 fill-white shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.347.613 4.64 1.773 6.667L2.667 29.333l6.827-1.787A13.28 13.28 0 0 0 16.004 29.333c7.36 0 13.333-5.973 13.333-13.333S23.364 2.667 16.004 2.667zm7.773 18.88c-.32.907-1.88 1.733-2.613 1.84-.693.107-1.573.147-2.547-.16-.587-.187-1.347-.44-2.32-.867-4.08-1.76-6.747-5.867-6.947-6.133-.2-.267-1.653-2.2-1.653-4.2s1.04-2.987 1.413-3.387c.373-.4.813-.507 1.08-.507h.773c.253 0 .587-.093.92.707.347.827 1.173 2.867 1.28 3.08.107.213.173.453.027.72-.133.267-.2.44-.4.68-.2.24-.427.533-.6.72-.2.2-.413.427-.173.84.24.4 1.067 1.76 2.293 2.853 1.573 1.4 2.893 1.84 3.307 2.04.413.2.653.173.893-.107.24-.28 1.027-1.2 1.307-1.613.28-.413.547-.347.92-.2.373.147 2.387 1.12 2.8 1.333.413.213.68.307.787.48.107.173.107 1-.213 1.907z" />
+                </svg>
+                <span>Order on WhatsApp</span>
+              </button>
 
               {/* Size Out of Stock Warning */}
               {isSelectedSizeOutOfStock && !isTotalOutOfStock && (
