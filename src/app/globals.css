@@ -33,6 +33,7 @@ html {
   scroll-behavior: smooth;
   background-color: #F4F0E8;
   color: #17212D;
+  overflow-x: hidden;
 }
 
 body {

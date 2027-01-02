@@ -77,7 +77,7 @@ export const Hero: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative w-full bg-[#EFE9DF] overflow-hidden min-h-[580px] sm:min-h-[640px] lg:h-[78vh] max-h-[860px] flex items-center">
+    <section className="relative w-full bg-[#EFE9DF] overflow-hidden min-h-[520px] sm:min-h-[640px] lg:h-[78vh] max-h-[860px] flex items-center">
       {/* Background Image Carousel scrolling right to left */}
       <AnimatePresence initial={false} mode="popLayout">
         <motion.div
