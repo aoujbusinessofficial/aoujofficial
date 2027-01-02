@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
+import { TabTitleAnimator } from "@/components/ui/TabTitleAnimator";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -174,6 +175,7 @@ export default function RootLayout({
           <WishlistProvider>
             <CartProvider>
               {children}
+              <TabTitleAnimator />
               <FloatingWhatsAppWidget />
             </CartProvider>
           </WishlistProvider>
