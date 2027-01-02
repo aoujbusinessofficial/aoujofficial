@@ -75,10 +75,19 @@ export const Hero: React.FC = () => {
   };
 
   useEffect(() => {
-    fetch("/api/sections")
+    fetch("/api/sections", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
-        if (data?.sections) setCustomImages(data.sections);
+        const sections = data?.sections || {};
+        setCustomImages(sections);
+        // Preload all hero slide images for instant transitions
+        slides.forEach((s) => {
+          const url = sections[`hero-${s.id}`] || s.image;
+          if (url && typeof window !== "undefined") {
+            const preload = new window.Image();
+            preload.src = url;
+          }
+        });
       })
       .catch(() => {});
   }, []);
@@ -107,7 +116,7 @@ export const Hero: React.FC = () => {
             alt={activeSlide.imageAlt}
             fill
             priority
-            quality={90}
+            unoptimized
             sizes="100vw"
             className="object-cover object-[center_28%] lg:object-[68%_25%]"
           />
