@@ -2,12 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import { SITE_SECTIONS, SiteSectionConfig } from "@/data/siteSections";
-import { Image as ImageIcon, Save, RotateCcw, CheckCircle2, AlertCircle } from "lucide-react";
+import { Image as ImageIcon, Save, RotateCcw, CheckCircle2, AlertCircle, Upload } from "lucide-react";
 
 export default function AdminSectionsPage() {
   const [savedImages, setSavedImages] = useState<Record<string, string>>({});
   const [draftImages, setDraftImages] = useState<Record<string, string>>({});
   const [savingKey, setSavingKey] = useState<string | null>(null);
+  const [uploadingKey, setUploadingKey] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -65,6 +66,44 @@ export default function AdminSectionsPage() {
 
   const handleReset = (sec: SiteSectionConfig) => {
     setDraftImages((prev) => ({ ...prev, [sec.key]: sec.defaultImage }));
+  };
+
+  const handleFileUpload = async (sec: SiteSectionConfig, file: File | undefined) => {
+    if (!file) return;
+    setUploadingKey(sec.key);
+    setStatusMsg(null);
+
+    // Show immediate local preview in exact section dimensions
+    const previewUrl = URL.createObjectURL(file);
+    setDraftImages((prev) => ({ ...prev, [sec.key]: previewUrl }));
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("section_key", sec.key);
+
+      const res = await fetch("/api/sections", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Failed to upload image.");
+      }
+
+      setDraftImages((prev) => ({ ...prev, [sec.key]: data.url }));
+      setSavedImages((prev) => ({ ...prev, [sec.key]: data.url }));
+      setStatusMsg({
+        type: "success",
+        text: `Uploaded & saved "${sec.label}" to Supabase successfully.`,
+      });
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Error uploading image.";
+      setStatusMsg({ type: "error", text: message });
+    } finally {
+      setUploadingKey(null);
+      URL.revokeObjectURL(previewUrl);
+    }
   };
 
   return (
@@ -144,9 +183,26 @@ export default function AdminSectionsPage() {
                 </div>
 
                 <div className="space-y-2.5 pt-2 border-t border-[#D7D0C3]/60">
-                  <label className="block text-[10px] uppercase tracking-wider text-[#17212D] font-medium">
-                    Image URL
-                  </label>
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="block text-[10px] uppercase tracking-wider text-[#17212D] font-medium">
+                      Image URL or Upload File
+                    </label>
+                    <label className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] uppercase tracking-wider bg-[#B89B68]/15 text-[#17212D] border border-[#B89B68]/50 hover:bg-[#B89B68] hover:text-[#F4F0E8] transition-colors cursor-pointer font-medium">
+                      <Upload size={12} />
+                      <span>{uploadingKey === sec.key ? "Uploading..." : "Choose From Computer"}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        disabled={uploadingKey === sec.key}
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          handleFileUpload(sec, file);
+                          e.target.value = "";
+                        }}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
                   <input
                     type="url"
                     value={currentUrl}
