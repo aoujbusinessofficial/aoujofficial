@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 const AWAY_MESSAGES = [
   "Hey gorgeous, come back! ✨",
-  "Your wishlist is waiting! 💕",
+  "Don't forget your outfit!",
 ];
 
 export function TabTitleAnimator() {
@@ -24,7 +24,7 @@ export function TabTitleAnimator() {
       intervalId = setInterval(() => {
         index = (index + 1) % AWAY_MESSAGES.length;
         document.title = AWAY_MESSAGES[index];
-      }, 2000);
+      }, 5000);
     };
 
     const stopAnimation = () => {
